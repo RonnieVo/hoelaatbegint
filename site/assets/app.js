@@ -80,4 +80,21 @@
       });
     });
   });
+
+  // Instagram-pop-up: na 5 seconden; na sluiten 14 dagen weg, na klikken 180 dagen
+  var igp = document.getElementById("igp");
+  if (igp) {
+    var KEY = "igp-until", until = 0;
+    try { until = +localStorage.getItem(KEY) || 0; } catch (e) {}
+    var hide = function (days) {
+      igp.hidden = true;
+      try { localStorage.setItem(KEY, String(Date.now() + days * 864e5)); } catch (e) {}
+    };
+    if (Date.now() > until) {
+      setTimeout(function () { igp.hidden = false; }, 5000);
+      igp.querySelector(".igp-x").addEventListener("click", function () { hide(14); });
+      igp.querySelector(".igp-btn").addEventListener("click", function () { hide(180); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !igp.hidden) hide(14); });
+    }
+  }
 })();

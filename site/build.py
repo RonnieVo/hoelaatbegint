@@ -362,6 +362,9 @@ BASE_TPL = r"""<!doctype html>
 </div>
 <div class="legal"><span>© {{ year }} hoelaatbegint.nl · Tijden onder voorbehoud van wijzigingen door organisatoren en zenders.</span><span>Bijgewerkt: {{ built }}</span></div>
 </div></footer>
+{% if cfg.instagram_url %}<div class="igp" id="igp" role="dialog" aria-label="Volg ons op Instagram" hidden><button class="igp-x" type="button" aria-label="Sluiten">×</button>
+<div class="igp-row">{% if ig_post %}<img src="{{ ig_post }}" alt="" width="78" height="98" loading="lazy">{% endif %}<div><p class="igp-h">Niks meer <em>missen?</em></p><p>Elke ochtend om <b>07:00</b> het sportprogramma van de dag in je feed.</p></div></div>
+<a class="igp-btn" href="{{ cfg.instagram_url }}" rel="noopener" target="_blank">{{ ig|safe }} Volg @hoelaatbegint</a></div>{% endif %}
 <script src="/assets/app.js?v={{ version }}" defer></script>
 </body></html>"""
 
@@ -657,6 +660,8 @@ def main():
     logo = (ROOT / "site" / "assets" / "logo.svg").read_text().replace('role="img" aria-label="hoelaatbegint.nl"', 'aria-hidden="true"')
 
     env = Environment(loader=BaseLoader(), autoescape=True)
+    _daily = sorted((ROOT / "social" / "posts").glob("daily-*.jpg")) if (ROOT / "social" / "posts").exists() else []
+    env.globals["ig_post"] = f"/social/posts/{_daily[-1].name}" if _daily else ""  # nieuwste dagpost als voorbeeld in de Instagram-pop-up
     env.globals.update(nav=NAV, more_nav=MORE_NAV, months=MONTHS, ig=IG_ICON, cal=CAL_ICON, bell=BELL_ICON, share=SHARE_ICON, slug=slugify,
                        icons=ICONS, sports=SPORTS, built=built_label, base=BASE, cfg=CONFIG)
     base_tpl = env.from_string(BASE_TPL)

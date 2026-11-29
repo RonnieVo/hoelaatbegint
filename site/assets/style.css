@@ -237,3 +237,19 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
 .preview p{margin:0;font-size:17px;line-height:1.6}
 .preview .preview-src{margin-top:10px;font-size:13px;color:#5E6A7A}
 .preview .preview-src a{color:#5E6A7A}
+
+/* Instagram-pop-up (na 5 s, 14 dagen weg na sluiten) */
+.igp{position:fixed;z-index:60;right:20px;bottom:20px;width:370px;background:var(--paper);color:var(--night);border-radius:var(--radius);box-shadow:0 14px 44px rgba(14,26,43,.28);padding:16px;overflow:hidden;animation:igp-in .35s ease-out both}
+.igp[hidden]{display:none}
+.igp:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#F58529,#DD2A7B 55%,#8134AF)}
+@keyframes igp-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.igp{animation:none}}
+.igp-row{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.igp img{width:78px;height:98px;object-fit:cover;border-radius:10px;flex:none;box-shadow:0 2px 8px rgba(14,26,43,.25);transform:rotate(-3deg)}
+.igp-h{font-family:var(--display);font-weight:800;font-size:30px;line-height:.95;margin:0 0 6px;text-transform:uppercase}
+.igp-h em{font-style:normal;color:var(--orange)}
+.igp p{margin:0;font-size:13.5px;color:var(--grey);line-height:1.4}.igp p b{color:var(--night)}.igp p.igp-h{color:var(--night);font-size:30px}
+.igp-btn{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:11px 16px;background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff}
+.igp-btn svg{width:18px;height:18px}
+.igp-x{position:absolute;top:10px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:var(--grey)}
+@media(max-width:600px){.igp{left:12px;right:12px;bottom:12px;width:auto}}
