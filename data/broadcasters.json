@@ -1,39 +1,143 @@
 {
- "_uitleg": "Zendertabel: per zender de naam, link en (optioneel) affiliatelink. De AI-controle (pipeline/ai_verify.py) checkt elk seizoen of de rechten nog kloppen en mailt bij twijfel.",
+ "_uitleg": "Zendertabel: per zender de naam, link en (optioneel) affiliatelink. De AI-controle (pipeline/ai_verify.py) checkt elk seizoen of de rechten nog kloppen en mailt bij twijfel. Per zender: rights/watch/free_q/free_a/official/sources/checked = gecontroleerde kijkinformatie (blok 'Zo kijk je' en zenderpagina's). Maandelijks gecontroleerd door pipeline/rights_check.py.",
  "viaplay": {
   "name": "Viaplay",
   "url": "https://viaplay.nl",
   "affiliate_url": "",
-  "paid": true
+  "paid": true,
+  "rights": [
+   [
+    "Formule 1",
+    "alle trainingen, kwalificaties, sprints en races",
+    "nee"
+   ],
+   [
+    "PDC-darts",
+    "o.a. het WK darts en de grote toernooien",
+    "nee"
+   ]
+  ],
+  "watch": "Viaplay is een betaalde streamingdienst; F1 TV Pro zit bij het abonnement inbegrepen. Sinds 30 oktober 2026 is Viaplay Nederland onderdeel van DPG Media (Videoland). De Formule 1 en de darts blijven voorlopig te zien met een Viaplay-abonnement; een gewoon Videoland-abonnement geeft geen toegang.",
+  "free_q": "Kun je Viaplay gratis kijken?",
+  "free_a": "Nee. Voor de Formule 1 en de darts op Viaplay heb je een Viaplay-abonnement nodig. Een gewoon Videoland-abonnement geeft (nog) geen toegang tot de sport van Viaplay.",
+  "official": "https://help.viaplay.com/nl/videoland/",
+  "sources": [
+   "https://help.viaplay.com/nl/videoland/",
+   "https://racingnews365.nl/viaplay-overgenomen-door-videoland-dit-verandert-er-voor-de-f1-fans"
+  ],
+  "checked": "2026-11-30"
  },
  "ziggo": {
   "name": "Ziggo Sport",
   "url": "https://www.ziggo.nl/sport",
   "affiliate_url": "",
-  "paid": true
+  "paid": true,
+  "rights": [
+   [
+    "Champions League, Europa League en Conference League",
+    "exclusief bij Ziggo Sport",
+    "deels"
+   ],
+   [
+    "Wedstrijden van Nederlandse clubs in Europa + de drie finales",
+    "via Ziggo Sport Free in de Ziggo GO-app",
+    "ja"
+   ]
+  ],
+  "watch": "Ziggo-klanten kijken Ziggo Sport op kanaal 14 en in de Ziggo GO-app. Alle uitzendingen op Ziggo Sport 1 t/m 6 krijg je met Ziggo Sport Totaal, dat bij alle tv-aanbieders te koop is. De Europese wedstrijden van Nederlandse clubs en de finales zijn voor iedereen gratis via Ziggo Sport Free in de Ziggo GO-app, ook zonder Ziggo.",
+  "free_q": "Kun je Ziggo Sport gratis kijken zonder Ziggo?",
+  "free_a": "Deels. Via Ziggo Sport Free in de Ziggo GO-app kijkt iedereen gratis de Europese wedstrijden van Nederlandse clubs en de finales van de Champions League, Europa League en Conference League. Voor de rest heb je Ziggo of Ziggo Sport Totaal nodig.",
+  "official": "https://www.ziggo.nl/entertainment/sport/voetbal/champions-league/kijken",
+  "sources": [
+   "https://www.ziggo.nl/entertainment/sport/voetbal/champions-league",
+   "https://www.ziggosport.nl/nieuws/266202-champions-league-finale-psg-arsenal-gratis-te-zien-voor-heel-nederland-bij-ziggo-sport/"
+  ],
+  "checked": "2026-11-30"
  },
  "nos": {
   "name": "NOS",
   "url": "https://nos.nl/sport",
   "affiliate_url": "",
-  "paid": false
+  "paid": false,
+  "rights": [
+   [
+    "Schaatsen, veldrijden, Leeuwinnen en grote toernooien",
+    "live op NPO 1, 2 of 3",
+    "ja"
+   ]
+  ],
+  "watch": "De NOS zendt gratis uit op NPO 1, NPO 2 en NPO 3 en online via NPO Start en de NOS-app. Je hebt geen abonnement nodig.",
+  "free_q": "Is sport op de NOS gratis?",
+  "free_a": "Ja. Alles wat de NOS live uitzendt, zie je gratis op NPO 1, 2 of 3 en online via NPO Start of de NOS-app.",
+  "official": "https://nos.nl/sport",
+  "sources": [
+   "https://nos.nl/sport"
+  ],
+  "checked": "2026-11-30"
  },
  "espn": {
   "name": "ESPN",
   "url": "https://www.espn.nl",
   "affiliate_url": "",
-  "paid": true
+  "paid": true,
+  "rights": [
+   [
+    "Eredivisie",
+    "alle 306 wedstrijden, verdeeld over ESPN 1 t/m 4",
+    "deels"
+   ],
+   [
+    "KNVB Beker",
+    "de meeste wedstrijden",
+    "deels"
+   ]
+  ],
+  "watch": "ESPN 1 zit bij vrijwel elke tv-aanbieder in het basispakket. Voor ESPN 2, 3 en 4 heb je ESPN Compleet nodig; bij Ziggo en DELTA zit dat sinds 2026 standaard in het tv-pakket, bij andere aanbieders is het een extra pakket. ESPN is niet los als streamingdienst af te sluiten.",
+  "free_q": "Kun je ESPN gratis kijken?",
+  "free_a": "Niet echt gratis: ESPN 1 zit wel bij vrijwel elke tv-aanbieder in het basispakket, dus zonder extra kosten. Voor de andere ESPN-zenders heb je ESPN Compleet nodig (bij Ziggo en DELTA standaard in het pakket).",
+  "official": "https://www.espn.nl",
+  "sources": [
+   "https://www.pricewise.nl/internet/tv/eredivsie-kijken/",
+   "https://www.dualband.nl/espn-bij-welke-provider/"
+  ],
+  "checked": "2026-11-30"
  },
  "hbo": {
   "name": "HBO Max",
   "url": "https://www.hbomax.com/nl",
   "affiliate_url": "",
-  "paid": true
+  "paid": true,
+  "rights": [
+   [
+    "UFC",
+    "alle evenementen",
+    "nee"
+   ]
+  ],
+  "watch": "UFC kijk je in Nederland op HBO Max met de Sport add-on: een HBO Max-abonnement plus een extra sportpakket.",
+  "official": "https://www.hbomax.com/nl",
+  "sources": [
+   "https://www.ziggo.nl/entertainment/sport/ufc"
+  ],
+  "checked": "2026-11-30"
  },
  "kijk": {
   "name": "KIJK",
   "url": "https://www.kijk.nl",
   "affiliate_url": "",
-  "paid": true
+  "paid": true,
+  "rights": [
+   [
+    "Glory Kickboxing",
+    "grote avonden via pay-per-view",
+    "deels"
+   ]
+  ],
+  "watch": "De grote Glory-avonden zie je op KIJK met een pay-per-view-ticket per avond. De voorrondes zijn soms gratis op Veronica.",
+  "official": "https://www.kijk.nl",
+  "sources": [
+   "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
+  ],
+  "checked": "2026-11-30"
  }
 }

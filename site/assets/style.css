@@ -317,3 +317,11 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
 @media (max-width:345px){.site-head .brand{font-size:20px;gap:6px}.site-head .brand svg{width:26px;height:26px}}
 @media (max-width:760px){.quick a.hot{color:#fff;border-color:var(--orange)}}
 .sheet .wrap{display:block!important;min-height:0}
+
+/* Zo kijk je deze wedstrijd */
+.watch{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;border-left:6px solid #8EA0B5}
+.watch.free{border-left-color:#1F9D63}.watch.paid{border-left-color:var(--orange)}
+.watch-badge{display:inline-block;font:700 12px/1 var(--body);letter-spacing:.6px;text-transform:uppercase;border-radius:999px;padding:5px 9px;background:#FFE7D6;color:#9A3412}
+.watch.free .watch-badge{background:rgba(31,157,99,.12);color:#11683F}
+.watch p{margin:10px 0 0}.watch-src{font-size:13px;color:var(--grey)}
+.rights th{width:42%}.rights .yes{color:#11683F;font-weight:700}.rights .part{color:#9A3412;font-weight:700}.rights .no{color:var(--grey);font-weight:700}

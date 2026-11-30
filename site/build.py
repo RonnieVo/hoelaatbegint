@@ -241,6 +241,10 @@ _sf = ROOT / "data" / "f1_standings.json"
 F1_DRIVERS = json.loads(_sf.read_text(encoding="utf-8")).get("drivers", []) if _sf.exists() else []
 
 
+_bf = ROOT / "data" / "broadcasters.json"
+BROADCASTERS = json.loads(_bf.read_text(encoding="utf-8")) if _bf.exists() else {}
+
+
 def jsonld_event(e):
     if not e.get("start"):
         return None
@@ -279,7 +283,52 @@ def jsonld_event(e):
     # De tv-zender staat in de description; het toernooi in de naam van de wedstrijdpagina.
     if e.get("round"):
         data["description"] = desc.rstrip(".") + f" ({e['round']})."
+    w = watch_info(e, BROADCASTERS.get(e.get("broadcaster", ""), {}))
+    if w and w["free"] is not None:
+        data["isAccessibleForFree"] = w["free"]  # gratis te zien op tv/stream (direct op het evenement, geen geneste BroadcastEvent)
     return data
+
+
+def watch_info(e, b):
+    """Zo kijk je deze wedstrijd: gratis of betaald en hoe, uit de gecontroleerde zenderinfo in broadcasters.json.
+    free: True (gratis), False (betaald/abonnement), None (onbekend/geen uitzending)."""
+    key = e.get("broadcaster")
+    if not e.get("tv") or not b.get("watch"):
+        return None
+    det = (e.get("tv_detail") or "").lower()
+    rnd = (e.get("round") or "").lower()
+    free, label, text = None, "", ""
+    if key == "nos":
+        free, label = True, "Gratis"
+        text = (f"{e['title']} is gratis te zien bij de NOS: live op " + (e["tv_detail"] if e["tv_detail"] != "NOS" else "NPO 1, 2 of 3")
+                + " en online via NPO Start of de NOS-app. Je hebt geen abonnement nodig.")
+    elif key == "ziggo" and e["sport"] == "clubs" and "league" in rnd:
+        free, label = True, "Gratis"
+        text = (f"Deze Europese wedstrijd van een Nederlandse club is voor iedereen gratis te zien via Ziggo Sport Free in de Ziggo GO-app, ook zonder Ziggo. "
+                f"Ziggo-klanten kijken ook op tv via Ziggo Sport (kanaal 14).")
+    elif key == "ziggo":
+        free, label = False, "Ziggo of Ziggo Sport Totaal"
+        text = (f"Live op {e['tv_detail']}. Ziggo-klanten kijken Ziggo Sport op kanaal 14 en in de Ziggo GO-app; voor alle Ziggo Sport-zenders heb je "
+                f"Ziggo Sport Totaal nodig, dat bij alle tv-aanbieders te koop is.")
+    elif key == "espn":
+        if "espn 1" in det:
+            free, label = False, "In het basispakket"
+            text = "Live op ESPN 1. Die zender zit bij vrijwel elke tv-aanbieder in het basispakket, dus je hoeft er meestal niets extra voor te betalen."
+        elif re.search(r"espn [234]", det):
+            free, label = False, "ESPN Compleet"
+            text = (f"Live op {e['tv_detail']}. Daarvoor heb je ESPN Compleet nodig. Bij Ziggo en DELTA zit dat standaard in het tv-pakket, "
+                    f"bij andere aanbieders is het een extra pakket.")
+        else:
+            free, label = False, "ESPN"
+            text = ("Live op ESPN. Staat de wedstrijd op ESPN 1, dan zit die bij vrijwel elke tv-aanbieder in het basispakket; op ESPN 2, 3 of 4 heb je "
+                    "ESPN Compleet nodig (bij Ziggo en DELTA standaard in het pakket). Welk kanaal het wordt, maakt ESPN kort van tevoren bekend.")
+    elif key == "kijk":
+        free, label = False, "Pay-per-view"
+        text = f"Live op {e['tv_detail']}. Je koopt op KIJK een pay-per-view-ticket voor de avond." + (" De voorrondes zijn ook gratis op Veronica." if "veronica" in det else "")
+    else:
+        free, label = False, "Abonnement"
+        text = f"Live op {e['tv_detail']}. {b['watch']}"
+    return {"free": free, "label": label, "text": text, "official": b.get("official"), "name": b.get("name"), "checked": b.get("checked")}
 
 
 def match_faq(e, b, more, t_name=None):
@@ -292,7 +341,12 @@ def match_faq(e, b, more, t_name=None):
             + (f" {e['time_note'][0].upper() + e['time_note'][1:]}." if e.get("time_note") else "")
             + "".join(f" De uitzending begint al om {x['time']} met de {x['round'].lower()}." for x in more[:1]
                       if x["day"] == e["day"] and x["dt"] < e["dt"] and x.get("round") and e["sport"] in ("glory", "ufc", "boksen"))]]
-    if e.get("tv"):
+    w = watch_info(e, b)
+    if w:
+        faq.append([f"Op welke zender is {name} te zien?", w["text"]])
+        if w["free"] is not None:
+            faq.append([f"Is {name} gratis te zien?", ("Ja. " if w["free"] else "Nee. ") + w["text"]])
+    elif e.get("tv"):
         paid = b.get("paid")
         faq.append([f"Op welke zender is {name} te zien?",
                     f"Live op {e['tv_detail']}." + (" Daarvoor koop je een pay-per-view-ticket." if "pay-per-view" in (e["tv_detail"] or "").lower()
@@ -572,6 +626,11 @@ MATCH = MACROS + r"""
 {% if e.tv %}<tr><th>Op tv</th><td>{{ e.tv_detail }}</td></tr>{% endif %}
 <tr><th>Bron</th><td><a href="{{ e.source }}" rel="nofollow noopener" target="_blank">Bekijk bron</a></td></tr>
 </table></div></section>
+{% if watch %}<section id="kijken"><div class="wrap"><h2>Zo kijk je {{ e.title }}</h2>
+<div class="watch {{ 'free' if watch.free else 'paid' }}"><span class="watch-badge">{{ "Gratis" if watch.free else watch.label }}</span>
+<p>{{ watch.text }}</p>
+<p class="watch-src">Zenderinformatie gecontroleerd op {{ watch.checked_label }}{% if watch.official %} · <a href="{{ watch.official }}" rel="nofollow noopener" target="_blank">Officiële informatie van {{ watch.name }}</a>{% endif %}{% if zpage %} · <a href="{{ zpage }}">Alles op {{ watch.name }}</a>{% endif %}</p></div>
+</div></section>{% endif %}
 {% if t.scenario %}<section><div class="wrap"><h2>{{ t.scenario_title }}</h2>
 <ol class="scenario">{% for a, b in t.scenario %}<li><b>{{ a }}</b>{{ b }}</li>{% endfor %}</ol></div></section>{% endif %}
 <section><div class="wrap"><h2>Meer van {{ t.name }}</h2>{{ schedule(more) }}</div></section>
@@ -596,6 +655,10 @@ VIEW = MACROS + r"""
 {% if list %}{{ schedule(list) }}{% else %}<div class="card"><h3>Nog geen uitzendingen gepland</h3><p class="muted">Zodra er tijden bekend zijn, staan ze hier.</p></div>{% endif %}
 {% if channels %}<h2 style="margin-top:36px">Op welke zender?</h2><table class="facts">{% for n, what in channels %}<tr><th>{{ n }}</th><td>{{ what }}</td></tr>{% endfor %}</table>{% endif %}
 {% endif %}
+{% if bc and bc.watch %}<h2 style="margin-top:36px">Zo kijk je {{ bc.name }}: gratis of betaald?</h2>
+<table class="facts rights"><tr><th>Sport</th><td><b>Gratis?</b></td></tr>{% for what, how, free in bc.rights %}<tr><th>{{ what }}<br><span class="muted" style="font-weight:400">{{ how }}</span></th><td class="{{ {'ja':'yes','deels':'part','nee':'no'}[free] }}">{{ {'ja':'Gratis','deels':'Deels gratis','nee':'Betaald'}[free] }}</td></tr>{% endfor %}</table>
+<div class="prose" style="margin-top:14px"><p>{{ bc.watch }}</p>
+<p class="note">Zenderinformatie gecontroleerd op {{ bc_checked }} bij {% for u in bc.sources %}<a href="{{ u }}" rel="nofollow noopener" target="_blank">{{ u.split('/')[2].replace('www.', '') }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Officiële informatie: <a href="{{ bc.official }}" rel="nofollow noopener" target="_blank">{{ bc.name }}</a>.</p></div>{% endif %}
 <p style="margin-top:20px">{% for n, u in related %}<a class="btn" href="{{ u }}" style="margin:0 8px 8px 0">{{ n }}</a>{% endfor %}</p>
 </div></section>
 {{ faqblock(faq) }}
@@ -890,7 +953,11 @@ def main():
         b = broadcasters.get(e.get("broadcaster", ""), {})
         same_t = [x for x in events if x["tournament"] == e["tournament"] and x["id"] != e["id"] and x.get("start")]
         faq = match_faq(e, b, same_t, t["name"])
-        body = env.from_string(MATCH).render(e=e, t=t, more=more, faq=faq, tvlink=b.get("affiliate_url") or b.get("url", "#"), aff=bool(b.get("affiliate_url")))
+        watch = watch_info(e, b)
+        if watch and watch.get("checked"):
+            _c = date.fromisoformat(watch["checked"]); watch["checked_label"] = f"{_c.day} {MONTHS[_c.month - 1]} {_c.year}"
+        zpage = {"espn": "/espn-programma-vandaag/", "ziggo": "/ziggo-sport-programma/", "viaplay": "/viaplay-programma-vandaag/", "nos": "/nos-sport-vandaag/"}.get(e.get("broadcaster"))
+        body = env.from_string(MATCH).render(e=e, t=t, more=more, faq=faq, watch=watch, zpage=zpage, tvlink=b.get("affiliate_url") or b.get("url", "#"), aff=bool(b.get("affiliate_url")))
         write(e["url"], e.get("seo_title") or f"{e.get('h1') or 'Hoe laat begint ' + e['title'] + '?'} {short_day(e['day'])}, {e['time']} | hoelaatbegint.nl",
               f"{e['title']} begint {e['day_label']} om {e['time']} Nederlandse tijd{', live op ' + e['tv_detail'] if e.get('tv') else ''}. Met countdown en agenda-knop.",
               body, og=e["tournament"], active=e["tournament"],
@@ -1025,8 +1092,10 @@ def main():
             channels.append((broadcasters[key]["name"], ", ".join(what[:4])))
         if v["mode"] == "zender":
             zn = v["name"]
+            _bc = broadcasters.get(v["broadcaster"], {})
             faq = [[f"Wat is er vandaag op {zn}?", re.sub(r"<[^>]+>", "", lede)],
-                   [f"Welke sport zendt {zn} uit?", v["intro"]],
+                   [f"Welke sport zendt {zn} uit?", v["intro"]]] + ([[_bc["free_q"], _bc["free_a"]]] if _bc.get("free_q") else []) + [
+                   [f"Hoe kijk je {zn}?", _bc.get("watch", v["intro"])],
                    [f"Wat is de volgende uitzending op {zn}?", f"{nx['title']}, {nx['day_label']} om {nx['time']} Nederlandse tijd." if nx else "Dat is nog niet bekend."]]
         elif v["mode"] == "vandaag":
             faq = [[f"Is er vandaag {name_l}?", re.sub(r"<[^>]+>", "", lede)],
@@ -1046,7 +1115,9 @@ def main():
             related.append(("Alle sport op tv vandaag", parent))
         else:
             related.append((f"Alles over {name_l}", parent))
-        body = env.from_string(VIEW).render(v=v, list=lst, soon=soon, nx=nx, lede=lede, label=label, channels=channels,
+        bc = broadcasters.get(v.get("broadcaster", ""), {}) if v.get("broadcaster") else {}
+        bc_checked = (lambda c: f"{c.day} {MONTHS[c.month - 1]} {c.year}")(date.fromisoformat(bc["checked"])) if bc.get("checked") else ""
+        body = env.from_string(VIEW).render(v=v, bc=bc, bc_checked=bc_checked, list=lst, soon=soon, nx=nx, lede=lede, label=label, channels=channels,
                                             faq=faq, related=related, parent=parent, today_label=d_label(today))
         lds = [crumbs(("Home", "/"), (name_l, parent), (v["h1"], v["path"])), faq_ld(faq)] + [jsonld_event(e) for e in lst[:20] if e.get("start")]
         title = v["title"] + (f" ({short_day(today)})" if v["mode"] in ("vandaag", "zender") else "")

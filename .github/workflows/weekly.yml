@@ -25,6 +25,8 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt google-auth requests
       - run: python site/build.py && python pipeline/weekly.py
+      # Eerste maandag van de maand: zenderinformatie controleren (een paar cent)
+      - run: python pipeline/rights_check.py || true
       - run: |
           git config user.name "hoelaatbegint-bot"; git config user.email "bot@hoelaatbegint.nl"
-          git add data/title_overrides.json; git diff --cached --quiet || (git commit -m "Titeltests bijgewerkt" && git push)
+          git add data/title_overrides.json data/broadcasters.json data/rights_check.json 2>/dev/null; git diff --cached --quiet || (git commit -m "Titeltests bijgewerkt" && git push)
