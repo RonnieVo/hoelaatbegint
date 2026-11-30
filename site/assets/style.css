@@ -315,3 +315,4 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
   .site-head .brand svg{width:30px;height:30px}
 }
 @media (max-width:345px){.site-head .brand{font-size:20px;gap:6px}.site-head .brand svg{width:26px;height:26px}}
+@media (max-width:760px){.quick a.hot{color:#fff;border-color:var(--orange)}}

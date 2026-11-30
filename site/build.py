@@ -60,7 +60,7 @@ NAV = [
     ("voetbal", "Oranje", [("Programma Oranje", "/nederlands-elftal/"), ("EK 2028", "/ek-2028/"),
                            ("Oranje Leeuwinnen", "/oranje-leeuwinnen/")]),
 ]
-MORE_NAV = [("veldrijden", "Veldrijden", "/veldrijden/"), ("glory", "Glory", "/glory/"), ("ufc", "UFC", "/ufc/"), ("boksen", "Rico Verhoeven", "/rico-verhoeven/"),
+MORE_NAV = [("veldrijden", "Veldrijden", "/veldrijden/"), ("glory", "Glory", "/glory/"), ("ufc", "UFC", "/ufc/"),
             ("handbal", "Handbal", "/ek-handbal-vrouwen/"), ("hockey", "Hockey", "/hockey/")]
 ICONS = {
     "glory": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2" stroke-linejoin="round"><path d="M7 11V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v6a5 5 0 0 1-5 5H9a4 4 0 0 1-4-4v-1.5A1.5 1.5 0 0 1 6.5 11z"/><path d="M8 21h8" stroke="#FF6A13"/><path d="M10 11h5" stroke="#FF6A13"/></svg>',
@@ -367,7 +367,7 @@ BASE_TPL = r"""<!doctype html>
 <p class="sheet-h">Sporten</p>
 <div class="tiles">{% for kind, key, label, x in nav_items %}<a class="tile{% if key in hot_keys %} hot{% endif %}" href="{{ x[0][1] if kind == 'dd' else x }}"><span class="mi">{{ icons[key]|safe }}</span>{{ label }}{% if key in hot_keys %}<span class="tile-k">vandaag</span>{% endif %}</a>{% endfor %}{% for key, n, u in more_nav if key not in hot_keys %}<a class="tile" href="{{ u }}"><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div>
 <p class="sheet-h">Handig</p>
-<div class="quick"><a href="/vandaag/">Sport op tv vandaag</a><a href="/eredivisie/">Eredivisie</a><a href="/knvb-beker/">KNVB Beker</a><a href="/formule-1/stand/">F1 stand</a><a href="/formule-1/kalender/">F1 kalender</a><a href="/wk-darts/">WK darts schema</a><a href="/agenda/">Agenda-abonnement</a>{% if cfg.instagram_url %}<a href="{{ cfg.instagram_url }}" rel="noopener" target="_blank">{{ ig|safe }} Instagram</a>{% endif %}</div>
+<div class="quick">{% for n, u in fighter_links %}<a class="hot" href="{{ u }}"><span class="promo-dot" aria-hidden="true"></span>{{ n }}</a>{% endfor %}<a href="/vandaag/">Sport op tv vandaag</a><a href="/eredivisie/">Eredivisie</a><a href="/knvb-beker/">KNVB Beker</a><a href="/formule-1/stand/">F1 stand</a><a href="/formule-1/kalender/">F1 kalender</a><a href="/wk-darts/">WK darts schema</a><a href="/agenda/">Agenda-abonnement</a>{% if cfg.instagram_url %}<a href="{{ cfg.instagram_url }}" rel="noopener" target="_blank">{{ ig|safe }} Instagram</a>{% endif %}</div>
 </div></div></header>
 <main id="main">
 {{ body|safe }}
@@ -385,7 +385,7 @@ BASE_TPL = r"""<!doctype html>
 <p>Elke aftrap, elke start. In Nederlandse tijd. Tijden worden elke 15 minuten automatisch gecontroleerd bij twee bronnen.</p>
 {% if cfg.instagram_url %}<p><a class="ig-foot" href="{{ cfg.instagram_url }}" rel="noopener" target="_blank">{{ ig|safe }} Elke ochtend om 07:00 het sportprogramma: volg @hoelaatbegint</a></p>{% endif %}</div>
 <div><p class="foot-h">Sporten</p><ul>{% for key, s in sports.items() %}<li><a href="/{{ s.page }}/">{{ s.name }}</a></li>{% endfor %}</ul></div>
-<div><p class="foot-h">Handig</p><ul><li><a href="/vandaag/">Sport op tv vandaag</a></li><li><a href="/formule-1/kalender/">F1 kalender 2027</a></li><li><a href="/formule-1/stand/">F1 stand</a></li><li><a href="/voetbal/op-tv/">Voetbal op tv</a></li><li><a href="/eredivisie/">Eredivisie programma</a></li><li><a href="/knvb-beker/">KNVB Beker programma</a></li><li><a href="/agenda/">Agenda-abonnement</a></li><li><a href="/wk-darts/#nederlanders">Nederlanders op het WK darts</a></li><li><a href="/ajax/">Hoe laat speelt Ajax?</a></li><li><a href="/feyenoord/">Hoe laat speelt Feyenoord?</a></li><li><a href="/psv/">Hoe laat speelt PSV?</a></li></ul></div>
+<div><p class="foot-h">Handig</p><ul>{% for n, u in fighter_links %}<li><a href="{{ u }}">Wanneer vecht {{ n }}?</a></li>{% endfor %}<li><a href="/vandaag/">Sport op tv vandaag</a></li><li><a href="/formule-1/kalender/">F1 kalender 2027</a></li><li><a href="/formule-1/stand/">F1 stand</a></li><li><a href="/voetbal/op-tv/">Voetbal op tv</a></li><li><a href="/eredivisie/">Eredivisie programma</a></li><li><a href="/knvb-beker/">KNVB Beker programma</a></li><li><a href="/agenda/">Agenda-abonnement</a></li><li><a href="/wk-darts/#nederlanders">Nederlanders op het WK darts</a></li><li><a href="/ajax/">Hoe laat speelt Ajax?</a></li><li><a href="/feyenoord/">Hoe laat speelt Feyenoord?</a></li><li><a href="/psv/">Hoe laat speelt PSV?</a></li></ul></div>
 <div><p class="foot-h">Over</p><ul><li><a href="/over/">Over ons &amp; werkwijze</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:{{ cfg.contact_email }}?subject=Correctie">Klopt er iets niet?</a></li></ul></div>
 </div>
 <div class="legal"><span>© {{ year }} hoelaatbegint.nl · Tijden onder voorbehoud van wijzigingen door organisatoren en zenders.</span><span>Bijgewerkt: {{ built }}</span></div>
@@ -719,10 +719,15 @@ def main():
             k = NAV_KEY.get(e["sport"], e["sport"])
             _score[k] = max(_score.get(k, 0), _w(e))
     _items = [("dd", k, label, subs) for k, label, subs in NAV] + [("link", k, n, u) for k, n, u in MORE_NAV if k in _score]
+    if "boksen" in _score:  # boksen heeft geen eigen menu-item; op de dag van een gevecht van Rico wel vooraan
+        _items.append(("link", "boksen", "Rico Verhoeven", "/rico-verhoeven/"))
     _base = {it[1]: i for i, it in enumerate(_items)}
     _items.sort(key=lambda it: (-_score.get(it[1], -1), _base[it[1]]))
     env.globals["nav_items"] = _items
     env.globals["hot_keys"] = [k for k in _score]
+    # Vechterspagina's staan pas bij 'Handig' als er binnen 3 dagen een gevecht is (geen namen tussen de sporten)
+    env.globals["fighter_links"] = [(n, f"/{f}/") for f, n in FIGHTERS.items()
+                                    if any(f in e.get("clubs", []) and e["end_dt"] >= now and e["dt"] <= now + timedelta(days=3) for e in events)]
     env.globals.update(nav=NAV, more_nav=MORE_NAV, months=MONTHS, ig=IG_ICON, cal=CAL_ICON, bell=BELL_ICON, share=SHARE_ICON, slug=slugify,
                        icons=ICONS, sports=SPORTS, built=built_label, base=BASE, cfg=CONFIG)
     base_tpl = env.from_string(BASE_TPL)
