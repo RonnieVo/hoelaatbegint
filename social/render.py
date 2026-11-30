@@ -293,10 +293,12 @@ def shoot(html, path):
         tmp.write_text(html, encoding="utf-8")
         pg.goto(tmp.as_uri())
         pg.wait_for_timeout(400)
-        pg.evaluate("""() => { const l = document.querySelector('.list'); if (!l) return;
+        pg.evaluate("""() => { const l = document.querySelector('.list, .ronde, .grid'); if (!l) return;
+          const foot = document.querySelector('.foot');
+          if (getComputedStyle(l).bottom === 'auto' && foot) l.style.bottom = (1350 - foot.getBoundingClientRect().top + 30) + 'px';
           const over = () => l.scrollHeight > l.clientHeight + 1;
           if (over()) l.classList.add('tight');
-          let gone = 0; const rows = () => l.querySelectorAll('.row');
+          let gone = 0; const rows = () => l.querySelectorAll('.row, .rm, .rd, :scope > div:not(.sub)');
           while (over() && rows().length > 1) { rows()[rows().length - 1].remove(); gone++; }
           if (gone) { const s = document.createElement('div'); s.className = 'sub'; s.textContent = '+' + gone + ' meer via de link in bio'; l.appendChild(s);
                       while (over() && rows().length > 1) { rows()[rows().length - 1].remove(); s.textContent = '+' + (++gone) + ' meer via de link in bio'; } } }""")
