@@ -1500,36 +1500,6 @@
    "start": "2026-12-01T16:00:00Z"
   },
   {
-   "id": "voetbal-knvb-beker-2026-12-03-ajax-den-bosch",
-   "sport": "clubs",
-   "tournament": "ajax",
-   "title": "Ajax – FC Den Bosch",
-   "start": "2026-12-03T20:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Amsterdam",
-   "venue": "Johan Cruijff ArenA",
-   "participants": [
-    "Ajax"
-   ],
-   "home": "Ajax",
-   "away": "FC Den Bosch",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.espn.nl/"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [
-    "ajax"
-   ]
-  },
-  {
    "id": "wb3-heerenveen-dag1",
    "sport": "schaatsen",
    "tournament": "schaatsen",
@@ -2366,59 +2336,6 @@
    "status": "gepland",
    "checked_at": "2026-11-25T15:30:00Z",
    "nl": true
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-16-gvvv-feyenoord",
-   "sport": "voetbal",
-   "tournament": "clubs",
-   "title": "GVVV – Feyenoord",
-   "start": "2026-12-16T17:45:00Z",
-   "round": "Tweede ronde",
-   "city": "Veenendaal",
-   "participants": [
-    "Feyenoord"
-   ],
-   "home": "GVVV",
-   "away": "Feyenoord",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.espn.nl/"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
-   "confirmed_by": [
-    "ai"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-16-psv-vitesse",
-   "sport": "voetbal",
-   "tournament": "clubs",
-   "title": "PSV – Vitesse",
-   "start": "2026-12-16T20:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Eindhoven",
-   "venue": "Philips Stadion",
-   "participants": [
-    "PSV"
-   ],
-   "home": "PSV",
-   "away": "Vitesse",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.espn.nl/"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
-   "confirmed_by": [
-    "ai"
-   ]
   },
   {
    "id": "ecl-2026-12-17-ajax-getafe",
@@ -4825,6 +4742,394 @@
    "status": "gepland",
    "checked_at": "2026-11-25T15:30:00Z",
    "nl": true
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-01-rkc-waalwijk-sc-cambuur",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "RKC Waalwijk – SC Cambuur",
+   "start": "2026-12-01T17:45:00Z",
+   "round": "Tweede ronde",
+   "city": "Waalwijk",
+   "home": "RKC Waalwijk",
+   "away": "SC Cambuur",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-01-willem-ii-excelsior",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Willem II – Excelsior",
+   "start": "2026-12-01T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Tilburg",
+   "home": "Willem II",
+   "away": "Excelsior",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-01-afc-purmersteijn",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "AFC – Purmersteijn",
+   "start": "2026-12-01T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Amsterdam",
+   "home": "AFC",
+   "away": "Purmersteijn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-01-almere-city-vvsb",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Almere City – VVSB",
+   "start": "2026-12-01T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Almere",
+   "home": "Almere City",
+   "away": "VVSB",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-01-nac-breda-sc-genemuiden",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "NAC Breda – SC Genemuiden",
+   "start": "2026-12-01T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Breda",
+   "home": "NAC Breda",
+   "away": "SC Genemuiden",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-01-go-ahead-eagles-top-oss",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Go Ahead Eagles – TOP Oss",
+   "start": "2026-12-01T20:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Deventer",
+   "home": "Go Ahead Eagles",
+   "away": "TOP Oss",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-02-sc-heerenveen-de-treffers",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "SC Heerenveen – De Treffers",
+   "start": "2026-12-02T17:45:00Z",
+   "round": "Tweede ronde",
+   "city": "Heerenveen",
+   "home": "SC Heerenveen",
+   "away": "De Treffers",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-02-fc-eindhoven-quick-boys",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "FC Eindhoven – Quick Boys",
+   "start": "2026-12-02T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Eindhoven",
+   "home": "FC Eindhoven",
+   "away": "Quick Boys",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-02-fortuna-sittard-fc-twente",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Fortuna Sittard – FC Twente",
+   "start": "2026-12-02T20:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Sittard",
+   "home": "Fortuna Sittard",
+   "away": "FC Twente",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-03-fc-emmen-fc-utrecht",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "FC Emmen – FC Utrecht",
+   "start": "2026-12-03T17:45:00Z",
+   "round": "Tweede ronde",
+   "city": "Emmen",
+   "home": "FC Emmen",
+   "away": "FC Utrecht",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-03-roda-jc-rkav-volendam",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Roda JC – RKAV Volendam",
+   "start": "2026-12-03T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Kerkrade",
+   "home": "Roda JC",
+   "away": "RKAV Volendam",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-03-ajax-fc-den-bosch",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Ajax – FC Den Bosch",
+   "start": "2026-12-03T20:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Amsterdam",
+   "home": "Ajax",
+   "away": "FC Den Bosch",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [
+    "ajax"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-16-gvvv-feyenoord",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "GVVV – Feyenoord",
+   "start": "2026-12-16T17:45:00Z",
+   "round": "Tweede ronde",
+   "city": "Veenendaal",
+   "home": "GVVV",
+   "away": "Feyenoord",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [
+    "feyenoord"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-16-hsv-hoek-az",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "HSV Hoek – AZ",
+   "start": "2026-12-16T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Hoek",
+   "home": "HSV Hoek",
+   "away": "AZ",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-16-psv-vitesse",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "PSV – Vitesse",
+   "start": "2026-12-16T20:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Eindhoven",
+   "venue": "Philips Stadion",
+   "home": "PSV",
+   "away": "Vitesse",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [
+    "psv"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-17-excelsior-31-nec",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Excelsior '31 – NEC",
+   "start": "2026-12-17T17:45:00Z",
+   "round": "Tweede ronde",
+   "city": "Rijssen",
+   "home": "Excelsior '31",
+   "away": "NEC",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
   }
  ]
 }

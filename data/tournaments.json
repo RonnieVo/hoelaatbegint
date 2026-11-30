@@ -1158,5 +1158,83 @@
     "/players-championship-finals/"
    ]
   ]
+ },
+ "knvb-beker": {
+  "sport": "clubs",
+  "slug": "knvb-beker",
+  "name": "KNVB Beker",
+  "h1": "KNVB Beker programma",
+  "title": "KNVB Beker programma 2026/27: speelschema, aftrap en zender",
+  "description": "Het programma van de Eurojackpot KNVB Beker 2026/27: alle wedstrijden met aftrap in Nederlandse tijd en zender (ESPN). Automatisch bijgewerkt.",
+  "answer": "De <strong>tweede ronde</strong> van de KNVB Beker wordt gespeeld op <strong>1, 2 en 3 december</strong>. Feyenoord, AZ, PSV en NEC spelen hun bekerduel op <strong>16 en 17 december</strong>. Bijna alle wedstrijden zijn live op <strong>ESPN</strong>.",
+  "facts": [
+   [
+    "Seizoen",
+    "2026/27"
+   ],
+   [
+    "Op tv",
+    "ESPN"
+   ],
+   [
+    "Tweede ronde",
+    "1-3 en 16-17 december 2026"
+   ],
+   [
+    "Achtste finales",
+    "12-14 januari 2027"
+   ],
+   [
+    "Kwartfinales",
+    "2-4 februari 2027"
+   ]
+  ],
+  "intro": "Het bekerprogramma wordt automatisch bijgewerkt. Na elke loting komen de nieuwe wedstrijden erbij zodra de KNVB de aanvangstijden heeft vastgelegd.",
+  "faq": [
+   [
+    "Wanneer is de tweede ronde van de KNVB Beker?",
+    "Op dinsdag 1, woensdag 2 en donderdag 3 december 2026. Feyenoord, AZ en PSV spelen op woensdag 16 december, NEC op donderdag 17 december."
+   ],
+   [
+    "Op welke zender is de KNVB Beker?",
+    "De KNVB Beker is live te zien op ESPN. Een paar wedstrijden tussen kleinere clubs worden niet uitgezonden."
+   ],
+   [
+    "Wanneer speelt Ajax in de beker?",
+    "Ajax speelt donderdag 3 december om 21:00 thuis tegen FC Den Bosch (ESPN)."
+   ],
+   [
+    "Wanneer zijn de achtste finales van de KNVB Beker?",
+    "De achtste finales worden gespeeld op 12, 13 en 14 januari 2027."
+   ]
+  ],
+  "sources": [
+   [
+    "Officiële site Eurojackpot KNVB Beker",
+    "https://www.eurojackpotknvbbeker.nl/"
+   ],
+   [
+    "KNVB Beker programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "Ajax",
+    "/ajax/"
+   ],
+   [
+    "Feyenoord",
+    "/feyenoord/"
+   ],
+   [
+    "PSV",
+    "/psv/"
+   ]
+  ]
  }
 }
