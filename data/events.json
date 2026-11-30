@@ -4916,7 +4916,11 @@
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "preview": "Go Ahead Eagles verloor afgelopen weekend met 4-0 bij PSV, na een 0-5 bekerzege op HFC. TOP Oss, veertiende in de Keuken Kampioen Divisie, schakelde PEC Zwolle uit en won op 20 november met 1-0 van Roda JC. De laatste officiële ontmoeting, in maart 2021, won Go Ahead Eagles met 0-4 in Oss.",
+   "preview_sources": [
+    "https://www.hetdeventernieuws.nl/2026/11/30/vooruitblik-op-de-2e-ronde-knvb-wedstrijd-van-go-ahead-eagles/"
+   ]
   },
   {
    "id": "voetbal-knvb-beker-2026-12-02-sc-heerenveen-de-treffers",
@@ -4940,7 +4944,12 @@
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "preview": "SC Heerenveen ontvangt in de tweede ronde van de KNVB Beker amateurclub De Treffers uit Groesbeek. Die schakelde in de vorige ronde eredivisionist Heracles Almelo uit (1-0). De Treffers won vier van de laatste vijf wedstrijden in alle competities. Het enige eerdere onderlinge duel, in december 2021 in de beker, won Heerenveen met 2-0.",
+   "preview_sources": [
+    "https://www.grootheerenveen.nl/nieuws/sport/146776/sc-heerenveen-loot-weer-een-amateurclub-in-beker-cambuur-treft-rkc",
+    "https://m.dongqiudi.com/en/news/291651"
+   ]
   },
   {
    "id": "voetbal-knvb-beker-2026-12-02-fc-eindhoven-quick-boys",
@@ -4964,7 +4973,13 @@
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "preview": "FC Eindhoven staat zeventiende in de Keuken Kampioen Divisie met 17 punten uit 16 duels en won in de eerste ronde met 5-3 bij FC Volendam. Quick Boys, regerend kampioen, is koploper in de Tweede Divisie en bleef acht duels ongeslagen. Beide ploegen spelen om een plek in de KNVB Beker.",
+   "preview_sources": [
+    "https://www.allesoverkatwijk.nl/nieuws/algemeen/110471/quick-boys-treft-fc-eindhoven-in-tweede-ronde-knvb-beker",
+    "https://www.vi.nl/competities/eerste-divisie/2026-2027/stand",
+    "https://voetbalindebollenstreek.nl/quick-boys-nipt-langs-jong-sparta/"
+   ]
   },
   {
    "id": "voetbal-knvb-beker-2026-12-02-fortuna-sittard-fc-twente",
@@ -4988,7 +5003,13 @@
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "preview": "FC Twente staat na 14 duels tweede met 30 punten, Fortuna Sittard zevende met 23. Het competitieduel in Sittard eindigde op 10 oktober in 1-1. Het is de zesde bekerontmoeting; in 2005 won Twente met 1-3. De winnaar plaatst zich voor de volgende ronde. Twente won de beker voor het laatst in 2011.",
+   "preview_sources": [
+    "https://1908.nl/artikelen/eredivisie-stand-feyenoord-zakt-in-drie-weken-van-eerste-naar-zesde-plek-en-ziet-concurrentie-uitlopen",
+    "https://fctwente.nl/nieuws/2e-ronde-knvb-uit-tegen-fortuna-sittard",
+    "https://www.twenteinsite.nl/fc-twente-nieuws/programma-tweede-ronde-knvb-beker-fc-twente-wel-psv-feyenoord-en-az-deze-week-niet-in-actie"
+   ]
   },
   {
    "id": "voetbal-knvb-beker-2026-12-03-fc-emmen-fc-utrecht",
@@ -5012,7 +5033,13 @@
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "preview": "FC Emmen (Keuken Kampioen Divisie) won in de eerste ronde met 0-2 bij FC Groningen. FC Utrecht won in die ronde met 0-1 bij Kozakken Boys en zondag met 4-3 bij ADO Den Haag, het eerste duel onder interim-trainer Mark Otten na het vertrek van Anthony Correia. De winnaar bereikt de achtste finales van de KNVB Beker.",
+   "preview_sources": [
+    "https://www.fcutrecht.nl/nieuws/2026/oktober/fc-utrecht-naar-emmen-in-tweede-ronde-bekertoernooi/",
+    "https://voetbal.headliner.nl/item/vak-p-eindelijk-weer-een-driepunter-voor-fc-utrecht-nieuws030-5665",
+    "https://sportspoule.com/blog/knvb-beker-2026-2027-programma-voorspellen"
+   ]
   },
   {
    "id": "voetbal-knvb-beker-2026-12-03-roda-jc-rkav-volendam",
@@ -5036,7 +5063,13 @@
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "preview": "Roda JC staat vijfde in de Keuken Kampioen Divisie met 28 punten en verloor zondag met 1-2 van De Graafschap. Tweededivisionist RKAV Volendam klom na een 2-1 zege op AFC naar de zesde plek en won in de eerste bekerronde met 3-0 van ROHDA Raalte. De winnaar plaatst zich voor de derde ronde van de KNVB Beker.",
+   "preview_sources": [
+    "https://www.espn.nl/voetbal/wedstrijd/_/wedstrijdId/401876063",
+    "https://www.nhnieuws.nl/nieuws/365687/samenvatting-rkav-volendam-zet-opmars-voort-en-is-ook-te-sterk-voor-afc",
+    "https://drimble.nl/regio/overijssel/zwolle/108461487/rkav-volendam-treft-roda-jc-in-tweede-ronde-knvb-beker.html"
+   ]
   },
   {
    "id": "voetbal-knvb-beker-2026-12-03-ajax-fc-den-bosch",
