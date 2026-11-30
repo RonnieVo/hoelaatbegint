@@ -270,3 +270,33 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
 .navbox.more-right .nav-next{display:grid;place-items:center;position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:var(--orange);color:var(--night);cursor:pointer;z-index:3}
 @media (max-width:760px){.navbox{width:100%;margin-left:0;order:3}}
 .site-head .brand{flex:none}
+
+/* Mobiel: logo + hamburger bovenin; daaronder alleen 'Vandaag' en wat er vandaag speelt; alle sporten in het menu-scherm */
+.burger,.all-chip,.sheet{display:none}
+@media (max-width:760px){
+  .site-head .wrap{gap:10px}
+  .site-head .ig{display:none}
+  .burger{display:grid;place-items:center;order:2;margin-left:auto;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer}
+  .burger svg{width:26px;height:26px}.burger .b-close{display:none}
+  .menu-open .burger .b-open{display:none}.menu-open .burger .b-close{display:block}
+  .nav>details.dd:not(.hot){display:none}
+  .all-chip{display:inline-flex;align-items:center;white-space:nowrap;font:600 15px/1 var(--display);text-transform:uppercase;letter-spacing:.6px;color:#cfd6e0;background:transparent;border:1px solid #2A3B52;border-radius:999px;padding:9px 12px;cursor:pointer}
+  .sheet:not([hidden]){display:block;position:fixed;left:0;right:0;bottom:0;top:var(--sheet-top,64px);z-index:70;background:var(--night);overflow:auto;padding:14px 0 40px}
+  .sheet-h{font:700 12px/1 var(--body);letter-spacing:1px;text-transform:uppercase;color:#8EA0B5;margin:10px 2px 12px}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+  .tile{position:relative;display:flex;align-items:center;gap:10px;background:var(--night-2);color:#fff;text-decoration:none;border-radius:12px;padding:15px 12px;font:700 17px/1.1 var(--display);text-transform:uppercase;letter-spacing:.4px}
+  .tile .mi svg{width:24px;height:24px;display:block}
+  .tile.hot{box-shadow:inset 0 0 0 2px var(--orange)}
+  .tile-k{position:absolute;top:-8px;right:8px;font:700 10px/1 var(--body);letter-spacing:.5px;background:var(--orange);color:var(--night);border-radius:999px;padding:3px 6px}
+  .quick{display:flex;flex-wrap:wrap;gap:8px}
+  .quick a{display:inline-flex;align-items:center;gap:6px;color:#cfd6e0;text-decoration:none;border:1px solid #2A3B52;border-radius:999px;padding:9px 13px;font-size:14px}
+  .quick a svg{width:16px;height:16px}
+  body.menu-open{overflow:hidden}
+}
+@media (max-width:760px){
+  .nav{gap:2px}
+  .nav a,.nav summary{font-size:15px!important;padding:9px 8px!important}
+  .nav a.today{padding:9px 11px!important}
+  .nav .dd.hot>summary::after{display:none}
+  .all-chip{font-size:14px;padding:8px 11px;margin-left:4px}
+}

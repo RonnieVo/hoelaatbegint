@@ -105,4 +105,17 @@
     nav.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
     box.querySelector(".nav-next").addEventListener("click", function () { nav.scrollBy({ left: nav.clientWidth * 0.7, behavior: "smooth" }); });
   }
+
+  // Mobiel menu-scherm (hamburger / 'Alle sporten')
+  var sheet = document.getElementById("sheet"), burger = document.querySelector(".burger");
+  if (sheet && burger) {
+    var setOpen = function (open) {
+      if (open) document.documentElement.style.setProperty("--sheet-top", document.querySelector(".site-head").getBoundingClientRect().bottom + "px");
+      sheet.hidden = !open; document.body.classList.toggle("menu-open", open); burger.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    burger.addEventListener("click", function () { setOpen(sheet.hidden); });
+    var chip = document.querySelector(".all-chip"); if (chip) chip.addEventListener("click", function () { setOpen(true); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) setOpen(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 760 && !sheet.hidden) setOpen(false); });
+  }
 })();

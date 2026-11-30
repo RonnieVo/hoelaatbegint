@@ -361,7 +361,14 @@ BASE_TPL = r"""<!doctype html>
 {% else %}<a class="promo" href="{{ x }}" title="{{ label }}: vandaag"{% if x == active_path %} aria-current="page"{% endif %}><span class="promo-dot" aria-hidden="true"></span>{{ label }}</a>
 {% endif %}{% endfor %}<details class="more dd plain"><summary{% if active_path in more_nav|map(attribute=2)|list %} aria-current="page"{% endif %}>Meer</summary>
 <div class="more-panel">{% for key, n, u in more_nav if key not in hot_keys %}<a href="{{ u }}"{% if u == active_path %} aria-current="page"{% endif %}><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div></details>
-</nav><button class="nav-next" type="button" aria-label="Meer sporten"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>{% if cfg.instagram_url %}<a class="ig" href="{{ cfg.instagram_url }}" rel="noopener" target="_blank" aria-label="Volg ons op Instagram">{{ ig|safe }}</a>{% endif %}</div></header>
+</nav><button class="nav-next" type="button" aria-label="Meer sporten"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>{% if cfg.instagram_url %}<a class="ig" href="{{ cfg.instagram_url }}" rel="noopener" target="_blank" aria-label="Volg ons op Instagram">{{ ig|safe }}</a>{% endif %}
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><svg class="b-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="b-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sheet" id="sheet" hidden><div class="wrap">
+<p class="sheet-h">Sporten</p>
+<div class="tiles">{% for kind, key, label, x in nav_items %}<a class="tile{% if key in hot_keys %} hot{% endif %}" href="{{ x[0][1] if kind == 'dd' else x }}"><span class="mi">{{ icons[key]|safe }}</span>{{ label }}{% if key in hot_keys %}<span class="tile-k">vandaag</span>{% endif %}</a>{% endfor %}{% for key, n, u in more_nav if key not in hot_keys %}<a class="tile" href="{{ u }}"><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div>
+<p class="sheet-h">Handig</p>
+<div class="quick"><a href="/vandaag/">Sport op tv vandaag</a><a href="/eredivisie/">Eredivisie</a><a href="/knvb-beker/">KNVB Beker</a><a href="/formule-1/stand/">F1 stand</a><a href="/formule-1/kalender/">F1 kalender</a><a href="/wk-darts/">WK darts schema</a><a href="/agenda/">Agenda-abonnement</a>{% if cfg.instagram_url %}<a href="{{ cfg.instagram_url }}" rel="noopener" target="_blank">{{ ig|safe }} Instagram</a>{% endif %}</div>
+</div></div></header>
 <main id="main">
 {{ body|safe }}
 {% if author %}<section class="author-sec"><div class="wrap"><aside class="author" aria-label="Over de auteur">
