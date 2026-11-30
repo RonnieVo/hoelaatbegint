@@ -5130,6 +5130,144 @@
     "ai"
    ],
    "clubs": []
+  },
+  {
+   "id": "glory-collision-10-voorrondes",
+   "sport": "glory",
+   "tournament": "glory",
+   "title": "Glory Collision 10: voorrondes",
+   "start": "2026-12-12T16:45:00Z",
+   "round": "Voorrondes",
+   "city": "Arnhem",
+   "venue": "GelreDome",
+   "broadcaster": "kijk",
+   "tv_detail": "KIJK (pay-per-view), vanaf 18:00 ook Veronica",
+   "nl": true,
+   "sources": [
+    "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica",
+    "https://glorykickboxing.com/watch"
+   ],
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
+  },
+  {
+   "id": "glory-collision-10-main-card",
+   "sport": "glory",
+   "tournament": "glory",
+   "title": "Glory Collision 10: Kromah – Plazibat",
+   "start": "2026-12-12T19:00:00Z",
+   "round": "Main card",
+   "city": "Arnhem",
+   "venue": "GelreDome",
+   "broadcaster": "kijk",
+   "tv_detail": "KIJK (pay-per-view)",
+   "nl": true,
+   "index": true,
+   "sources": [
+    "https://glorykickboxing.com/watch",
+    "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
+   ],
+   "note": "Main event: Mory Kromah verdedigt de zwaargewichttitel tegen Antonio Plazibat. Ook o.a. Donovan Wisse, Tarik Khbabez en een welterweight grand prix.",
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://glorykickboxing.com/watch"
+  },
+  {
+   "id": "glory-rivals-7",
+   "sport": "glory",
+   "tournament": "glory",
+   "title": "Glory Rivals 7",
+   "start": "2027-01-16T17:00:00Z",
+   "round": "Gevechtsavond",
+   "city": "Almere",
+   "venue": "Topsportcentrum Almere",
+   "nl": true,
+   "sources": [
+    "https://glorykickboxing.com/watch",
+    "https://en.wikipedia.org/wiki/2027_in_Glory"
+   ],
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://glorykickboxing.com/watch"
+  },
+  {
+   "id": "glory-111",
+   "sport": "glory",
+   "tournament": "glory",
+   "title": "Glory 111",
+   "start": "2027-02-06T17:00:00Z",
+   "round": "Gevechtsavond · start Glory Invitational",
+   "city": "Rotterdam",
+   "venue": "RTM Stage",
+   "nl": true,
+   "sources": [
+    "https://glorykickboxing.com/watch",
+    "https://glorykickboxing.com/news/glory-launches-the-2027-glory-invitational"
+   ],
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://glorykickboxing.com/watch"
+  },
+  {
+   "id": "ufc-fight-night-riyadh-2026-12-05",
+   "sport": "ufc",
+   "tournament": "ufc",
+   "title": "UFC Fight Night: Adesanya – Magomedov",
+   "start": "2026-12-05T18:00:00Z",
+   "round": "Fight Night",
+   "city": "Riyad",
+   "venue": "The Venue",
+   "broadcaster": "hbo",
+   "tv_detail": "HBO Max (Sport add-on)",
+   "nl": false,
+   "sources": [
+    "https://www.ziggo.nl/entertainment/sport/ufc",
+    "https://www.tapology.com/fightcenter/promotions/1-ultimate-fighting-championship-ufc"
+   ],
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://www.ziggo.nl/entertainment/sport/ufc"
+  },
+  {
+   "id": "ufc-335",
+   "sport": "ufc",
+   "tournament": "ufc",
+   "title": "UFC 335: Oliveira – Lopes",
+   "start": "2026-12-13T02:00:00Z",
+   "round": "Main card",
+   "city": "Las Vegas",
+   "venue": "T-Mobile Arena",
+   "broadcaster": "hbo",
+   "tv_detail": "HBO Max (Sport add-on)",
+   "nl": false,
+   "index": true,
+   "time_note": "nacht van zaterdag op zondag",
+   "sources": [
+    "https://www.ziggo.nl/entertainment/sport/ufc",
+    "https://www.postwrestling.com/2026/08/25/ufc-335-ufc-336-dates-and-locations-confirmed-to-close-out-2026/"
+   ],
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://www.ziggo.nl/entertainment/sport/ufc"
   }
  ]
 }

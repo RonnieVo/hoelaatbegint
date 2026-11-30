@@ -21,8 +21,9 @@ OUT = ROOT / "dist" / "social"
 FONTS = (ROOT / "site" / "assets" / "fonts").as_uri()
 EMOJI_FONT = (ROOT / "social" / "fonts" / "noto-emoji-sport.woff2").as_uri()
 LOGO = (ROOT / "site" / "assets" / "logo.svg").read_text()
-TAGS = {"darts": "#wkdarts #darts", "voetbal": "#oranje #nederlandselftal", "handbal": "#handbal #ekhandbal",
-        "f1": "#f1 #formule1", "hockey": "#hockey #proleague", "schaatsen": "#schaatsen", "veldrijden": "#veldrijden #cyclocross", "clubs": "#voetbal #eredivisie #europeesvoetbal", "leeuwinnen": "#oranjeleeuwinnen #leeuwinnen"}
+TAGS = {"darts": "#darts #pdc", "voetbal": "#oranje #nederlandselftal", "handbal": "#handbal #ekhandbal",
+        "f1": "#f1 #formule1", "hockey": "#hockey #proleague", "schaatsen": "#schaatsen", "veldrijden": "#veldrijden #cyclocross", "clubs": "#voetbal #eredivisie #europeesvoetbal", "leeuwinnen": "#oranjeleeuwinnen #leeuwinnen",
+        "glory": "#glory #glorykickboxing #kickboksen", "ufc": "#ufc #mma"}
 
 CSS = f"""
 @font-face{{font-family:B;font-weight:800;src:url({FONTS}/barlow-condensed-latin-800-normal.woff2)}}
@@ -76,12 +77,12 @@ def page(kicker, title, inner, list_top=470, foot_left="Alle tijden in Nederland
 
 # Sportlabel boven elke regel, zodat je in één oogopslag ziet welke sport het is
 SPORT_TAG = {"clubs": "Voetbal", "voetbal": "Oranje", "leeuwinnen": "Oranje Leeuwinnen", "f1": "Formule 1", "darts": "Darts",
-             "schaatsen": "Schaatsen", "veldrijden": "Veldrijden", "handbal": "Handbal", "hockey": "Hockey"}
+             "schaatsen": "Schaatsen", "veldrijden": "Veldrijden", "handbal": "Handbal", "hockey": "Hockey", "glory": "Kickboksen · Glory", "ufc": "MMA · UFC"}
 
 
 # Sport-emoji uit Noto Emoji (open source, SIL OFL; zwart-wit lettertype, dus in oranje te kleuren). Subset in social/fonts/.
 EMOJI = {"clubs": "\u26BD", "voetbal": "\u26BD", "leeuwinnen": "\U0001F981", "f1": "\U0001F3CE", "darts": "\U0001F3AF",
-         "schaatsen": "\u26F8", "veldrijden": "\U0001F6B4", "handbal": "\U0001F93E", "hockey": "\U0001F3D1"}
+         "schaatsen": "\u26F8", "veldrijden": "\U0001F6B4", "handbal": "\U0001F93E", "hockey": "\U0001F3D1", "glory": "\U0001F94A", "ufc": "\U0001F94A"}
 
 
 def icon(e):
@@ -235,7 +236,8 @@ def ronde(day):
     return None, None, None
 
 
-MULTI = {"darts", "schaatsen", "handbal", "f1"}  # sporten met meerdaagse toernooien/weekenden
+MULTI = {"darts", "schaatsen", "handbal", "f1", "glory", "ufc"}
+SINGLE = {"glory", "ufc"}  # één gevechtsavond is genoeg voor een eigen post
 
 
 def toernooien(day):
@@ -247,10 +249,13 @@ def toernooien(day):
         mine = [e for e in evs if e["tournament"] == slug]
         block = [e for e in mine if day <= e["day"] <= day + timedelta(days=3)]
         before = [e for e in mine if day - timedelta(days=3) <= e["day"] < day]
-        if len(block) < 2 or block[0]["day"] != day or before:
+        if len(block) < (1 if block and block[0]["sport"] in SINGLE else 2) or block[0]["day"] != day or before:
             continue
         t = json.loads((ROOT / "data" / "tournaments.json").read_text(encoding="utf-8")).get(slug, {"name": slug})
         name_t = t.get("name", slug)
+        if block[0]["sport"] in SINGLE and ":" in block[0]["title"]:  # gevechtsavond: kop = 'Glory Collision 10', regels = 'Voorrondes', 'Kromah – Plazibat'
+            name_t = block[0]["title"].split(":")[0]
+            block = [{**e, "title": (lambda x: x[:1].upper() + x[1:])(e["title"].split(":", 1)[1].strip()) if e["title"].startswith(name_t + ":") else e["title"]} for e in block]
         rounds = [e.get("round") for e in block]
         use_round = block[0]["sport"] == "darts" and all(rounds) and len(set(rounds)) == len(rounds)  # darts: sessies heten naar de ronde
         label = (lambda e: e["round"]) if use_round else (lambda e: e["title"])
@@ -274,7 +279,7 @@ def toernooien(day):
 
 # Extra posts (toernooi + Eredivisie-speelronde): max 2 per dag, gespreid over de dag.
 # Zapier pakt een post pas op als het geplande tijdstip (.ts) voorbij is (zie site/build.py, feed.xml).
-PRIO = ["f1", "darts", "schaatsen", "eredivisie", "handbal"]  # bij meer dan 2 kandidaten wint de eerste
+PRIO = ["f1", "glory", "darts", "schaatsen", "eredivisie", "ufc", "handbal"]  # bij meer dan 2 kandidaten wint de eerste
 SLOTS = [(12, 0), (17, 0)]  # Nederlandse tijd; dagpost blijft 07:00
 MAX_EXTRA = 2
 

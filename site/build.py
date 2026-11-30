@@ -41,6 +41,8 @@ SPORTS = {
     "handbal": {"name": "Handbal", "page": "ek-handbal-vrouwen", "minutes": 100},
     "leeuwinnen": {"name": "Leeuwinnen", "page": "oranje-leeuwinnen", "minutes": 120},
     "hockey": {"name": "Hockey", "page": "hockey", "minutes": 90},
+    "glory": {"name": "Glory", "page": "glory", "minutes": 240},
+    "ufc": {"name": "UFC", "page": "ufc", "minutes": 180},
 }
 # Hoofdmenu: per sport een uitklapmenu met de subpagina's waar zoekvolume op zit. De rest onder "Meer sporten".
 NAV = [
@@ -55,8 +57,11 @@ NAV = [
     ("voetbal", "Oranje", [("Programma Oranje", "/nederlands-elftal/"), ("EK 2028", "/ek-2028/"),
                            ("Oranje Leeuwinnen", "/oranje-leeuwinnen/")]),
 ]
-MORE_NAV = [("veldrijden", "Veldrijden", "/veldrijden/"), ("handbal", "Handbal", "/ek-handbal-vrouwen/"), ("hockey", "Hockey", "/hockey/")]
+MORE_NAV = [("veldrijden", "Veldrijden", "/veldrijden/"), ("glory", "Glory", "/glory/"), ("ufc", "UFC", "/ufc/"),
+            ("handbal", "Handbal", "/ek-handbal-vrouwen/"), ("hockey", "Hockey", "/hockey/")]
 ICONS = {
+    "glory": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2" stroke-linejoin="round"><path d="M7 11V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v6a5 5 0 0 1-5 5H9a4 4 0 0 1-4-4v-1.5A1.5 1.5 0 0 1 6.5 11z"/><path d="M8 21h8" stroke="#FF6A13"/><path d="M10 11h5" stroke="#FF6A13"/></svg>',
+    "ufc": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M9 9v4a3 3 0 0 0 6 0V9" stroke="#FF6A13"/></svg>',
     "darts": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#FF6A13" stroke="none"/></svg>',
     "voetbal": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="#FF6A13" stroke="none"/></svg>',
     "leeuwinnen": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="#FF6A13" stroke="none"/><path d="M17 3.5l1.5 1.5M19.5 7.5h1.5" stroke="#FF6A13"/></svg>',
@@ -134,7 +139,8 @@ def prep(e, broadcasters, now):
 ORGANIZERS = {"f1": ("Formula 1", "https://www.formula1.com"), "darts": ("PDC", "https://www.pdc.tv"),
               "schaatsen": ("ISU", "https://www.isu.org"), "veldrijden": ("UCI", "https://www.uci.org"),
               "handbal": ("EHF", "https://www.eurohandball.com"), "hockey": ("FIH", "https://www.fih.hockey"),
-              "voetbal": ("UEFA", "https://www.uefa.com"), "leeuwinnen": ("UEFA", "https://www.uefa.com")}
+              "voetbal": ("UEFA", "https://www.uefa.com"), "leeuwinnen": ("UEFA", "https://www.uefa.com"),
+              "glory": ("Glory Kickboxing", "https://glorykickboxing.com"), "ufc": ("UFC", "https://www.ufc.com")}
 
 
 def organizer(e):
@@ -233,7 +239,7 @@ def jsonld_event(e):
         "eventStatus": {"gepland": "https://schema.org/EventScheduled", "verplaatst": "https://schema.org/EventRescheduled",
                         "afgelast": "https://schema.org/EventCancelled"}.get(e.get("status", "gepland"), "https://schema.org/EventScheduled"),
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "sport": {"clubs": "Voetbal", "voetbal": "Voetbal", "leeuwinnen": "Voetbal"}.get(e["sport"], e["sport_name"]),
+        "sport": {"clubs": "Voetbal", "voetbal": "Voetbal", "leeuwinnen": "Voetbal", "glory": "Kickboksen", "ufc": "MMA"}.get(e["sport"], e["sport_name"]),
         "location": {"@type": "Place", "name": e.get("venue") or e.get("city") or e["title"], "address": address},
         "image": [f"{BASE}/assets/og/{og}.png"],
         "description": desc,
@@ -336,10 +342,11 @@ BASE_TPL = r"""<!doctype html>
 <a class="brand" href="/" aria-label="hoelaatbegint.nl, naar de homepage">{{ logo|safe }}<span>hoelaat<b>begint</b><i>.nl</i></span></a>
 <nav class="nav" aria-label="Sporten">
 <a class="today" href="/vandaag/">Vandaag</a>
-{% for key, label, subs in nav %}{% set here = active_path in subs|map(attribute=1)|list %}<details class="more dd"><summary{% if here %} aria-current="page"{% endif %}>{{ label }}</summary>
+{% for key, n, u in promo_nav %}<a class="promo" href="{{ u }}" title="{{ n }}: vandaag"{% if u == active_path %} aria-current="page"{% endif %}><span class="promo-dot" aria-hidden="true"></span>{{ n }}</a>
+{% endfor %}{% for key, label, subs in nav %}{% set here = active_path in subs|map(attribute=1)|list %}<details class="more dd"><summary{% if here %} aria-current="page"{% endif %}>{{ label }}</summary>
 <div class="more-panel">{% for n, u in subs %}<a href="{{ u }}"{% if u == active_path %} aria-current="page"{% endif %}>{% if loop.first %}<span class="mi">{{ icons[key]|safe }}</span>{% endif %}{{ n }}</a>{% endfor %}</div></details>
 {% endfor %}<details class="more dd plain"><summary{% if active_path in more_nav|map(attribute=2)|list %} aria-current="page"{% endif %}>Meer</summary>
-<div class="more-panel">{% for key, n, u in more_nav %}<a href="{{ u }}"{% if u == active_path %} aria-current="page"{% endif %}><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div></details>
+<div class="more-panel">{% for key, n, u in more_nav if key not in promo_keys %}<a href="{{ u }}"{% if u == active_path %} aria-current="page"{% endif %}><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div></details>
 </nav>{% if cfg.instagram_url %}<a class="ig" href="{{ cfg.instagram_url }}" rel="noopener" target="_blank" aria-label="Volg ons op Instagram">{{ ig|safe }}</a>{% endif %}</div></header>
 <main id="main">
 {{ body|safe }}
@@ -662,6 +669,12 @@ def main():
     env = Environment(loader=BaseLoader(), autoescape=True)
     _daily = sorted((ROOT / "social" / "posts").glob("daily-*.jpg")) if (ROOT / "social" / "posts").exists() else []
     env.globals["ig_post"] = f"/social/posts/{_daily[-1].name}" if _daily else ""  # nieuwste dagpost als voorbeeld in de Instagram-pop-up
+    # Sporten uit 'Meer' met een evenement vandaag (of vannacht vóór 08:00) staan die dag los in het hoofdmenu
+    _today = now.astimezone(NL).date()
+    _promo = {e["sport"] for e in events if e.get("start") and (e["day"] == _today or (e["day"] == _today + timedelta(days=1) and e["local"].hour < 8))
+              and e["end_dt"] >= now}
+    env.globals["promo_nav"] = [m for m in MORE_NAV if m[0] in _promo]
+    env.globals["promo_keys"] = [m[0] for m in env.globals["promo_nav"]]
     env.globals.update(nav=NAV, more_nav=MORE_NAV, months=MONTHS, ig=IG_ICON, cal=CAL_ICON, bell=BELL_ICON, share=SHARE_ICON, slug=slugify,
                        icons=ICONS, sports=SPORTS, built=built_label, base=BASE, cfg=CONFIG)
     base_tpl = env.from_string(BASE_TPL)

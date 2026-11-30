@@ -1236,5 +1236,129 @@
     "/psv/"
    ]
   ]
+ },
+ "glory": {
+  "sport": "glory",
+  "slug": "glory",
+  "name": "Glory",
+  "h1": "Glory kickboksen: hoe laat begint het?",
+  "title": "Glory kickboksen 2026/27: programma, aanvang en waar kijken",
+  "description": "Alle Glory-kickboksavonden met aanvangstijd in Nederlandse tijd en zender (KIJK, Veronica). Met Collision 10 in de GelreDome op 12 december.",
+  "answer": "Het volgende grote Glory-evenement is <strong>Collision 10</strong> op <strong>zaterdag 12 december</strong> in de GelreDome in Arnhem. De uitzending begint om <strong>17:45</strong> op <strong>KIJK</strong> (pay-per-view). De voorrondes zijn vanaf 18:00 ook op Veronica.",
+  "facts": [
+   [
+    "Organisatie",
+    "Glory Kickboxing"
+   ],
+   [
+    "In Nederland",
+    "KIJK (pay-per-view), voorrondes soms op Veronica"
+   ],
+   [
+    "Volgende grote avond",
+    "Collision 10, 12 december 2026, GelreDome"
+   ],
+   [
+    "Bijgewerkt",
+    "automatisch, dagelijks gecontroleerd"
+   ]
+  ],
+  "intro": "Glory is de grootste kickboksorganisatie ter wereld en houdt veel gala's in Nederland. Per avond zie je hoe laat de uitzending begint, wanneer de main card start en waar je kunt kijken.",
+  "faq": [
+   [
+    "Hoe laat begint Glory Collision 10?",
+    "De uitzending begint zaterdag 12 december om 17:45 op KIJK. De voorrondes zijn vanaf 18:00 ook op Veronica te zien. De main card met Kromah – Plazibat begint rond 20:00."
+   ],
+   [
+    "Waar kijk je Glory in Nederland?",
+    "De grote Glory-avonden zijn live te zien op KIJK via pay-per-view. Bij Collision 10 kost een ticket 21,99 euro; de voorrondes zijn ook op Veronica."
+   ],
+   [
+    "Wanneer is het volgende Glory-evenement?",
+    "Na Collision 10 volgen Glory Rivals 7 op 16 januari 2027 in Almere en Glory 111 op 6 februari 2027 in Rotterdam, waar de Glory Invitational begint."
+   ]
+  ],
+  "sources": [
+   [
+    "Glory Kickboxing: evenementen",
+    "https://glorykickboxing.com/watch"
+   ],
+   [
+    "Talpa: Collision 10 op KIJK en Veronica",
+    "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
+   ]
+  ],
+  "related": [
+   [
+    "UFC",
+    "/ufc/"
+   ],
+   [
+    "Sport op tv vandaag",
+    "/vandaag/"
+   ]
+  ]
+ },
+ "ufc": {
+  "sport": "ufc",
+  "slug": "ufc",
+  "name": "UFC",
+  "h1": "UFC: hoe laat begint het in Nederland?",
+  "title": "UFC vanavond: hoe laat, waar kijken en de main card in NL-tijd",
+  "description": "Alle UFC-evenementen met de aanvang van de main card in Nederlandse tijd en waar je kijkt (HBO Max). Met de gevechten van Nederlanders zoals Reinier de Ridder.",
+  "answer": "De UFC is in Nederland live te zien op <strong>HBO Max</strong> met de Sport add-on. Grote UFC-avonden in de Verenigde Staten beginnen <strong>'s nachts</strong>: de main card start meestal rond <strong>03:00 of 04:00</strong> Nederlandse tijd.",
+  "facts": [
+   [
+    "Organisatie",
+    "Ultimate Fighting Championship (UFC)"
+   ],
+   [
+    "In Nederland",
+    "HBO Max met Sport add-on, soms Eurosport 1"
+   ],
+   [
+    "Nederlanders",
+    "o.a. Reinier de Ridder (lichtzwaargewicht)"
+   ],
+   [
+    "Bijgewerkt",
+    "automatisch, dagelijks gecontroleerd"
+   ]
+  ],
+  "intro": "Hier staan de UFC-avonden met de tijden in Nederlandse tijd. Vecht er een Nederlander, dan zie je dat bij het evenement. Avonden in Amerika vallen bij ons in de nacht van zaterdag op zondag.",
+  "faq": [
+   [
+    "Hoe laat begint de UFC in Nederland?",
+    "Bij evenementen in de VS begint de main card meestal tussen 03:00 en 04:00 's nachts Nederlandse tijd, de prelims twee uur eerder. Evenementen in Europa of het Midden-Oosten beginnen 's avonds."
+   ],
+   [
+    "Waar kijk je UFC in Nederland?",
+    "Alle UFC-evenementen zijn live op HBO Max met de Sport add-on. Sommige avonden zijn ook op Eurosport 1 te zien."
+   ],
+   [
+    "Wanneer vecht Reinier de Ridder weer?",
+    "Zodra het volgende gevecht van Reinier de Ridder bekend is, staat het hier met datum en tijd. Zijn laatste gevecht was op 22 augustus 2026 in Sacramento, waar hij Roman Dolidze versloeg."
+   ]
+  ],
+  "sources": [
+   [
+    "UFC op HBO Max (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/ufc"
+   ],
+   [
+    "UFC.com: Reinier de Ridder",
+    "https://www.ufc.com/athlete/reinier-de-ridder"
+   ]
+  ],
+  "related": [
+   [
+    "Glory kickboksen",
+    "/glory/"
+   ],
+   [
+    "Sport op tv vandaag",
+    "/vandaag/"
+   ]
+  ]
  }
 }

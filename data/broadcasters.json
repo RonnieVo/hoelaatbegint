@@ -23,5 +23,17 @@
   "url": "https://www.espn.nl",
   "affiliate_url": "",
   "paid": true
+ },
+ "hbo": {
+  "name": "HBO Max",
+  "url": "https://www.hbomax.com/nl",
+  "affiliate_url": "",
+  "paid": true
+ },
+ "kijk": {
+  "name": "KIJK",
+  "url": "https://www.kijk.nl",
+  "affiliate_url": "",
+  "paid": true
  }
 }
