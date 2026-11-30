@@ -23,7 +23,7 @@ EMOJI_FONT = (ROOT / "social" / "fonts" / "noto-emoji-sport.woff2").as_uri()
 LOGO = (ROOT / "site" / "assets" / "logo.svg").read_text()
 TAGS = {"darts": "#darts #pdc", "voetbal": "#oranje #nederlandselftal", "handbal": "#handbal #ekhandbal",
         "f1": "#f1 #formule1", "hockey": "#hockey #proleague", "schaatsen": "#schaatsen", "veldrijden": "#veldrijden #cyclocross", "clubs": "#voetbal #eredivisie #europeesvoetbal", "leeuwinnen": "#oranjeleeuwinnen #leeuwinnen",
-        "glory": "#glory #glorykickboxing #kickboksen", "ufc": "#ufc #mma"}
+        "glory": "#glory #glorykickboxing #kickboksen", "ufc": "#ufc #mma", "boksen": "#boksen #ricoverhoeven"}
 
 CSS = f"""
 @font-face{{font-family:B;font-weight:800;src:url({FONTS}/barlow-condensed-latin-800-normal.woff2)}}
@@ -77,12 +77,12 @@ def page(kicker, title, inner, list_top=470, foot_left="Alle tijden in Nederland
 
 # Sportlabel boven elke regel, zodat je in één oogopslag ziet welke sport het is
 SPORT_TAG = {"clubs": "Voetbal", "voetbal": "Oranje", "leeuwinnen": "Oranje Leeuwinnen", "f1": "Formule 1", "darts": "Darts",
-             "schaatsen": "Schaatsen", "veldrijden": "Veldrijden", "handbal": "Handbal", "hockey": "Hockey", "glory": "Kickboksen · Glory", "ufc": "MMA · UFC"}
+             "schaatsen": "Schaatsen", "veldrijden": "Veldrijden", "handbal": "Handbal", "hockey": "Hockey", "glory": "Kickboksen · Glory", "ufc": "MMA · UFC", "boksen": "Boksen"}
 
 
 # Sport-emoji uit Noto Emoji (open source, SIL OFL; zwart-wit lettertype, dus in oranje te kleuren). Subset in social/fonts/.
 EMOJI = {"clubs": "\u26BD", "voetbal": "\u26BD", "leeuwinnen": "\U0001F981", "f1": "\U0001F3CE", "darts": "\U0001F3AF",
-         "schaatsen": "\u26F8", "veldrijden": "\U0001F6B4", "handbal": "\U0001F93E", "hockey": "\U0001F3D1", "glory": "\U0001F94A", "ufc": "\U0001F94A"}
+         "schaatsen": "\u26F8", "veldrijden": "\U0001F6B4", "handbal": "\U0001F93E", "hockey": "\U0001F3D1", "glory": "\U0001F94A", "ufc": "\U0001F94A", "boksen": "\U0001F94A"}
 
 
 def icon(e):
@@ -236,8 +236,8 @@ def ronde(day):
     return None, None, None
 
 
-MULTI = {"darts", "schaatsen", "handbal", "f1", "glory", "ufc"}
-SINGLE = {"glory", "ufc"}  # één gevechtsavond is genoeg voor een eigen post
+MULTI = {"darts", "schaatsen", "handbal", "f1", "glory", "ufc", "boksen"}
+SINGLE = {"glory", "ufc", "boksen"}  # één gevechtsavond is genoeg voor een eigen post
 
 
 def toernooien(day):
@@ -279,7 +279,7 @@ def toernooien(day):
 
 # Extra posts (toernooi + Eredivisie-speelronde): max 2 per dag, gespreid over de dag.
 # Zapier pakt een post pas op als het geplande tijdstip (.ts) voorbij is (zie site/build.py, feed.xml).
-PRIO = ["f1", "glory", "darts", "schaatsen", "eredivisie", "ufc", "handbal"]  # bij meer dan 2 kandidaten wint de eerste
+PRIO = ["boksen", "f1", "glory", "darts", "schaatsen", "eredivisie", "ufc", "handbal"]  # bij meer dan 2 kandidaten wint de eerste
 SLOTS = [(12, 0), (17, 0)]  # Nederlandse tijd; dagpost blijft 07:00
 MAX_EXTRA = 2
 

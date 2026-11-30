@@ -43,7 +43,10 @@ SPORTS = {
     "hockey": {"name": "Hockey", "page": "hockey", "minutes": 90},
     "glory": {"name": "Glory", "page": "glory", "minutes": 240},
     "ufc": {"name": "UFC", "page": "ufc", "minutes": 180},
+    "boksen": {"name": "Boksen", "page": "rico-verhoeven", "minutes": 240},
 }
+# Vechterspagina's: elk gevecht (Glory/UFC/boksen) met deze naam komt ook op /<slug>/
+FIGHTERS = {"rico-verhoeven": "Rico Verhoeven", "reinier-de-ridder": "Reinier de Ridder"}
 # Hoofdmenu: per sport een uitklapmenu met de subpagina's waar zoekvolume op zit. De rest onder "Meer sporten".
 NAV = [
     ("f1", "Formule 1", [("Alle F1-tijden", "/formule-1/"), ("Formule 1 vandaag", "/formule-1/vandaag/"),
@@ -57,10 +60,11 @@ NAV = [
     ("voetbal", "Oranje", [("Programma Oranje", "/nederlands-elftal/"), ("EK 2028", "/ek-2028/"),
                            ("Oranje Leeuwinnen", "/oranje-leeuwinnen/")]),
 ]
-MORE_NAV = [("veldrijden", "Veldrijden", "/veldrijden/"), ("glory", "Glory", "/glory/"), ("ufc", "UFC", "/ufc/"),
+MORE_NAV = [("veldrijden", "Veldrijden", "/veldrijden/"), ("glory", "Glory", "/glory/"), ("ufc", "UFC", "/ufc/"), ("boksen", "Rico Verhoeven", "/rico-verhoeven/"),
             ("handbal", "Handbal", "/ek-handbal-vrouwen/"), ("hockey", "Hockey", "/hockey/")]
 ICONS = {
     "glory": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2" stroke-linejoin="round"><path d="M7 11V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v6a5 5 0 0 1-5 5H9a4 4 0 0 1-4-4v-1.5A1.5 1.5 0 0 1 6.5 11z"/><path d="M8 21h8" stroke="#FF6A13"/><path d="M10 11h5" stroke="#FF6A13"/></svg>',
+    "boksen": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2" stroke-linejoin="round"><path d="M7 11V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v6a5 5 0 0 1-5 5H9a4 4 0 0 1-4-4v-1.5A1.5 1.5 0 0 1 6.5 11z"/><path d="M8 21h8" stroke="#FF6A13"/></svg>',
     "ufc": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M9 9v4a3 3 0 0 0 6 0V9" stroke="#FF6A13"/></svg>',
     "darts": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#FF6A13" stroke="none"/></svg>',
     "voetbal": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="#FF6A13" stroke="none"/></svg>',
@@ -146,7 +150,7 @@ ORGANIZERS = {"f1": ("Formula 1", "https://www.formula1.com"), "darts": ("PDC", 
               "schaatsen": ("ISU", "https://www.isu.org"), "veldrijden": ("UCI", "https://www.uci.org"),
               "handbal": ("EHF", "https://www.eurohandball.com"), "hockey": ("FIH", "https://www.fih.hockey"),
               "voetbal": ("UEFA", "https://www.uefa.com"), "leeuwinnen": ("UEFA", "https://www.uefa.com"),
-              "glory": ("Glory Kickboxing", "https://glorykickboxing.com"), "ufc": ("UFC", "https://www.ufc.com")}
+              "glory": ("Glory Kickboxing", "https://glorykickboxing.com"), "ufc": ("UFC", "https://www.ufc.com")}  # boksen: per gevecht verschillend
 
 
 def organizer(e):
@@ -182,6 +186,8 @@ def indexable(e):
         return ":" not in e["title"]  # de race zelf, niet elke sessie
     if e["sport"] in ("glory", "ufc"):
         return "main card" in rnd  # de pagina van de gevechtsavond
+    if e["sport"] == "boksen":
+        return True
     if e["sport"] == "clubs":
         if "champions league" in rnd or "finale" in rnd:
             return True
@@ -247,7 +253,7 @@ def jsonld_event(e):
         "eventStatus": {"gepland": "https://schema.org/EventScheduled", "verplaatst": "https://schema.org/EventRescheduled",
                         "afgelast": "https://schema.org/EventCancelled"}.get(e.get("status", "gepland"), "https://schema.org/EventScheduled"),
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "sport": {"clubs": "Voetbal", "voetbal": "Voetbal", "leeuwinnen": "Voetbal", "glory": "Kickboksen", "ufc": "MMA"}.get(e["sport"], e["sport_name"]),
+        "sport": {"clubs": "Voetbal", "voetbal": "Voetbal", "leeuwinnen": "Voetbal", "glory": "Kickboksen", "ufc": "MMA", "boksen": "Boksen"}.get(e["sport"], e["sport_name"]),
         "location": {"@type": "Place", "name": e.get("venue") or e.get("city") or e["title"], "address": address},
         "image": [f"{BASE}/assets/og/{og}.png"],
         "description": desc,
@@ -467,7 +473,7 @@ TOURNAMENT = MACROS + r"""
 <section class="hero"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> › {{ t.name }}</div>
 <h1>{{ t.h1 }}</h1>
-<p class="lede">{% if t.sport == "clubs" and next and t.slug != "clubs" %}{{ t.name }} speelt <strong>{{ next.day_label }} om {{ next.time }}</strong>: {{ next.title }}{% if next.tv %}, live op <strong>{{ next.tv_detail }}</strong>{% endif %}. Hieronder het hele programma, in Nederlandse tijd.{% else %}{{ t.answer|safe }}{% endif %}</p>
+<p class="lede">{% if t.sport == "clubs" and next and t.slug != "clubs" %}{{ t.name }} speelt <strong>{{ next.day_label }} om {{ next.time }}</strong>: {{ next.title }}{% if next.tv %}, live op <strong>{{ next.tv_detail }}</strong>{% endif %}. Hieronder het hele programma, in Nederlandse tijd.{% elif t.fighter and next %}{{ t.fighter }} vecht weer op <strong>{{ next.day_label }}{% if next.time %} om {{ next.time }}{% endif %}</strong>: {{ next.title }}{% if next.tv %}, live op <strong>{{ next.tv_detail }}</strong>{% endif %}.{% if not next.time %} De precieze aanvangstijd volgt; zodra die bekend is, staat hij hier.{% endif %}{% else %}{{ t.answer|safe }}{% endif %}</p>
 <div class="byline"><img src="/assets/ronald-64.jpg" alt="" width="28" height="28"><span>Door <a href="/over/">{{ cfg.owner }}</a></span><span class="checked">Laatst gecontroleerd: {{ built }}</span></div>
 </div></section>
 {% if next %}<div class="wrap">{{ answer(next, "Eerstvolgende") }}{{ opinion(next) }}</div>{% endif %}
@@ -477,7 +483,7 @@ TOURNAMENT = MACROS + r"""
 </div></section>
 <section><div class="wrap"><h2>Schema</h2>
 <p class="note">Alle tijden in Nederlandse tijd.</p>
-{% if events %}{{ schedule(events) }}{% else %}<div class="card"><h3>Het programma wordt automatisch geladen</h3><p class="muted">Zodra de eerstvolgende wedstrijden zijn opgehaald, staan ze hier met tijd en zender.</p></div>{% endif %}
+{% if events %}{{ schedule(events) }}{% elif t.fighter %}<div class="card"><h3>Nog geen gevecht gepland</h3><p class="muted">Zodra er een nieuw gevecht van {{ t.fighter }} is aangekondigd, staat het hier met datum, tijd en zender. Abonneer op het schema, dan komt het vanzelf in je agenda.</p></div>{% else %}<div class="card"><h3>Het programma wordt automatisch geladen</h3><p class="muted">Zodra de eerstvolgende wedstrijden zijn opgehaald, staan ze hier met tijd en zender.</p></div>{% endif %}
 {% if t.clubs %}<div class="grid sports" style="margin-top:16px">{% for n, s in t.clubs %}<a class="card sport-card" href="/{{ s }}/"><div class="ico">{{ icons['clubs']|safe }}</div><h3>{{ n }}</h3><p class="next">Programma en zender</p></a>{% endfor %}</div>{% endif %}
 <p style="margin-top:16px"><a class="btn primary" href="/agenda/{{ t.slug }}.ics" data-event="agenda">{{ cal|safe }} Abonneer op dit schema</a></p>
 </div></section>
@@ -662,6 +668,10 @@ def main():
     for e in events_raw:
         if e.get("tournament") not in tournaments_known:
             e["tournament"] = SPORTS[e["sport"]]["page"] if SPORTS[e["sport"]]["page"] in tournaments_known else next(iter(tournaments_known))
+    for e in events_raw:  # gevechten aan de vechterspagina koppelen
+        if e["sport"] in ("glory", "ufc", "boksen"):
+            txt = slugify(e["title"] + " " + " ".join(e.get("participants", [])))
+            e["clubs"] = sorted(set(e.get("clubs", [])) | {f for f in FIGHTERS if f in txt})
     for e in events_raw:  # clubwedstrijden uit de AI-controle aan de juiste clubpagina koppelen
         if e["sport"] == "clubs" and not e.get("clubs"):
             txt = slugify(e["title"] + " " + " ".join(e.get("participants", [])))

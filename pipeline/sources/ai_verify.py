@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 TASKS = {
     "wk-darts": "PDC WK darts 2027 (Alexandra Palace, 11 dec 2026 – 3 jan 2027). Na de loting: alle wedstrijden met een Nederlandse speler, met sessie, dag, starttijd van de sessie en tegenstander. Bronnen: pdc.tv, viaplay.nl, dartsnieuws.com.",
+    "rico-verhoeven": "Het eerstvolgende gevecht van Rico Verhoeven (boksen of kickboksen), als het officieel is aangekondigd. Geef de datum; geef 'start' alleen met de verwachte opkomsttijd van zijn gevecht in UTC als die door organisator of zender is genoemd. Titel als 'Rico Verhoeven – Deontay Wilder'. Met Nederlandse zender (broadcaster of tv_detail, bv. 'DAZN (pay-per-view)'), city, venue en participants ['Rico Verhoeven']. Niets verzinnen: geen bevestigd gevecht = geen item. Bronnen: ad.nl, telegraaf.nl, nos.nl, dazn.com, box.live.",
     "glory": "Alle Glory Kickboxing-evenementen (Collision, genummerde Glory-avonden, Glory Rivals) in de komende 75 dagen. Per avond twee items als de tijden bekend zijn: de uitzending/voorrondes en de main card, met de Nederlandse aanvangstijd en de Nederlandse zender (KIJK, Veronica, ...). Titel als 'Glory Collision 10: Kromah – Plazibat' (main event) of 'Glory Collision 10: voorrondes'. Bronnen: glorykickboxing.com, kijk.nl, talpa.com, ziggo.nl.",
     "ufc": "Alle UFC-evenementen in de komende 45 dagen: genummerde UFC-avonden (PPV) en Fight Nights. Per evenement één item met de aanvang van de MAIN CARD in Nederlandse tijd (let op: avonden in de VS vallen in de nacht van zaterdag op zondag, dan is de datum de zondag) en de Nederlandse zender (meestal HBO Max met Sport add-on, soms Eurosport 1). Titel als 'UFC 335: Oliveira – Lopes'. Zet nl=true en participants alleen als er een Nederlandse vechter op de kaart staat (bv. Reinier de Ridder). Bronnen: ufc.com, ziggo.nl/entertainment/sport/ufc, hbomax.com.",
     "pdc-toernooien": "Alle andere PDC-darttoernooien die op tv komen (NIET het WK): o.a. Players Championship Finals, The Masters, Premier League Darts, UK Open, World Matchplay, World Grand Prix, European Championship, Grand Slam of Darts en World Series-events, in de komende 45 dagen. Geef per sessie de dag en starttijd van de sessie, met de Nederlanders die spelen. Bronnen: pdc.tv, viaplay.nl, dartsnieuws.com.",
@@ -43,13 +44,13 @@ TASKS = {
 }
 
 ALLOWED_SPORTS = {"leeuwinnen", "darts", "handbal", "hockey", "schaatsen", "veldrijden", "voetbal", "f1", "clubs"}
-TASK_SPORT = {"glory": "glory", "ufc": "ufc", "clubs": "clubs", "knvb-beker": "clubs", "wk-darts": "darts", "pdc-toernooien": "darts", "ek-handbal-vrouwen": "handbal", "hockey": "hockey", "schaatsen": "schaatsen",
+TASK_SPORT = {"rico-verhoeven": "boksen", "glory": "glory", "ufc": "ufc", "clubs": "clubs", "knvb-beker": "clubs", "wk-darts": "darts", "pdc-toernooien": "darts", "ek-handbal-vrouwen": "handbal", "hockey": "hockey", "schaatsen": "schaatsen",
               "veldrijden": "veldrijden", "nederlands-elftal": "voetbal", "oranje-leeuwinnen": "leeuwinnen"}
 
 SCHEMA = """Geef als antwoord ALLEEN één codeblok ```json ... ``` met een JSON-array, zonder uitleg of bronvermelding erbuiten.
 Gebruik in tekstwaarden geen dubbele aanhalingstekens. Elk element:
 {"id": "<stabiele id, hergebruik bestaande id als het hetzelfde evenement is>",
- "sport": "darts|handbal|hockey|schaatsen|veldrijden|voetbal|glory|ufc", "tournament": "<slug>",
+ "sport": "darts|handbal|hockey|schaatsen|veldrijden|voetbal|glory|ufc|boksen", "tournament": "<slug>",
  "title": "<korte Nederlandse titel zonder uitleg tussen haakjes, bijv. 'Nederland – Kroatië' of 'Michael van Gerwen – Luke Woodhouse'; bij vrouwenteams: 'Nederland – Slovenië (vrouwen)'>",
  "start": "<ISO-8601 in UTC met Z, alleen als de tijd officieel bevestigd is>",
  "date": "<YYYY-MM-DD als de tijd nog niet bekend is>", "end_date": "<optioneel>",

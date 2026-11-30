@@ -1294,6 +1294,10 @@
     "/ufc/"
    ],
    [
+    "Rico Verhoeven",
+    "/rico-verhoeven/"
+   ],
+   [
     "Sport op tv vandaag",
     "/vandaag/"
    ]
@@ -1352,12 +1356,154 @@
   ],
   "related": [
    [
+    "Reinier de Ridder",
+    "/reinier-de-ridder/"
+   ],
+   [
     "Glory kickboksen",
     "/glory/"
    ],
    [
     "Sport op tv vandaag",
     "/vandaag/"
+   ]
+  ]
+ },
+ "rico-verhoeven": {
+  "sport": "boksen",
+  "slug": "rico-verhoeven",
+  "name": "Rico Verhoeven",
+  "fighter": "Rico Verhoeven",
+  "h1": "Wanneer vecht Rico Verhoeven weer?",
+  "title": "Wanneer vecht Rico Verhoeven weer? Datum, hoe laat en zender",
+  "description": "Het volgende gevecht van Rico Verhoeven: datum, hoe laat hij de ring in stapt (Nederlandse tijd) en op welke zender je kijkt. Automatisch bijgewerkt.",
+  "answer": "Er is nog <strong>geen nieuw gevecht</strong> van Rico Verhoeven vastgelegd. Een bokspartij tegen Deontay Wilder op 11 december ging niet door; Verhoeven richt zich op <strong>2027</strong>. Zodra datum, tijd en zender bekend zijn, staan ze hier.",
+  "facts": [
+   [
+    "Bijnaam",
+    "The King of Kickboxing"
+   ],
+   [
+    "Sport",
+    "Boksen (eerder kickboksen bij Glory)"
+   ],
+   [
+    "Laatste gevecht",
+    "23 mei 2026 tegen Oleksandr Usyk in Gizeh (Egypte)"
+   ]
+  ],
+  "intro": "Rico Verhoeven was jarenlang zwaargewichtkampioen bij Glory en stapte in 2026 over naar het profboksen. Bij zijn gevecht tegen Usyk in mei zochten honderdduizenden Nederlanders hoe laat hij de ring in stapte. Hier zie je bij elk volgend gevecht de datum, de verwachte opkomsttijd in Nederlandse tijd en de zender.",
+  "faq": [
+   [
+    "Wanneer vecht Rico Verhoeven weer?",
+    "Er is nog geen nieuw gevecht vastgelegd. Het geplande gevecht tegen Deontay Wilder op 11 december 2026 ging niet door. Verhoeven richt zich op 2027."
+   ],
+   [
+    "Hoe laat vecht Rico Verhoeven?",
+    "Bij grote boksavonden begint het hoofdgevecht meestal pas laat in de avond, rond 23:00 tot 00:00 Nederlandse tijd, na het voorprogramma. Zodra een gevecht bekend is, staat hier de verwachte tijd van de ringwalk."
+   ],
+   [
+    "Op welke zender is Rico Verhoeven te zien?",
+    "Dat verschilt per gevecht. Zijn gevecht tegen Usyk was live via DAZN pay-per-view. Bij een nieuw gevecht staat de zender hier zodra die bekend is."
+   ],
+   [
+    "Vecht Rico Verhoeven nog bij Glory?",
+    "Nee, Verhoeven legde in 2026 zijn Glory-titel neer en richt zich op het boksen."
+   ]
+  ],
+  "sources": [
+   [
+    "Rico Verhoeven op box.live",
+    "https://box.live/boxers/rico-verhoeven/"
+   ],
+   [
+    "Glory Kickboxing",
+    "https://glorykickboxing.com"
+   ]
+  ],
+  "related": [
+   [
+    "Glory kickboksen",
+    "/glory/"
+   ],
+   [
+    "UFC",
+    "/ufc/"
+   ],
+   [
+    "Reinier de Ridder",
+    "/reinier-de-ridder/"
+   ]
+  ]
+ },
+ "reinier-de-ridder": {
+  "sport": "ufc",
+  "slug": "reinier-de-ridder",
+  "name": "Reinier de Ridder",
+  "fighter": "Reinier de Ridder",
+  "h1": "Wanneer vecht Reinier de Ridder weer?",
+  "title": "Wanneer vecht Reinier de Ridder weer? UFC-datum, hoe laat en zender",
+  "description": "Het volgende UFC-gevecht van Reinier de Ridder: datum, hoe laat in Nederlandse tijd en waar je kijkt (HBO Max). Automatisch bijgewerkt.",
+  "answer": "Er is nog <strong>geen nieuw UFC-gevecht</strong> van Reinier de Ridder aangekondigd. Zodra datum en tijd bekend zijn, staan ze hier. UFC kijk je in Nederland op <strong>HBO Max</strong> met de Sport add-on.",
+  "facts": [
+   [
+    "Bijnaam",
+    "RdR"
+   ],
+   [
+    "Organisatie",
+    "UFC"
+   ],
+   [
+    "Gewichtsklasse",
+    "Lichtzwaargewicht"
+   ],
+   [
+    "Laatste gevecht",
+    "22 augustus 2026, winst tegen Roman Dolidze (Sacramento)"
+   ],
+   [
+    "In Nederland",
+    "HBO Max met Sport add-on"
+   ]
+  ],
+  "intro": "Reinier de Ridder uit Breda is een van de bekendste Nederlandse MMA-vechters en vecht in de UFC. Zijn gevechten in Amerika vallen bij ons vaak in de nacht van zaterdag op zondag. Hier zie je bij elk volgend gevecht de datum en de tijd in Nederlandse tijd.",
+  "faq": [
+   [
+    "Wanneer vecht Reinier de Ridder weer?",
+    "Er is nog geen nieuw gevecht aangekondigd. Zijn laatste gevecht was op 22 augustus 2026, toen hij Roman Dolidze versloeg."
+   ],
+   [
+    "Hoe laat vecht Reinier de Ridder?",
+    "Bij UFC-avonden in de VS begint de main card meestal tussen 03:00 en 04:00 Nederlandse tijd. Staat hij in het voorprogramma, dan vecht hij eerder. Avonden in Europa of het Midden-Oosten beginnen 's avonds."
+   ],
+   [
+    "Waar kijk je Reinier de Ridder?",
+    "Alle UFC-gevechten zijn in Nederland live op HBO Max met de Sport add-on, sommige ook op Eurosport 1."
+   ]
+  ],
+  "sources": [
+   [
+    "UFC.com: Reinier de Ridder",
+    "https://www.ufc.com/athlete/reinier-de-ridder"
+   ],
+   [
+    "UFC op HBO Max (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/ufc"
+   ]
+  ],
+  "related": [
+   [
+    "UFC",
+    "/ufc/"
+   ],
+   [
+    "Rico Verhoeven",
+    "/rico-verhoeven/"
+   ],
+   [
+    "Glory kickboksen",
+    "/glory/"
    ]
   ]
  }
