@@ -19,6 +19,7 @@ import build  # noqa: E402  (hergebruik van de helpers)
 NL = ZoneInfo("Europe/Amsterdam")
 OUT = ROOT / "dist" / "social"
 FONTS = (ROOT / "site" / "assets" / "fonts").as_uri()
+EMOJI_FONT = (ROOT / "social" / "fonts" / "noto-emoji-sport.woff2").as_uri()
 LOGO = (ROOT / "site" / "assets" / "logo.svg").read_text()
 TAGS = {"darts": "#wkdarts #darts", "voetbal": "#oranje #nederlandselftal", "handbal": "#handbal #ekhandbal",
         "f1": "#f1 #formule1", "hockey": "#hockey #proleague", "schaatsen": "#schaatsen", "veldrijden": "#veldrijden #cyclocross", "clubs": "#voetbal #eredivisie #europeesvoetbal", "leeuwinnen": "#oranjeleeuwinnen #leeuwinnen"}
@@ -27,6 +28,7 @@ CSS = f"""
 @font-face{{font-family:B;font-weight:800;src:url({FONTS}/barlow-condensed-latin-800-normal.woff2)}}
 @font-face{{font-family:B;font-weight:700;src:url({FONTS}/barlow-condensed-latin-700-normal.woff2)}}
 @font-face{{font-family:I;font-weight:500;src:url({FONTS}/inter-latin-500-normal.woff2)}}
+@font-face{{font-family:E;src:url({EMOJI_FONT})}}
 @font-face{{font-family:I;font-weight:700;src:url({FONTS}/inter-latin-700-normal.woff2)}}
 *{{box-sizing:border-box}}
 body{{margin:0;width:1080px;height:1350px;background:#0E1A2B;color:#F6F4EF;font-family:I;position:relative;overflow:hidden}}
@@ -43,7 +45,10 @@ h1{{position:absolute;left:72px;right:72px;top:226px;margin:0;font:800 112px/.92
 .foot{{position:absolute;left:72px;right:72px;bottom:60px;display:flex;justify-content:space-between;font:700 30px B;letter-spacing:1px;color:#9fb0c4;text-transform:uppercase}}
 .foot b{{color:#FF6A13}}
 .sp{{display:flex;align-items:center;gap:9px;font:700 25px/1 B;letter-spacing:1.6px;text-transform:uppercase;color:#C2410C;margin-bottom:6px}}
-.sp svg{{width:28px;height:28px;flex:none}} .row.soon .sp{{color:#FF8A45}}
+.sp svg{{display:none}}
+.row{{grid-template-columns:190px 1fr 74px!important}} .ic{{width:74px;height:74px;border-radius:50%;background:#FFE7D6;display:grid;place-items:center}}
+.ic span{{font:600 44px/1 E;color:#E2560B}} .row.soon .ic{{background:#FFE7D6}}
+.list.compact .ic{{width:64px;height:64px}} .list.compact .ic span{{font-size:38px}} .list.compact .row{{grid-template-columns:170px 1fr 64px!important}} .row.soon .sp{{color:#FF8A45}}
 .list.compact .row .sp{{font-size:23px;margin-bottom:4px}} .list.compact .row .sp svg{{width:26px;height:26px}}
 .list.tight{{gap:10px}} .list.tight .row{{padding:12px 24px}} .list.tight .row .t{{font-size:54px}} .list.tight .row .n{{font-size:29px}} .list.tight .row .m{{font-size:23px;margin-top:3px}}
 .sub{{font:700 34px B;letter-spacing:3px;text-transform:uppercase;color:#FF6A13;margin-top:18px}}
@@ -74,6 +79,15 @@ SPORT_TAG = {"clubs": "Voetbal", "voetbal": "Oranje", "leeuwinnen": "Oranje Leeu
              "schaatsen": "Schaatsen", "veldrijden": "Veldrijden", "handbal": "Handbal", "hockey": "Hockey"}
 
 
+# Sport-emoji uit Noto Emoji (open source, SIL OFL; zwart-wit lettertype, dus in oranje te kleuren). Subset in social/fonts/.
+EMOJI = {"clubs": "\u26BD", "voetbal": "\u26BD", "leeuwinnen": "\U0001F981", "f1": "\U0001F3CE", "darts": "\U0001F3AF",
+         "schaatsen": "\u26F8", "veldrijden": "\U0001F6B4", "handbal": "\U0001F93E", "hockey": "\U0001F3D1"}
+
+
+def icon(e):
+    return f"<span>{EMOJI.get(e['sport'], '')}</span>"
+
+
 def tag(e):
     name = SPORT_TAG.get(e["sport"], e.get("sport_name", ""))
     if e["sport"] == "clubs":  # voetbal: noem de competitie (Eredivisie, KNVB Beker, Champions League ...)
@@ -96,12 +110,12 @@ def rows(evs, show_day=False, soon=(), more=0):
             t = "<div class='t small'>tijd<br>volgt</div>"
         meta = " · ".join(x for x in [e["day_label"] if show_day else None, e.get("tv_detail"), e.get("city")] if x)
         title = e["title"].replace(" (vrouwen)", "") if e["sport"] in ("handbal", "leeuwinnen") else e["title"]  # 'vrouwen' staat al in het label
-        out.append(f"<div class='row'>{t}<div>{tag(e)}<div class='n'>{escape(title)}</div><div class='m'>{escape(meta)}</div></div></div>")
+        out.append(f"<div class='row'>{t}<div>{tag(e)}<div class='n'>{escape(title)}</div><div class='m'>{escape(meta)}</div></div><div class='ic'>{icon(e)}</div></div>")
     if soon:  # rustige dag: vul aan met wat er de komende dagen aankomt
         out.append("<div class='sub'>Binnenkort</div>")
         for e in soon:
             meta = " · ".join(x for x in [e["day_label"].capitalize(), e.get("tv")] if x)
-            out.append(f"<div class='row soon'><div class='t'>{e['time']}</div><div>{tag(e)}<div class='n'>{escape(e['title'])}</div><div class='m'>{escape(meta)}</div></div></div>")
+            out.append(f"<div class='row soon'><div class='t'>{e['time']}</div><div>{tag(e)}<div class='n'>{escape(e['title'])}</div><div class='m'>{escape(meta)}</div></div><div class='ic'>{icon(e)}</div></div>")
     if more:
         out.append(f"<div class='sub'>+{more} meer via de link in bio</div>")
     return f"<div class='list{' compact' if len(evs) + len(soon) > 4 else ''}'>" + "".join(out) + "</div>"
