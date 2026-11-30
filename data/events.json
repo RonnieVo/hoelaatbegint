@@ -1497,7 +1497,13 @@
     "ai"
    ],
    "time_note": "Aanvangstijd volgt",
-   "start": "2026-12-01T16:00:00Z"
+   "start": "2026-12-01T16:00:00Z",
+   "preview": "<cite index=\"3-7\">Nederland won in de vorige play-offronde met 0-8 uit en 3-0 thuis van Hongarije</cite>. <cite index=\"3-12\">Slovenië hield Turkije achter zich na 3-3 uit en 2-0 in de return</cite>. <cite index=\"17-1,17-2,17-3\">Nederland won alle vier eerdere onderlinge duels</cite>. <cite index=\"2-8\">De winnaar van het tweeluik plaatst zich voor het WK 2027</cite>; <cite index=\"2-5\">de return volgt zaterdag in Utrecht</cite>.",
+   "preview_sources": [
+    "https://www.vrouwenvoetbalnieuws.nl/veurink-onthult-oranje-selectie-voor-beslissende-wk-play-offs/",
+    "https://inside.fifa.com/data-centre/head-to-head/women/netherlands-vs-slovenia",
+    "https://www.vrouwenvoetbalnieuws.nl/op-deze-zender-kijk-je-dinsdag-naar-slovenie-oranjeleeuwinnen/"
+   ]
   },
   {
    "id": "wb3-heerenveen-dag1",
@@ -4765,7 +4771,13 @@
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "preview": "Eredivisionist Cambuur, voor het duel achtste, speelde zaterdag 2-2 gelijk tegen Sparta. RKC Waalwijk plaatste zich na 2-2 tegen Barendrecht via strafschoppen (4-1). De laatste onderlinge duels in de Eerste Divisie eindigden in 4-2 voor RKC (oktober 2025) en 1-1 (februari 2026); de winnaar bereikt de achtste finales.",
+   "preview_sources": [
+    "https://omropfryslan.nl/nl/nieuws/18987210/live-cambuur-zoekt-naar-overwinning-tegen-wisselvallig-sparta-0-0",
+    "https://voetbal.headliner.nl/item/rkc-waalwijk-ontvangt-sc-cambuur-in-tweede-ronde-eurojackpot-knvb-beker-rkcwaalwijk-4958",
+    "https://www.fifa.com/en/match-centre/match/1gwajyt0pk2jm5fx5mu36v114/25u7u2cp66kftzrrneazqp3x0/26fynsgmv2sjpdhm5ek9x3ims/ey4sm01kyg4iz8scjd0xk85jo?date=2025-07-09&searchOverlay=1"
+   ]
   },
   {
    "id": "voetbal-knvb-beker-2026-12-01-willem-ii-excelsior",
@@ -4789,7 +4801,13 @@
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "preview": "Willem II staat in de Eredivisie laatste met 4 punten uit 14 duels en won nog niet. Excelsior won op 5 september in Tilburg met 0-3 en heeft na 13 duels 14 punten. Beide ploegen ontmoeten elkaar in Tilburg in de tweede ronde van de KNVB Beker.",
+   "preview_sources": [
+    "https://www.espn.com/soccer/team/_/id/156/willem-ii",
+    "https://www.voetbalzone.nl/wedstrijd/excelsior-rotterdam-vs-willem-ii/Ln0DNVaW2RDXPZDy8w8nX",
+    "https://www.willem-ii.nl/artikel/bekeravond-tegen-excelsior-rotterdam"
+   ]
   },
   {
    "id": "voetbal-knvb-beker-2026-12-01-afc-purmersteijn",
@@ -4812,7 +4830,12 @@
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "preview": "AFC (Tweede Divisie) en Purmersteijn (Derde Divisie) strijden om een plek in de laatste zestien van de KNVB Beker. Purmersteijn staat zevende, vier punten achter koploper Scherpenzeel; AFC won in ronde één na verlenging met 1-2 bij ACV. In de jaren vijftig en zestig troffen beide clubs elkaar regelmatig in competitieverband.",
+   "preview_sources": [
+    "https://www.hetamsterdamschevoetbal.nl/bekerkoorts-op-de-zuidas-afc-en-purmersteijn-dromen-van-de-achtste-finales/",
+    "https://www.hetamsterdamschevoetbal.nl/bekerderby-tussen-afc-en-purmersteijn-op-dinsdagavond-1-december/"
+   ]
   },
   {
    "id": "voetbal-knvb-beker-2026-12-01-almere-city-vvsb",
@@ -4835,7 +4858,12 @@
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "preview": "Almere City won in de eerste bekerronde met 0-2 bij Telstar. Derdedivisionist VVSB uit Noordwijkerhout versloeg EVV met 4-0. Beide ploegen hielden hun doel schoon. VVSB speelde eerder meermaals tegen Jong Almere City, maar nog niet tegen het eerste elftal. De winnaar van deze tweede ronde gaat door in de KNVB Beker.",
+   "preview_sources": [
+    "https://1almere.nl/nieuws/artikel/almere-city-speelt-laatste-wedstrijd-van-het-jaar-een-dag-later",
+    "https://1almere.nl/nieuws/artikel/tot-acht-kaarten-per-supporter-voor-bekeravond-almere-city-tegen-vvsb"
+   ]
   },
   {
    "id": "voetbal-knvb-beker-2026-12-01-nac-breda-sc-genemuiden",
@@ -4858,7 +4886,13 @@
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "preview": "NAC Breda, uitkomend in de Eerste Divisie, won vrijdag met 5-2 van FC Den Bosch. Derdedivisionist SC Genemuiden won zaterdag met 3-0 bij Sparta Nijkerk en versloeg in het bekertoernooi eerder FC Dordrecht (3-2). De winnaar bereikt de volgende ronde van de KNVB Beker.",
+   "preview_sources": [
+    "https://www.nac.nl/wedstrijden/uitslagen",
+    "https://genemuidenactueel.nl/2026/11/30/hattrick-sander-egbers-brengt-sportclub-naast-koploper",
+    "https://www.futbol24.com/team/Netherlands/SC-Genemuiden"
+   ]
   },
   {
    "id": "voetbal-knvb-beker-2026-12-01-go-ahead-eagles-top-oss",
