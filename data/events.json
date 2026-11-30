@@ -5171,7 +5171,7 @@
     "https://glorykickboxing.com/watch",
     "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
    ],
-   "note": "Main event: Mory Kromah verdedigt de zwaargewichttitel tegen Antonio Plazibat. Ook o.a. Donovan Wisse, Tarik Khbabez en een welterweight grand prix.",
+   "note": "De uitzending begint om 17:45 op KIJK met de voorrondes (vanaf 18:00 ook op Veronica). De main card start rond 20:00. Main event: Mory Kromah verdedigt de zwaargewichttitel tegen Antonio Plazibat. Ook op de kaart: Donovan Wisse, Tarik Khbabez en een welterweight grand prix.",
    "status": "gepland",
    "checked_at": "2026-11-30T21:50:52Z",
    "confirmed_by": [
@@ -5267,7 +5267,8 @@
    "confirmed_by": [
     "ai"
    ],
-   "source": "https://www.ziggo.nl/entertainment/sport/ufc"
+   "source": "https://www.ziggo.nl/entertainment/sport/ufc",
+   "note": "UFC 335 in de T-Mobile Arena in Las Vegas valt in de nacht van zaterdag 12 op zondag 13 december. De prelims beginnen ongeveer twee uur voor de main card. Main event: Charles Oliveira tegen Diego Lopes. Er staat geen Nederlander op de kaart."
   }
  ]
 }

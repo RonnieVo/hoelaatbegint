@@ -125,6 +125,12 @@ def prep(e, broadcasters, now):
     if not e.get("page") and e["sport"] == "f1" and e.get("start") and e["title"].startswith("GP") and ":" not in e["title"]:
         e["page"] = f"{slugify(e['title'])}-{e['day'].year}"
         e.setdefault("h1", f"Hoe laat begint de {e['title']} {e['day'].year}?")
+    # Gevechtsavond (Glory/UFC): eigen pagina op de naam van het evenement, want daar zit het zoekvolume ('glory collision 10', 'ufc 335')
+    if not e.get("page") and e["sport"] in ("glory", "ufc") and e.get("start") and "main card" in (e.get("round") or "").lower():
+        ev_name, _, main = e["title"].partition(":")
+        e["page"] = slugify(ev_name)
+        e.setdefault("h1", f"Hoe laat begint {ev_name.strip()}?")
+        e.setdefault("seo_title", f"{ev_name.strip()} hoe laat?{(' ' + main.strip() + ':') if main else ''} aanvang en waar kijken")
     if not e.get("h1") and e["sport"] == "clubs" and {_t.strip() for _t in e["title"].split("–")} == {"Feyenoord", "Ajax"}:
         e["h1"] = f"Hoe laat begint de Klassieker {e['title']}?"
     e["tv"] = broadcasters.get(e.get("broadcaster", ""), {}).get("name")
@@ -174,6 +180,8 @@ def indexable(e):
         return True  # Oranje, Leeuwinnen, handbalsters, lotingen
     if e["sport"] == "f1":
         return ":" not in e["title"]  # de race zelf, niet elke sessie
+    if e["sport"] in ("glory", "ufc"):
+        return "main card" in rnd  # de pagina van de gevechtsavond
     if e["sport"] == "clubs":
         if "champions league" in rnd or "finale" in rnd:
             return True
@@ -804,7 +812,7 @@ def main():
         more = [x for x in events if x["tournament"] == e["tournament"] and x["id"] != e["id"] and x["upcoming"]][:6]
         b = broadcasters.get(e.get("broadcaster", ""), {})
         body = env.from_string(MATCH).render(e=e, t=t, more=more, tvlink=b.get("affiliate_url") or b.get("url", "#"), aff=bool(b.get("affiliate_url")))
-        write(e["url"], f"{e.get('h1') or 'Hoe laat begint ' + e['title'] + '?'} {short_day(e['day'])}, {e['time']} | hoelaatbegint.nl",
+        write(e["url"], e.get("seo_title") or f"{e.get('h1') or 'Hoe laat begint ' + e['title'] + '?'} {short_day(e['day'])}, {e['time']} | hoelaatbegint.nl",
               f"{e['title']} begint {e['day_label']} om {e['time']} Nederlandse tijd{', live op ' + e['tv_detail'] if e.get('tv') else ''}. Met countdown en agenda-knop.",
               body, og=e["tournament"], active=e["tournament"],
               jsonld=[jsonld_event(e), crumbs(("Home", "/"), (t["name"], f"/{t['slug']}/"), (e["title"], e["url"]))], priority="0.8",
