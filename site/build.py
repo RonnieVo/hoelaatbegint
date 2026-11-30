@@ -461,15 +461,20 @@ BASE_TPL = r"""<!doctype html>
 </aside></div></section>{% endif %}
 </main>
 <footer class="site-foot"><div class="wrap">
-<div class="cols">
-<div><a class="brand" href="/">{{ logo|safe }}<span>hoelaat<b>begint</b><i>.nl</i></span></a>
-<p>Elke aftrap, elke start. In Nederlandse tijd. Tijden worden elke 15 minuten automatisch gecontroleerd bij twee bronnen.</p>
-{% if cfg.instagram_url %}<p><a class="ig-foot" href="{{ cfg.instagram_url }}" rel="noopener" target="_blank">{{ ig|safe }} Elke ochtend om 07:00 het sportprogramma: volg @hoelaatbegint</a></p>{% endif %}</div>
-<div><p class="foot-h">Sporten</p><ul>{% for key, s in sports.items() %}<li><a href="/{{ s.page }}/">{{ s.name }}</a></li>{% endfor %}</ul></div>
-<div><p class="foot-h">Handig</p><ul>{% for n, u in fighter_links %}<li><a href="{{ u }}">Wanneer vecht {{ n }}?</a></li>{% endfor %}<li><a href="/vandaag/">Sport op tv vandaag</a></li><li><a href="/formule-1/kalender/">F1 kalender 2027</a></li><li><a href="/formule-1/stand/">F1 stand</a></li><li><a href="/voetbal/op-tv/">Voetbal op tv</a></li><li><a href="/espn-programma-vandaag/">ESPN programma vandaag</a></li><li><a href="/ziggo-sport-programma/">Ziggo Sport programma</a></li><li><a href="/viaplay-programma-vandaag/">Viaplay programma vandaag</a></li><li><a href="/nos-sport-vandaag/">NOS sport vandaag</a></li><li><a href="/eredivisie/">Eredivisie programma</a></li><li><a href="/knvb-beker/">KNVB Beker programma</a></li><li><a href="/agenda/">Sport in je eigen agenda (gratis)</a></li><li><a href="/wk-darts/#nederlanders">Nederlanders op het WK darts</a></li><li><a href="/ajax/">Hoe laat speelt Ajax?</a></li><li><a href="/feyenoord/">Hoe laat speelt Feyenoord?</a></li><li><a href="/psv/">Hoe laat speelt PSV?</a></li><li><a href="/az/">Hoe laat speelt AZ?</a></li></ul></div>
-<div><p class="foot-h">Over</p><ul><li><a href="/over/">Over ons &amp; werkwijze</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:{{ cfg.contact_email }}?subject=Correctie">Klopt er iets niet?</a></li></ul></div>
-</div>
-<div class="legal"><span>© {{ year }} hoelaatbegint.nl · Tijden onder voorbehoud van wijzigingen door organisatoren en zenders.</span><span>Bijgewerkt: {{ built }}</span></div>
+<div class="foot-top">
+<div class="foot-brand"><a class="brand" href="/">{{ logo|safe }}<span>hoelaat<b>begint</b><i>.nl</i></span></a>
+<p>Elke aftrap, elke start. Altijd in Nederlandse tijd, elke 15 minuten automatisch gecontroleerd.</p>
+{% if cfg.instagram_url %}<a class="foot-ig" href="{{ cfg.instagram_url }}" rel="noopener" target="_blank">{{ ig|safe }} Volg @hoelaatbegint</a>
+<p class="foot-ig-k">Elke ochtend om 07:00 het sportprogramma van de dag.</p>{% endif %}</div>
+<nav class="foot-cols" aria-label="Footer">
+<div class="foot-col wide"><p class="foot-h">Sporten</p><ul class="foot-sports">{% for key, n, u in foot_sports %}<li><a href="{{ u }}"><span class="fi">{{ icons[key]|safe }}</span>{{ n }}</a></li>{% endfor %}</ul></div>
+<div class="foot-col"><p class="foot-h">Voetbal</p><ul><li><a href="/eredivisie/">Eredivisie</a></li><li><a href="/knvb-beker/">KNVB Beker</a></li><li><a href="/ajax/">Ajax</a></li><li><a href="/feyenoord/">Feyenoord</a></li><li><a href="/psv/">PSV</a></li><li><a href="/az/">AZ</a></li><li><a href="/clubs/">Alle clubs</a></li></ul></div>
+<div class="foot-col"><p class="foot-h">Op tv</p><ul><li><a href="/vandaag/">Sport op tv vandaag</a></li><li><a href="/espn-programma-vandaag/">ESPN</a></li><li><a href="/ziggo-sport-programma/">Ziggo Sport</a></li><li><a href="/viaplay-programma-vandaag/">Viaplay</a></li><li><a href="/nos-sport-vandaag/">NOS</a></li></ul></div>
+<div class="foot-col"><p class="foot-h">Handig</p><ul>{% for n, u in fighter_links %}<li><a href="{{ u }}">Wanneer vecht {{ n }}?</a></li>{% endfor %}<li><a href="/formule-1/kalender/">F1 kalender 2027</a></li><li><a href="/formule-1/stand/">F1 stand</a></li><li><a href="/wk-darts/#nederlanders">Nederlanders op het WK darts</a></li><li><a href="/agenda/">Sport in je agenda</a></li></ul></div>
+</nav></div>
+<div class="legal"><span>© {{ year }} hoelaatbegint.nl · Tijden onder voorbehoud van wijzigingen door organisatoren en zenders.</span>
+<span class="legal-links"><a href="/over/">Over ons &amp; werkwijze</a><a href="/privacy/">Privacy</a><a href="mailto:{{ cfg.contact_email }}?subject=Correctie">Fout gezien?</a></span>
+<span class="legal-built">Bijgewerkt: {{ built }}</span></div>
 </div></footer>
 {% if cfg.instagram_url %}<div class="igp" id="igp" role="dialog" aria-label="Volg ons op Instagram" hidden><button class="igp-x" type="button" aria-label="Sluiten">×</button>
 <div class="igp-row">{% if ig_post %}<img src="{{ ig_post }}" alt="" width="78" height="98" loading="lazy">{% endif %}<div><p class="igp-h">Niks meer <em>missen?</em></p><p>Elke ochtend om <b>07:00</b> het sportprogramma van de dag in je feed.</p></div></div>
@@ -823,6 +828,10 @@ def main():
     # Vechterspagina's staan pas bij 'Handig' als er binnen 3 dagen een gevecht is (geen namen tussen de sporten)
     env.globals["fighter_links"] = [(n, f"/{f}/") for f, n in FIGHTERS.items()
                                     if any(f in e.get("clubs", []) and e["end_dt"] >= now and e["dt"] <= now + timedelta(days=3) for e in events)]
+    env.globals["foot_sports"] = [("f1", "Formule 1", "/formule-1/"), ("clubs", "Voetbal", "/clubs/"), ("darts", "Darts", "/wk-darts/"),
+                                  ("schaatsen", "Schaatsen", "/schaatsen/"), ("voetbal", "Oranje", "/nederlands-elftal/"), ("leeuwinnen", "Leeuwinnen", "/oranje-leeuwinnen/"),
+                                  ("veldrijden", "Veldrijden", "/veldrijden/"), ("handbal", "Handbal", "/ek-handbal-vrouwen/"), ("hockey", "Hockey", "/hockey/"),
+                                  ("glory", "Glory", "/glory/"), ("ufc", "UFC", "/ufc/")]
     env.globals.update(nav=NAV, more_nav=MORE_NAV, months=MONTHS, ig=IG_ICON, cal=CAL_ICON, bell=BELL_ICON, share=SHARE_ICON, slug=slugify,
                        icons=ICONS, sports=SPORTS, built=built_label, base=BASE, cfg=CONFIG)
     base_tpl = env.from_string(BASE_TPL)

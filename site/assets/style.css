@@ -325,3 +325,24 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
 .watch.free .watch-badge{background:rgba(31,157,99,.12);color:#11683F}
 .watch p{margin:10px 0 0}.watch-src{font-size:13px;color:var(--grey)}
 .rights th{width:42%}.rights .yes{color:#11683F;font-weight:700}.rights .part{color:#9A3412;font-weight:700}.rights .no{color:var(--grey);font-weight:700}
+
+/* Footer (30-11): merk + Instagram links, vier nette kolommen, juridisch onderaan */
+.site-foot{padding:48px 0 28px}
+.foot-top{display:grid;grid-template-columns:minmax(220px,1.1fr) 3fr;gap:40px}
+.foot-brand p{margin:12px 0 0;line-height:1.55;max-width:300px}
+.foot-ig{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 16px;border-radius:999px;background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff!important;font-weight:700;font-size:14px}
+.foot-ig svg{width:18px;height:18px}
+.foot-brand .foot-ig-k{margin-top:8px;font-size:13px;color:#8EA0B5}
+.foot-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:28px}
+.site-foot ul{gap:9px}
+.foot-sports{grid-template-columns:1fr 1fr;column-gap:14px}
+.foot-sports a{display:inline-flex;align-items:center;gap:8px}
+.foot-sports .fi svg{width:16px;height:16px;display:block;opacity:.85}
+.site-foot .legal{align-items:center;font-size:13px;color:#8EA0B5}
+.legal-links{display:flex;gap:16px}.legal-links a{color:#cfd6e0}
+@media (max-width:980px){.foot-top{grid-template-columns:1fr}.foot-cols{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.site-foot .legal{flex-direction:column;align-items:flex-start}.legal-links{flex-wrap:wrap}}
+.foot-sports .fi{flex:none;width:16px}
+.foot-sports a{white-space:nowrap}
+@media (max-width:760px){.foot-col.wide{grid-column:1/-1}.foot-sports{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:22px}}
+@media (max-width:360px){.foot-sports{grid-template-columns:1fr 1fr}}
