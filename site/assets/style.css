@@ -259,3 +259,14 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
 .promo-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(255,106,19,.6);animation:promo-pulse 1.8s infinite}
 @keyframes promo-pulse{70%{box-shadow:0 0 0 7px rgba(255,106,19,0)}100%{box-shadow:0 0 0 0 rgba(255,106,19,0)}}
 @media(prefers-reduced-motion:reduce){.promo-dot{animation:none}}
+
+.nav .dd.hot>summary{color:#fff}
+.nav .dd.hot>summary .promo-dot{display:inline-block;margin-right:7px;vertical-align:2px}
+/* Menu schuift als het niet past; vervaagt naar rechts met een pijltje zolang er meer is (mobiel én smalle desktop) */
+.navbox{position:relative;display:flex;min-width:0;margin-left:auto}
+.navbox .nav{min-width:0}
+.nav-next{display:none}
+.navbox.more-right .nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}
+.navbox.more-right .nav-next{display:grid;place-items:center;position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:var(--orange);color:var(--night);cursor:pointer;z-index:3}
+@media (max-width:760px){.navbox{width:100%;margin-left:0;order:3}}
+.site-head .brand{flex:none}

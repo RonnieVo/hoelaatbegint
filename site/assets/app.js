@@ -97,4 +97,12 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !igp.hidden) hide(14); });
     }
   }
+
+  // Mobiel menu: pijltje rechts zolang er nog meer sporten zijn; tik = verder schuiven
+  var box = document.querySelector(".navbox"), nav = box && box.querySelector(".nav");
+  if (nav) {
+    var upd = function () { box.classList.toggle("more-right", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 8); };
+    nav.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
+    box.querySelector(".nav-next").addEventListener("click", function () { nav.scrollBy({ left: nav.clientWidth * 0.7, behavior: "smooth" }); });
+  }
 })();

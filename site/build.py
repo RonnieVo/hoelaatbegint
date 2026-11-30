@@ -354,14 +354,14 @@ BASE_TPL = r"""<!doctype html>
 <a class="skip" href="#main">Naar de inhoud</a>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="/" aria-label="hoelaatbegint.nl, naar de homepage">{{ logo|safe }}<span>hoelaat<b>begint</b><i>.nl</i></span></a>
-<nav class="nav" aria-label="Sporten">
+<div class="navbox"><nav class="nav" aria-label="Sporten">
 <a class="today" href="/vandaag/">Vandaag</a>
-{% for key, n, u in promo_nav %}<a class="promo" href="{{ u }}" title="{{ n }}: vandaag"{% if u == active_path %} aria-current="page"{% endif %}><span class="promo-dot" aria-hidden="true"></span>{{ n }}</a>
-{% endfor %}{% for key, label, subs in nav %}{% set here = active_path in subs|map(attribute=1)|list %}<details class="more dd"><summary{% if here %} aria-current="page"{% endif %}>{{ label }}</summary>
-<div class="more-panel">{% for n, u in subs %}<a href="{{ u }}"{% if u == active_path %} aria-current="page"{% endif %}>{% if loop.first %}<span class="mi">{{ icons[key]|safe }}</span>{% endif %}{{ n }}</a>{% endfor %}</div></details>
-{% endfor %}<details class="more dd plain"><summary{% if active_path in more_nav|map(attribute=2)|list %} aria-current="page"{% endif %}>Meer</summary>
-<div class="more-panel">{% for key, n, u in more_nav if key not in promo_keys %}<a href="{{ u }}"{% if u == active_path %} aria-current="page"{% endif %}><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div></details>
-</nav>{% if cfg.instagram_url %}<a class="ig" href="{{ cfg.instagram_url }}" rel="noopener" target="_blank" aria-label="Volg ons op Instagram">{{ ig|safe }}</a>{% endif %}</div></header>
+{% for kind, key, label, x in nav_items %}{% if kind == "dd" %}{% set here = active_path in x|map(attribute=1)|list %}<details class="more dd{% if key in hot_keys %} hot{% endif %}"><summary{% if here %} aria-current="page"{% endif %}>{% if key in hot_keys %}<span class="promo-dot" aria-hidden="true"></span>{% endif %}{{ label }}</summary>
+<div class="more-panel">{% for n, u in x %}<a href="{{ u }}"{% if u == active_path %} aria-current="page"{% endif %}>{% if loop.first %}<span class="mi">{{ icons[key]|safe }}</span>{% endif %}{{ n }}</a>{% endfor %}</div></details>
+{% else %}<a class="promo" href="{{ x }}" title="{{ label }}: vandaag"{% if x == active_path %} aria-current="page"{% endif %}><span class="promo-dot" aria-hidden="true"></span>{{ label }}</a>
+{% endif %}{% endfor %}<details class="more dd plain"><summary{% if active_path in more_nav|map(attribute=2)|list %} aria-current="page"{% endif %}>Meer</summary>
+<div class="more-panel">{% for key, n, u in more_nav if key not in hot_keys %}<a href="{{ u }}"{% if u == active_path %} aria-current="page"{% endif %}><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div></details>
+</nav><button class="nav-next" type="button" aria-label="Meer sporten"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>{% if cfg.instagram_url %}<a class="ig" href="{{ cfg.instagram_url }}" rel="noopener" target="_blank" aria-label="Volg ons op Instagram">{{ ig|safe }}</a>{% endif %}</div></header>
 <main id="main">
 {{ body|safe }}
 {% if author %}<section class="author-sec"><div class="wrap"><aside class="author" aria-label="Over de auteur">
@@ -687,12 +687,35 @@ def main():
     env = Environment(loader=BaseLoader(), autoescape=True)
     _daily = sorted((ROOT / "social" / "posts").glob("daily-*.jpg")) if (ROOT / "social" / "posts").exists() else []
     env.globals["ig_post"] = f"/social/posts/{_daily[-1].name}" if _daily else ""  # nieuwste dagpost als voorbeeld in de Instagram-pop-up
-    # Sporten uit 'Meer' met een evenement vandaag (of vannacht vóór 08:00) staan die dag los in het hoofdmenu
+    # Menu wisselt mee met de dag: sporten met iets belangrijks vandaag (of vannacht vóór 08:00) staan vooraan, met stip.
+    # Sporten uit 'Meer' komen die dag los in het hoofdmenu. Volgorde op belang (zelfde idee als de Instagram-keuze).
     _today = now.astimezone(NL).date()
-    _promo = {e["sport"] for e in events if e.get("start") and (e["day"] == _today or (e["day"] == _today + timedelta(days=1) and e["local"].hour < 8))
-              and e["end_dt"] >= now}
-    env.globals["promo_nav"] = [m for m in MORE_NAV if m[0] in _promo]
-    env.globals["promo_keys"] = [m[0] for m in env.globals["promo_nav"]]
+    NAV_KEY = {"leeuwinnen": "voetbal"}  # Leeuwinnen hangen onder Oranje
+
+    def _w(e):
+        w = 10
+        if e["sport"] in ("voetbal", "leeuwinnen", "handbal"):
+            w += 25
+        if indexable(e):
+            w += 30
+        if e["sport"] == "clubs" and any(c in slugify(e["title"]).split("-") for c in ("ajax", "feyenoord", "psv", "az", "twente")):
+            w += 20
+        if e["sport"] in ("f1", "darts", "schaatsen", "glory", "boksen"):
+            w += 15
+        if e.get("tv"):
+            w += 5
+        return w
+    _score = {}
+    for e in events:
+        if e.get("start") and e["end_dt"] >= now and (e["day"] == _today or (e["day"] == _today + timedelta(days=1) and e["local"].hour < 8)) \
+                and (e["nl"] or e["sport"] in ("ufc", "glory", "boksen")):
+            k = NAV_KEY.get(e["sport"], e["sport"])
+            _score[k] = max(_score.get(k, 0), _w(e))
+    _items = [("dd", k, label, subs) for k, label, subs in NAV] + [("link", k, n, u) for k, n, u in MORE_NAV if k in _score]
+    _base = {it[1]: i for i, it in enumerate(_items)}
+    _items.sort(key=lambda it: (-_score.get(it[1], -1), _base[it[1]]))
+    env.globals["nav_items"] = _items
+    env.globals["hot_keys"] = [k for k in _score]
     env.globals.update(nav=NAV, more_nav=MORE_NAV, months=MONTHS, ig=IG_ICON, cal=CAL_ICON, bell=BELL_ICON, share=SHARE_ICON, slug=slugify,
                        icons=ICONS, sports=SPORTS, built=built_label, base=BASE, cfg=CONFIG)
     base_tpl = env.from_string(BASE_TPL)
