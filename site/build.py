@@ -52,7 +52,8 @@ NAV = [
     ("f1", "Formule 1", [("Alle F1-tijden", "/formule-1/"), ("Formule 1 vandaag", "/formule-1/vandaag/"),
                          ("F1 kalender 2027", "/formule-1/kalender/"), ("F1 stand", "/formule-1/stand/"), ("Formule 1 op tv", "/formule-1/op-tv/")]),
     ("clubs", "Voetbal", [("Voetbal vandaag", "/voetbal/vandaag/"), ("Voetbal op tv", "/voetbal/op-tv/"),
-                          ("Eredivisie programma", "/eredivisie/"), ("KNVB Beker", "/knvb-beker/"), ("Ajax", "/ajax/"), ("Feyenoord", "/feyenoord/"), ("PSV", "/psv/")]),
+                          ("Eredivisie programma", "/eredivisie/"), ("KNVB Beker", "/knvb-beker/"), ("Ajax", "/ajax/"), ("Feyenoord", "/feyenoord/"), ("PSV", "/psv/"),
+                          ("AZ", "/az/"), ("FC Twente", "/fc-twente/"), ("FC Utrecht", "/fc-utrecht/")]),
     ("darts", "Darts", [("WK darts schema", "/wk-darts/"), ("Darts vandaag", "/darts/vandaag/"),
                         ("Darts op tv", "/darts/op-tv/"), ("Alle darttoernooien", "/pdc-toernooien/"), ("Nederlanders op het WK", "/wk-darts/#nederlanders")]),
     ("schaatsen", "Schaatsen", [("Schaatsprogramma", "/schaatsen/"), ("Schaatsen vandaag", "/schaatsen/vandaag/"),
@@ -281,6 +282,32 @@ def jsonld_event(e):
     return data
 
 
+def match_faq(e, b, more, t_name=None):
+    """Vragen en antwoorden per wedstrijdpagina, alleen uit de gegevens die we hebben (niets verzonnen)."""
+    name = e["h1"][len("Hoe laat begint "):].rstrip("?") if (e.get("h1") or "").startswith("Hoe laat begint ") else e["title"]
+    if name.lower().startswith("de klassieker "):
+        name = e["title"]
+    faq = [[f"Hoe laat begint {name}?",
+            f"{name} begint {e['day_label']} {e['day'].year} om {e['time']} Nederlandse tijd" + (f" in {e['city']}" if e.get("city") else "") + "."
+            + (f" {e['time_note'][0].upper() + e['time_note'][1:]}." if e.get("time_note") else "")
+            + "".join(f" De uitzending begint al om {x['time']} met de {x['round'].lower()}." for x in more[:1]
+                      if x["day"] == e["day"] and x["dt"] < e["dt"] and x.get("round") and e["sport"] in ("glory", "ufc", "boksen"))]]
+    if e.get("tv"):
+        paid = b.get("paid")
+        faq.append([f"Op welke zender is {name} te zien?",
+                    f"Live op {e['tv_detail']}." + (" Daarvoor koop je een pay-per-view-ticket." if "pay-per-view" in (e["tv_detail"] or "").lower()
+                                                   else " Daarvoor heb je een abonnement nodig." if paid else " Gratis te zien." if paid is False else "")])
+    else:
+        faq.append([f"Op welke zender is {name} te zien?", "Er is (nog) geen Nederlandse uitzending bekend. Zodra een zender het oppakt, staat het hier."])
+    if e["sport"] in ("f1", "ufc", "boksen") or "(" in (e.get("city") or ""):  # alleen als er in het buitenland wordt gespeeld
+        faq.append(["Is die tijd in Nederlandse tijd?", f"Ja. Alle tijden op hoelaatbegint.nl zijn Nederlandse tijd, ook als er in een andere tijdzone wordt gespeeld. {e['time']} is dus de tijd op je klok in Nederland."])
+    after = [x for x in more if x["dt"] > e["dt"]]
+    if after:
+        nx = after[0]
+        faq.append([f"Wat staat er hierna op het programma{' (' + t_name + ')' if t_name else ''}?", f"{nx['title']}, {nx['day_label']}" + (f" om {nx['time']}" if nx.get("time") else "") + "."])
+    return faq
+
+
 # ------------------------------------------------------------------ ICS
 def ics_escape(s):
     return s.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;").replace("\n", "\\n")
@@ -385,7 +412,7 @@ BASE_TPL = r"""<!doctype html>
 <p>Elke aftrap, elke start. In Nederlandse tijd. Tijden worden elke 15 minuten automatisch gecontroleerd bij twee bronnen.</p>
 {% if cfg.instagram_url %}<p><a class="ig-foot" href="{{ cfg.instagram_url }}" rel="noopener" target="_blank">{{ ig|safe }} Elke ochtend om 07:00 het sportprogramma: volg @hoelaatbegint</a></p>{% endif %}</div>
 <div><p class="foot-h">Sporten</p><ul>{% for key, s in sports.items() %}<li><a href="/{{ s.page }}/">{{ s.name }}</a></li>{% endfor %}</ul></div>
-<div><p class="foot-h">Handig</p><ul>{% for n, u in fighter_links %}<li><a href="{{ u }}">Wanneer vecht {{ n }}?</a></li>{% endfor %}<li><a href="/vandaag/">Sport op tv vandaag</a></li><li><a href="/formule-1/kalender/">F1 kalender 2027</a></li><li><a href="/formule-1/stand/">F1 stand</a></li><li><a href="/voetbal/op-tv/">Voetbal op tv</a></li><li><a href="/eredivisie/">Eredivisie programma</a></li><li><a href="/knvb-beker/">KNVB Beker programma</a></li><li><a href="/agenda/">Agenda-abonnement</a></li><li><a href="/wk-darts/#nederlanders">Nederlanders op het WK darts</a></li><li><a href="/ajax/">Hoe laat speelt Ajax?</a></li><li><a href="/feyenoord/">Hoe laat speelt Feyenoord?</a></li><li><a href="/psv/">Hoe laat speelt PSV?</a></li></ul></div>
+<div><p class="foot-h">Handig</p><ul>{% for n, u in fighter_links %}<li><a href="{{ u }}">Wanneer vecht {{ n }}?</a></li>{% endfor %}<li><a href="/vandaag/">Sport op tv vandaag</a></li><li><a href="/formule-1/kalender/">F1 kalender 2027</a></li><li><a href="/formule-1/stand/">F1 stand</a></li><li><a href="/voetbal/op-tv/">Voetbal op tv</a></li><li><a href="/espn-programma-vandaag/">ESPN programma vandaag</a></li><li><a href="/ziggo-sport-programma/">Ziggo Sport programma</a></li><li><a href="/viaplay-programma-vandaag/">Viaplay programma vandaag</a></li><li><a href="/nos-sport-vandaag/">NOS sport vandaag</a></li><li><a href="/eredivisie/">Eredivisie programma</a></li><li><a href="/knvb-beker/">KNVB Beker programma</a></li><li><a href="/agenda/">Agenda-abonnement</a></li><li><a href="/wk-darts/#nederlanders">Nederlanders op het WK darts</a></li><li><a href="/ajax/">Hoe laat speelt Ajax?</a></li><li><a href="/feyenoord/">Hoe laat speelt Feyenoord?</a></li><li><a href="/psv/">Hoe laat speelt PSV?</a></li><li><a href="/az/">Hoe laat speelt AZ?</a></li></ul></div>
 <div><p class="foot-h">Over</p><ul><li><a href="/over/">Over ons &amp; werkwijze</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:{{ cfg.contact_email }}?subject=Correctie">Klopt er iets niet?</a></li></ul></div>
 </div>
 <div class="legal"><span>© {{ year }} hoelaatbegint.nl · Tijden onder voorbehoud van wijzigingen door organisatoren en zenders.</span><span>Bijgewerkt: {{ built }}</span></div>
@@ -548,6 +575,7 @@ MATCH = MACROS + r"""
 {% if t.scenario %}<section><div class="wrap"><h2>{{ t.scenario_title }}</h2>
 <ol class="scenario">{% for a, b in t.scenario %}<li><b>{{ a }}</b>{{ b }}</li>{% endfor %}</ol></div></section>{% endif %}
 <section><div class="wrap"><h2>Meer van {{ t.name }}</h2>{{ schedule(more) }}</div></section>
+{{ faqblock(faq) }}
 """
 
 VIEW = MACROS + r"""
@@ -679,10 +707,13 @@ def main():
         if e["sport"] in ("glory", "ufc", "boksen"):
             txt = slugify(e["title"] + " " + " ".join(e.get("participants", [])))
             e["clubs"] = sorted(set(e.get("clubs", [])) | {f for f in FIGHTERS if f in txt})
-    for e in events_raw:  # clubwedstrijden uit de AI-controle aan de juiste clubpagina koppelen
-        if e["sport"] == "clubs" and not e.get("clubs"):
-            txt = slugify(e["title"] + " " + " ".join(e.get("participants", [])))
-            e["clubs"] = [c for c in ("ajax", "feyenoord", "psv") if c in txt]
+    CLUB_TOKENS = {"ajax": ("ajax",), "feyenoord": ("feyenoord",), "psv": ("psv",), "az": ("az",), "fc-utrecht": ("utrecht",), "fc-twente": ("twente",)}
+    for e in events_raw:  # clubwedstrijden aan de juiste clubpagina('s) koppelen
+        if e["sport"] == "clubs":
+            toks = set(slugify(e["title"] + " " + " ".join(e.get("participants", []))).split("-"))
+            if "jong" in toks:  # Jong Ajax/Jong PSV e.d. horen niet op de clubpagina
+                toks = set()
+            e["clubs"] = sorted(set(e.get("clubs", [])) | {c for c, ts in CLUB_TOKENS.items() if any(x in toks for x in ts)})
     events = sorted((prep(e, broadcasters, now) for e in events_raw), key=lambda e: (e["dt"], e["id"]))
     upcoming_all = [e for e in events if e["upcoming"]]
     upcoming = [e for e in upcoming_all if e["nl"]]  # home/vandaag: alleen sport met Nederlanders
@@ -856,11 +887,13 @@ def main():
             continue
         more = [x for x in events if x["tournament"] == e["tournament"] and x["id"] != e["id"] and x["upcoming"]][:6]
         b = broadcasters.get(e.get("broadcaster", ""), {})
-        body = env.from_string(MATCH).render(e=e, t=t, more=more, tvlink=b.get("affiliate_url") or b.get("url", "#"), aff=bool(b.get("affiliate_url")))
+        same_t = [x for x in events if x["tournament"] == e["tournament"] and x["id"] != e["id"] and x.get("start")]
+        faq = match_faq(e, b, same_t, t["name"])
+        body = env.from_string(MATCH).render(e=e, t=t, more=more, faq=faq, tvlink=b.get("affiliate_url") or b.get("url", "#"), aff=bool(b.get("affiliate_url")))
         write(e["url"], e.get("seo_title") or f"{e.get('h1') or 'Hoe laat begint ' + e['title'] + '?'} {short_day(e['day'])}, {e['time']} | hoelaatbegint.nl",
               f"{e['title']} begint {e['day_label']} om {e['time']} Nederlandse tijd{', live op ' + e['tv_detail'] if e.get('tv') else ''}. Met countdown en agenda-knop.",
               body, og=e["tournament"], active=e["tournament"],
-              jsonld=[jsonld_event(e), crumbs(("Home", "/"), (t["name"], f"/{t['slug']}/"), (e["title"], e["url"]))], priority="0.8",
+              jsonld=[jsonld_event(e), crumbs(("Home", "/"), (t["name"], f"/{t['slug']}/"), (e["title"], e["url"])), faq_ld(faq)], priority="0.8",
               index=indexable(e))
 
     # --- Eredivisie per speelronde: /eredivisie/speelronde-N/ (lopende + komende rondes; oud: 301 naar /eredivisie/)
@@ -927,6 +960,9 @@ def main():
         if v.get("club"):
             pool = [e for e in events if v["club"] in e.get("clubs", [])]
             parent = f"/{v['club']}/"
+        elif v.get("broadcaster"):  # zenderpagina: alles op deze zender, ook zonder Nederlanders (bv. UFC op HBO)
+            pool = [e for e in events if e.get("broadcaster") == v["broadcaster"]]
+            parent = "/vandaag/"
         else:
             pool = [e for e in events if e["sport"] in v["sports"]]
             parent = nav_parent.get(v["path"], f"/{SPORTS[v['sports'][0]]['page']}/")
@@ -935,14 +971,14 @@ def main():
             lst = [e for e in pool if e["day"].year >= today.year + (1 if today.month == 12 and today.day > 7 else 0)
                    and (e.get("round") or "").startswith("Race") and "," not in (e.get("round") or "")] or fut
             lst = [e for e in lst if e["day"].year == 2027] or lst
-        elif v["mode"] == "vandaag":
+        elif v["mode"] in ("vandaag", "zender"):
             lst = [e for e in fut if e["day"] <= today <= e["end_day"]]
         else:
             lst = [e for e in fut if e.get("start") and e.get("tv")][:40]
         soon = [e for e in fut if e["day"] > today][:12]
         nx = next((e for e in fut if e.get("start") and e["dt"] > now), None)
         tvs = sorted({e["tv"] for e in fut if e.get("tv")})
-        name_l = v["name"] if v["name"] in ("Formule 1", "Ajax", "Feyenoord", "PSV") else v["name"].lower()
+        name_l = v["name"] if v["name"] in ("Formule 1", "Ajax", "Feyenoord", "PSV", "AZ", "FC Twente", "FC Utrecht", "ESPN", "Ziggo Sport", "Viaplay", "NOS") else v["name"].lower()
         if v["mode"] == "vandaag":
             todays_t = [e for e in lst if e.get("start")]
             if todays_t:
@@ -958,6 +994,19 @@ def main():
             else:
                 lede = f"Nee, vandaag ({d_label(today)}) is er geen {name_l}."
             label = "Eerstvolgende"
+        elif v["mode"] == "zender":
+            zn = v["name"]
+            todays_t = [e for e in lst if e.get("start")]
+            if todays_t:
+                f = todays_t[0]
+                lede = (f"Vandaag op {zn}: <strong>{len(lst)}</strong> {'uitzending' if len(lst) == 1 else 'uitzendingen'} met Nederlandse sport. "
+                        f"Als eerste: <strong>{f['title']}</strong> om <strong>{f['time']}</strong>{' op <strong>' + f['tv_detail'] + '</strong>' if f.get('tv_detail') and f['tv_detail'] != zn else ''}.")
+            elif nx:
+                lede = (f"Vandaag ({d_label(today)}) is er op {zn} geen wedstrijd of race met Nederlanders. De eerstvolgende uitzending: <strong>{nx['title']}</strong>, "
+                        f"<strong>{nx['day_label']} om {nx['time']}</strong>{' op ' + nx['tv_detail'] if nx.get('tv_detail') else ''}.")
+            else:
+                lede = f"Vandaag ({d_label(today)}) is er op {zn} geen wedstrijd of race met Nederlanders."
+            label = "Eerstvolgende uitzending"
         elif v["mode"] == "optv":
             lede = (f"{name_l} zie je in Nederland op <strong>{' en '.join(tvs)}</strong>. " if tvs else "") + (
                 f"De eerstvolgende uitzending: <strong>{nx['title']}</strong>, {nx['day_label']} om <strong>{nx['time']}</strong>." if nx else "")
@@ -969,7 +1018,12 @@ def main():
         for key in sorted({e.get("broadcaster") for e in fut if e.get("tv")}):
             what = sorted({e.get("round") or e["sport_name"] for e in fut if e.get("broadcaster") == key})
             channels.append((broadcasters[key]["name"], ", ".join(what[:4])))
-        if v["mode"] == "vandaag":
+        if v["mode"] == "zender":
+            zn = v["name"]
+            faq = [[f"Wat is er vandaag op {zn}?", re.sub(r"<[^>]+>", "", lede)],
+                   [f"Welke sport zendt {zn} uit?", v["intro"]],
+                   [f"Wat is de volgende uitzending op {zn}?", f"{nx['title']}, {nx['day_label']} om {nx['time']} Nederlandse tijd." if nx else "Dat is nog niet bekend."]]
+        elif v["mode"] == "vandaag":
             faq = [[f"Is er vandaag {name_l}?", re.sub(r"<[^>]+>", "", lede)],
                    [f"Hoe laat begint {name_l} de volgende keer?", f"{nx['title']} begint {nx['day_label']} om {nx['time']} Nederlandse tijd." if nx else "Dat is nog niet bekend."]]
         elif v["mode"] == "optv":
@@ -979,12 +1033,18 @@ def main():
             faq = [["Wanneer begint het F1-seizoen 2027?", "Op zondag 14 maart 2027 met de GP van Bahrein."],
                    ["Hoeveel races telt de F1-kalender 2027?", "24 Grands Prix, waarvan 10 met een sprintrace."],
                    ["Wanneer is de laatste race van 2027?", "Op 12 december 2027 in Abu Dhabi."]]
-        related = [(x["h1"], x["path"]) for x in views if x["path"] != v["path"] and x["path"].split("/")[1] == v["path"].split("/")[1]]
-        related.append((f"Alles over {name_l}", parent))
+        related = [(x["h1"], x["path"]) for x in views if x["path"] != v["path"] and (x["path"].split("/")[1] == v["path"].split("/")[1]
+                   or (v["mode"] == "zender" and x["mode"] == "zender"))]
+        if v["mode"] == "zender":  # kruimelpad en link naar de algemene vandaag-pagina, niet 'Alles over ESPN'
+            v = {**v, "name": "Sport op tv vandaag"}
+            name_l = "Sport op tv vandaag"
+            related.append(("Alle sport op tv vandaag", parent))
+        else:
+            related.append((f"Alles over {name_l}", parent))
         body = env.from_string(VIEW).render(v=v, list=lst, soon=soon, nx=nx, lede=lede, label=label, channels=channels,
                                             faq=faq, related=related, parent=parent, today_label=d_label(today))
         lds = [crumbs(("Home", "/"), (name_l, parent), (v["h1"], v["path"])), faq_ld(faq)] + [jsonld_event(e) for e in lst[:20] if e.get("start")]
-        title = v["title"] + (f" ({short_day(today)})" if v["mode"] == "vandaag" else "")
+        title = v["title"] + (f" ({short_day(today)})" if v["mode"] in ("vandaag", "zender") else "")
         write(v["path"], f"{title} | hoelaatbegint.nl", v["description"], body, active=parent.strip("/"), jsonld=lds, priority="0.9")
 
     # --- agenda's

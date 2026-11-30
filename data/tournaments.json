@@ -834,6 +834,18 @@
    [
     "PSV",
     "psv"
+   ],
+   [
+    "AZ",
+    "az"
+   ],
+   [
+    "FC Twente",
+    "fc-twente"
+   ],
+   [
+    "FC Utrecht",
+    "fc-utrecht"
    ]
   ]
  },
@@ -1504,6 +1516,216 @@
    [
     "Glory kickboksen",
     "/glory/"
+   ]
+  ]
+ },
+ "az": {
+  "sport": "clubs",
+  "slug": "az",
+  "name": "AZ",
+  "h1": "Hoe laat speelt AZ?",
+  "title": "AZ speelschema: hoe laat speelt AZ? Programma en zender",
+  "description": "Het speelschema van AZ: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>AZ</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "AZ"
+   ],
+   [
+    "Stad",
+    "Alkmaar"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van AZ wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt AZ vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van AZ staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is AZ te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van AZ in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van AZ op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "fc-utrecht": {
+  "sport": "clubs",
+  "slug": "fc-utrecht",
+  "name": "FC Utrecht",
+  "h1": "Hoe laat speelt FC Utrecht?",
+  "title": "FC Utrecht speelschema: hoe laat speelt FC Utrecht? Programma en zender",
+  "description": "Het speelschema van FC Utrecht: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>FC Utrecht</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "FC Utrecht"
+   ],
+   [
+    "Stad",
+    "Utrecht"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van FC Utrecht wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt FC Utrecht vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van FC Utrecht staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is FC Utrecht te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van FC Utrecht in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van FC Utrecht op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "fc-twente": {
+  "sport": "clubs",
+  "slug": "fc-twente",
+  "name": "FC Twente",
+  "h1": "Hoe laat speelt FC Twente?",
+  "title": "FC Twente speelschema: hoe laat speelt FC Twente? Programma en zender",
+  "description": "Het speelschema van FC Twente: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>FC Twente</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "FC Twente"
+   ],
+   [
+    "Stad",
+    "Enschede"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van FC Twente wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt FC Twente vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van FC Twente staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is FC Twente te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van FC Twente in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van FC Twente op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
    ]
   ]
  }

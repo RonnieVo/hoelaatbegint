@@ -181,6 +181,50 @@
    "title": "Hockey vandaag: speelt Nederland?",
    "h1": "Hockey vandaag",
    "description": "Speelt Oranje vandaag hockey? Pro League-wedstrijden met aanvangstijd in Nederlandse tijd."
+  },
+  {
+   "path": "/espn-programma-vandaag/",
+   "broadcaster": "espn",
+   "mode": "zender",
+   "kw": "espn programma vandaag",
+   "name": "ESPN",
+   "title": "ESPN programma vandaag: welke wedstrijden en hoe laat?",
+   "h1": "ESPN programma vandaag",
+   "description": "Wat is er vandaag op ESPN? Alle wedstrijden van vandaag op ESPN 1 t/m 4 met aanvangstijd in Nederlandse tijd: Eredivisie, KNVB Beker en meer.",
+   "intro": "ESPN zendt in Nederland de Eredivisie en de KNVB Beker uit, verdeeld over ESPN 1, 2, 3 en 4. Je kijkt via je tv-aanbieder of de ESPN Watch-app."
+  },
+  {
+   "path": "/ziggo-sport-programma/",
+   "broadcaster": "ziggo",
+   "mode": "zender",
+   "kw": "ziggo sport programma",
+   "name": "Ziggo Sport",
+   "title": "Ziggo Sport programma vandaag: wedstrijden en tijden",
+   "h1": "Ziggo Sport programma",
+   "description": "Het Ziggo Sport-programma van vandaag en de komende dagen: Champions League, Europa League, Conference League, Oranje en meer, met aanvangstijd in Nederlandse tijd.",
+   "intro": "Ziggo Sport zendt onder meer de Champions League, Europa League en Conference League uit, en sommige wedstrijden van Oranje en de Leeuwinnen. Een deel is gratis te zien op Ziggo Sport (Free)."
+  },
+  {
+   "path": "/viaplay-programma-vandaag/",
+   "broadcaster": "viaplay",
+   "mode": "zender",
+   "kw": "viaplay programma vandaag",
+   "name": "Viaplay",
+   "title": "Viaplay programma vandaag: F1, darts en meer, met tijden",
+   "h1": "Viaplay programma vandaag",
+   "description": "Wat is er vandaag op Viaplay? Formule 1, darts en meer: alle uitzendingen van vandaag met starttijd in Nederlandse tijd.",
+   "intro": "Viaplay heeft in Nederland de rechten op onder meer de Formule 1 en de PDC-darts, waaronder het WK darts. Je hebt een Viaplay-abonnement nodig."
+  },
+  {
+   "path": "/nos-sport-vandaag/",
+   "broadcaster": "nos",
+   "mode": "zender",
+   "kw": "nos sport vandaag",
+   "name": "NOS",
+   "title": "NOS sport vandaag: wat is er live op NPO en hoe laat?",
+   "h1": "NOS sport vandaag",
+   "description": "Welke sport zendt de NOS vandaag live uit? Schaatsen, veldrijden, Oranje en meer, met tijden in Nederlandse tijd. Gratis te zien op NPO 1, 2 en NPO Start.",
+   "intro": "De NOS zendt gratis uit op NPO 1, NPO 2 en NPO Start. Denk aan schaatsen, veldrijden, de Leeuwinnen en grote toernooien."
   }
  ]
 }
