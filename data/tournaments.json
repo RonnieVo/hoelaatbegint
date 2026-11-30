@@ -846,6 +846,22 @@
    [
     "FC Utrecht",
     "fc-utrecht"
+   ],
+   [
+    "SC Heerenveen",
+    "sc-heerenveen"
+   ],
+   [
+    "FC Groningen",
+    "fc-groningen"
+   ],
+   [
+    "NEC",
+    "nec"
+   ],
+   [
+    "Go Ahead Eagles",
+    "go-ahead-eagles"
    ]
   ]
  },
@@ -1702,6 +1718,286 @@
    [
     "Kan ik het programma van FC Twente in mijn agenda zetten?",
     "Ja. Abonneer je op de agenda van FC Twente op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "sc-heerenveen": {
+  "sport": "clubs",
+  "slug": "sc-heerenveen",
+  "name": "SC Heerenveen",
+  "h1": "Hoe laat speelt SC Heerenveen?",
+  "title": "SC Heerenveen speelschema: hoe laat speelt SC Heerenveen? Programma en zender",
+  "description": "Het speelschema van SC Heerenveen: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>SC Heerenveen</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "SC Heerenveen"
+   ],
+   [
+    "Stad",
+    "Heerenveen"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van SC Heerenveen wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt SC Heerenveen vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van SC Heerenveen staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is SC Heerenveen te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van SC Heerenveen in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van SC Heerenveen op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "fc-groningen": {
+  "sport": "clubs",
+  "slug": "fc-groningen",
+  "name": "FC Groningen",
+  "h1": "Hoe laat speelt FC Groningen?",
+  "title": "FC Groningen speelschema: hoe laat speelt FC Groningen? Programma en zender",
+  "description": "Het speelschema van FC Groningen: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>FC Groningen</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "FC Groningen"
+   ],
+   [
+    "Stad",
+    "Groningen"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van FC Groningen wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt FC Groningen vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van FC Groningen staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is FC Groningen te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van FC Groningen in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van FC Groningen op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "nec": {
+  "sport": "clubs",
+  "slug": "nec",
+  "name": "NEC",
+  "h1": "Hoe laat speelt NEC?",
+  "title": "NEC speelschema: hoe laat speelt NEC? Programma en zender",
+  "description": "Het speelschema van NEC: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>NEC</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "NEC"
+   ],
+   [
+    "Stad",
+    "Nijmegen"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van NEC wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt NEC vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van NEC staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is NEC te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van NEC in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van NEC op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "go-ahead-eagles": {
+  "sport": "clubs",
+  "slug": "go-ahead-eagles",
+  "name": "Go Ahead Eagles",
+  "h1": "Hoe laat speelt Go Ahead Eagles?",
+  "title": "Go Ahead Eagles speelschema: hoe laat speelt Go Ahead Eagles? Programma en zender",
+  "description": "Het speelschema van Go Ahead Eagles: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>Go Ahead Eagles</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "Go Ahead Eagles"
+   ],
+   [
+    "Stad",
+    "Deventer"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van Go Ahead Eagles wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt Go Ahead Eagles vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van Go Ahead Eagles staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is Go Ahead Eagles te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van Go Ahead Eagles in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van Go Ahead Eagles op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
    ]
   ],
   "sources": [

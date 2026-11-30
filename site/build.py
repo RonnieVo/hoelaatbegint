@@ -53,7 +53,7 @@ NAV = [
                          ("F1 kalender 2027", "/formule-1/kalender/"), ("F1 stand", "/formule-1/stand/"), ("Formule 1 op tv", "/formule-1/op-tv/")]),
     ("clubs", "Voetbal", [("Voetbal vandaag", "/voetbal/vandaag/"), ("Voetbal op tv", "/voetbal/op-tv/"),
                           ("Eredivisie programma", "/eredivisie/"), ("KNVB Beker", "/knvb-beker/"), ("Ajax", "/ajax/"), ("Feyenoord", "/feyenoord/"), ("PSV", "/psv/"),
-                          ("AZ", "/az/"), ("FC Twente", "/fc-twente/"), ("FC Utrecht", "/fc-utrecht/")]),
+                          ("AZ", "/az/"), ("FC Twente", "/fc-twente/"), ("FC Utrecht", "/fc-utrecht/"), ("Alle clubs", "/clubs/")]),
     ("darts", "Darts", [("WK darts schema", "/wk-darts/"), ("Darts vandaag", "/darts/vandaag/"),
                         ("Darts op tv", "/darts/op-tv/"), ("Alle darttoernooien", "/pdc-toernooien/"), ("Nederlanders op het WK", "/wk-darts/#nederlanders")]),
     ("schaatsen", "Schaatsen", [("Schaatsprogramma", "/schaatsen/"), ("Schaatsen vandaag", "/schaatsen/vandaag/"),
@@ -707,7 +707,8 @@ def main():
         if e["sport"] in ("glory", "ufc", "boksen"):
             txt = slugify(e["title"] + " " + " ".join(e.get("participants", [])))
             e["clubs"] = sorted(set(e.get("clubs", [])) | {f for f in FIGHTERS if f in txt})
-    CLUB_TOKENS = {"ajax": ("ajax",), "feyenoord": ("feyenoord",), "psv": ("psv",), "az": ("az",), "fc-utrecht": ("utrecht",), "fc-twente": ("twente",)}
+    CLUB_TOKENS = {"ajax": ("ajax",), "feyenoord": ("feyenoord",), "psv": ("psv",), "az": ("az",), "fc-utrecht": ("utrecht",), "fc-twente": ("twente",),
+                  "sc-heerenveen": ("heerenveen",), "fc-groningen": ("groningen",), "nec": ("nec",), "go-ahead-eagles": ("eagles",)}
     for e in events_raw:  # clubwedstrijden aan de juiste clubpagina('s) koppelen
         if e["sport"] == "clubs":
             toks = set(slugify(e["title"] + " " + " ".join(e.get("participants", []))).split("-"))
@@ -852,7 +853,7 @@ def main():
         else:
             tev = [e for e in events if e["tournament"] == slug or slug in e.get("clubs", [])]
         tup = [e for e in tev if e["upcoming"]] or tev
-        nx = next((e for e in tup if e.get("start") and e["dt"] > now and e["nl"]), None)
+        nx = next((e for e in tup if e.get("start") and e["dt"] > now and (e["nl"] or t.get("sport") in ("clubs", "ufc", "glory", "boksen"))), None)
         related = [(x["h1"], x["path"]) for x in views if x.get("club") == slug or (not x.get("club") and t.get("sport") in x.get("sports", []) and slug != "clubs")]
         related += [tuple(x) for x in t.get("related", [])]
         if slug == "eredivisie":
@@ -957,6 +958,10 @@ def main():
     # --- overzichtspagina's op zoekvolume (data/pages.json): vandaag, op tv, kalender
     nav_parent = {u: subs[0][1] for _, _, subs in NAV for _, u in subs}
     for v in views:
+        pk = v.get("peak")  # bv. /darts/vandaag/ heet tijdens het WK 'WK darts vandaag'
+        if pk and any(e["tournament"] == pk["tournament"] and e["upcoming"] and e["day"] <= today + timedelta(days=1) and "loting" not in e["title"].lower() for e in events) \
+                and any(e["tournament"] == pk["tournament"] and e["day"] >= today - timedelta(days=1) for e in events):
+            v = {**v, **{k: pk[k] for k in ("title", "h1", "description") if k in pk}}
         if v.get("club"):
             pool = [e for e in events if v["club"] in e.get("clubs", [])]
             parent = f"/{v['club']}/"

@@ -108,7 +108,13 @@
    "name": "Darts",
    "title": "Darts vandaag: wie speelt er en hoe laat?",
    "h1": "Darts vandaag",
-   "description": "Is er vandaag darts? De sessies van vandaag met aanvangstijd, de Nederlanders die spelen en de zender. Tijdens het WK elke dag bijgewerkt."
+   "description": "Is er vandaag darts? De sessies van vandaag met aanvangstijd, de Nederlanders die spelen en de zender. Tijdens het WK elke dag bijgewerkt.",
+   "peak": {
+    "tournament": "wk-darts",
+    "title": "WK darts vandaag: wie speelt er en hoe laat?",
+    "h1": "WK darts vandaag",
+    "description": "Wie speelt er vandaag op het WK darts? Alle sessies van vandaag met de Nederlanders, aanvangstijd in Nederlandse tijd en zender (Viaplay)."
+   }
   },
   {
    "path": "/darts/op-tv/",
