@@ -5,6 +5,7 @@
 Wordt elke ochtend automatisch gedraaid door .github/workflows/daily-post.yml.
 """
 import json
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from html import escape
@@ -41,6 +42,10 @@ h1{{position:absolute;left:72px;right:72px;top:226px;margin:0;font:800 112px/.92
 .row .n{{font:700 34px/1.15 I}} .row .m{{font:500 26px/1.3 I;color:#5E6A7A;margin-top:6px}}
 .foot{{position:absolute;left:72px;right:72px;bottom:60px;display:flex;justify-content:space-between;font:700 30px B;letter-spacing:1px;color:#9fb0c4;text-transform:uppercase}}
 .foot b{{color:#FF6A13}}
+.sp{{display:flex;align-items:center;gap:9px;font:700 25px/1 B;letter-spacing:1.6px;text-transform:uppercase;color:#C2410C;margin-bottom:6px}}
+.sp svg{{width:28px;height:28px;flex:none}} .row.soon .sp{{color:#FF8A45}}
+.list.compact .row .sp{{font-size:23px;margin-bottom:4px}} .list.compact .row .sp svg{{width:26px;height:26px}}
+.list.tight{{gap:10px}} .list.tight .row{{padding:12px 24px}} .list.tight .row .t{{font-size:54px}} .list.tight .row .n{{font-size:29px}} .list.tight .row .m{{font-size:23px;margin-top:3px}}
 .sub{{font:700 34px B;letter-spacing:3px;text-transform:uppercase;color:#FF6A13;margin-top:18px}}
 .row.soon{{background:#1A2A40;color:#F6F4EF}} .row.soon .m{{color:#9fb0c4}} .row.soon .t{{font-size:60px}}
 .ronde{{position:absolute;left:72px;right:72px;top:{{list_top}}px;bottom:140px;display:flex;flex-direction:column;justify-content:safe center;gap:8px}}
@@ -64,7 +69,23 @@ def page(kicker, title, inner, list_top=470, foot_left="Alle tijden in Nederland
             f"<div class='foot'><span>{escape(foot_left)}</span><span>Link in bio · <b>hoelaatbegint.nl</b></span></div></body></html>")
 
 
-def rows(evs, show_day=False, soon=()):
+# Sportlabel boven elke regel, zodat je in één oogopslag ziet welke sport het is
+SPORT_TAG = {"clubs": "Voetbal", "voetbal": "Oranje", "leeuwinnen": "Oranje Leeuwinnen", "f1": "Formule 1", "darts": "Darts",
+             "schaatsen": "Schaatsen", "veldrijden": "Veldrijden", "handbal": "Handbal", "hockey": "Hockey"}
+
+
+def tag(e):
+    name = SPORT_TAG.get(e["sport"], e.get("sport_name", ""))
+    if e["sport"] == "clubs":  # voetbal: noem de competitie (Eredivisie, KNVB Beker, Champions League ...)
+        comp = "KNVB Beker" if e.get("tournament") == "knvb-beker" else next(
+            (c for c in ("Eredivisie", "Champions League", "Europa League", "Conference League") if c.lower() in (e.get("round") or "").lower()), None)
+        name = f"Voetbal · {comp}" if comp else name
+    if e["sport"] == "handbal":
+        name = "Handbal · Oranje vrouwen" if "vrouwen" in e["title"].lower() or "vrouwen" in e.get("tournament", "") else name
+    return f"<div class='sp'>{build.ICONS.get(e['sport'], '')}{escape(name)}</div>"
+
+
+def rows(evs, show_day=False, soon=(), more=0):
     out = []
     for e in evs:
         if e["time"]:
@@ -74,12 +95,15 @@ def rows(evs, show_day=False, soon=()):
         else:
             t = "<div class='t small'>tijd<br>volgt</div>"
         meta = " · ".join(x for x in [e["day_label"] if show_day else None, e.get("tv_detail"), e.get("city")] if x)
-        out.append(f"<div class='row'>{t}<div><div class='n'>{escape(e['title'])}</div><div class='m'>{escape(meta)}</div></div></div>")
+        title = e["title"].replace(" (vrouwen)", "") if e["sport"] in ("handbal", "leeuwinnen") else e["title"]  # 'vrouwen' staat al in het label
+        out.append(f"<div class='row'>{t}<div>{tag(e)}<div class='n'>{escape(title)}</div><div class='m'>{escape(meta)}</div></div></div>")
     if soon:  # rustige dag: vul aan met wat er de komende dagen aankomt
         out.append("<div class='sub'>Binnenkort</div>")
         for e in soon:
             meta = " · ".join(x for x in [e["day_label"].capitalize(), e.get("tv")] if x)
-            out.append(f"<div class='row soon'><div class='t'>{e['time']}</div><div><div class='n'>{escape(e['title'])}</div><div class='m'>{escape(meta)}</div></div></div>")
+            out.append(f"<div class='row soon'><div class='t'>{e['time']}</div><div>{tag(e)}<div class='n'>{escape(e['title'])}</div><div class='m'>{escape(meta)}</div></div></div>")
+    if more:
+        out.append(f"<div class='sub'>+{more} meer via de link in bio</div>")
     return f"<div class='list{' compact' if len(evs) + len(soon) > 4 else ''}'>" + "".join(out) + "</div>"
 
 
@@ -90,11 +114,49 @@ def load():
     return sorted((build.prep(e, b, now - timedelta(days=400)) for e in raw), key=lambda e: e["dt"])
 
 
+BIG_CLUBS = ("Ajax", "Feyenoord", "PSV", "AZ", "FC Twente", "FC Utrecht")
+
+
+def weight(e):
+    """Hoe belangrijk een regel is voor het plaatje (hoger = eerder erop). Volgorde op het plaatje blijft chronologisch."""
+    w = 0
+    if e["sport"] in ("voetbal", "leeuwinnen", "handbal"):
+        w += 25  # Oranje
+    if "loting" in e["title"].lower():
+        w -= 20  # loting is geen wedstrijd
+    if build.indexable(e):
+        w += 30  # F1-race, Champions League, topduel, finale
+    if e["sport"] == "clubs" and any(re.search(rf"\b{re.escape(c)}\b", e["title"]) for c in BIG_CLUBS):
+        w += 20
+    if e["sport"] in ("f1", "schaatsen", "darts", "veldrijden"):
+        w += 15
+    if not e.get("tv"):
+        w -= 25  # niet op tv
+    return w
+
+
+def pick(evs, n, per_day_sport=None):
+    """Kies n regels: eerst de belangrijkste per sport (zodat elke sport erop komt), dan aanvullen op belang.
+    Optioneel max per dag+sport. Daarna weer op tijd gezet."""
+    ranked = sorted(evs, key=lambda e: (-weight(e), e["dt"]))
+    out, seen = [], {}
+    def ok(e):
+        k = (e["day"], e["sport"])
+        return e not in out and not (per_day_sport and seen.get(k, 0) >= per_day_sport)
+    for e in ranked:  # ronde 1: één per sport
+        if len(out) < n and ok(e) and e["sport"] not in {x["sport"] for x in out}:
+            out.append(e); seen[(e["day"], e["sport"])] = seen.get((e["day"], e["sport"]), 0) + 1
+    for e in ranked:  # ronde 2: aanvullen
+        if len(out) < n and ok(e):
+            out.append(e); seen[(e["day"], e["sport"])] = seen.get((e["day"], e["sport"]), 0) + 1
+    return sorted(out, key=lambda e: e["dt"])
+
+
 def daily(day):
     evs = [e for e in load() if e["nl"] and e["day"] == day and (e.get("start") or not e["is_range"])]
     if not evs:
         return None, None
-    evs = evs[:6]
+    all_evs, evs = evs, pick(evs, 5)
     soon = []
     if len(evs) < 3:
         seen = set()
@@ -103,9 +165,9 @@ def daily(day):
                 seen.add(e["title"]); soon.append(e)
             if len(soon) >= 4 - len(evs):
                 break
-    html = page(build.d_label(day).capitalize(), "Sport<br>vandaag", rows(evs, soon=soon))
+    html = page(build.d_label(day).capitalize(), "Sport<br>vandaag", rows(evs, soon=soon, more=len(all_evs) - len(evs)))
     lines = [f"Vandaag, {build.d_label(day)}:", ""]
-    for e in evs:
+    for e in all_evs:  # caption: alles; plaatje: de belangrijkste 6
         lines.append(f"{e['time'] or 'tijd volgt'} · {e['title']}" + (f" ({e['tv']})" if e.get("tv") else ""))
     if soon:
         lines += ["", "Binnenkort:"] + [f"{e['day_label']} {e['time']} · {e['title']}" for e in soon]
@@ -116,12 +178,16 @@ def daily(day):
 
 def week(monday):
     sunday = monday + timedelta(days=6)
-    evs = [e for e in load() if e["nl"] and e.get("start") and monday <= e["day"] <= sunday][:7]
+    evs = [e for e in load() if e["nl"] and e.get("start") and monday <= e["day"] <= sunday]
+    total = len(evs)
+    evs = [{**e, "tv_detail": e.get("tv"), "city": None} for e in pick(evs, 5, per_day_sport=1)]
     if not evs:
         return None, None
-    html = page(f"{monday.day} t/m {build.range_label(monday, sunday).split(' t/m ')[1]}", "Sportweek", rows(evs, True))
+    html = page(f"{monday.day} t/m {build.range_label(monday, sunday).split(' t/m ')[1]}", "Sportweek", rows(evs, True, more=total - len(evs)))
     cap = "\n".join([f"De sportweek van {build.range_label(monday, sunday)}:", ""] +
-                    [f"{e['day_label']} {e['time']} · {e['title']}" for e in evs] + ["", "#sportoptv #hoelaatbegint"])
+                    [f"{e['day_label']} {e['time']} · {e['title']}" for e in evs] +
+                    ([f"En nog {total - len(evs)} andere wedstrijden en sessies: het hele weekoverzicht staat op hoelaatbegint.nl (link in bio)."] if total > len(evs) else []) +
+                    ["", "#sportoptv #hoelaatbegint"])
     return html, cap
 
 
@@ -227,6 +293,13 @@ def shoot(html, path):
         tmp.write_text(html, encoding="utf-8")
         pg.goto(tmp.as_uri())
         pg.wait_for_timeout(400)
+        pg.evaluate("""() => { const l = document.querySelector('.list'); if (!l) return;
+          const over = () => l.scrollHeight > l.clientHeight + 1;
+          if (over()) l.classList.add('tight');
+          let gone = 0; const rows = () => l.querySelectorAll('.row');
+          while (over() && rows().length > 1) { rows()[rows().length - 1].remove(); gone++; }
+          if (gone) { const s = document.createElement('div'); s.className = 'sub'; s.textContent = '+' + gone + ' meer via de link in bio'; l.appendChild(s);
+                      while (over() && rows().length > 1) { rows()[rows().length - 1].remove(); s.textContent = '+' + (++gone) + ' meer via de link in bio'; } } }""")
         tmp.unlink()
         pg.screenshot(path=str(path), type="jpeg", quality=92)
         b.close()
