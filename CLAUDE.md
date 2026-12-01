@@ -58,4 +58,5 @@ Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhou
 - Amateurclubs in de KNVB Beker krijgen een eigen indexeerbare pagina (AMATEURS in build.py; titel "Hoe laat speelt X tegen Y?").
 - 1-12 gemaild vanuit Ronalds Gmail: pers@gvvv.nl, bas@hsvhoek.nl, jolienligtenberg@excelsior31.nl, secretaris@detreffers.nl. Niet gemaild: Quick Boys (alleen contactformulier Mediazaken), RKAV Volendam (site onbereikbaar).
 - 1-12 ook: Quick Boys via formulier Mediazaken; tips gemaild aan nieuws@rtvutrecht.nl (GVVV), info@oost.nl (Excelsior '31), omroep@gld.nl (De Treffers). Omroep Zeeland (HSV Hoek): alleen formulier met reCAPTCHA, door Ronald zelf te versturen.
+- 1-12 lokale kranten gemaild: derijnpost@bdu.nl (GVVV), redactie.hvr@dwfmedia.nl (Hart van Rijssen), redactie@allesoverkatwijk.nl (Quick Boys), redactie@zeeuwsmediacentrum.nl (ZVA, HSV Hoek), redactie@nieuw-volendam.nl + cc redactie.edamvolendam@rodi.nl (RKAV). DeGroesbeek.nl en Omroep Zeeland: formulier met captcha, door Ronald te versturen.
 - Bij nieuwe bekerrondes: zelfde aanpak, 1-2 weken voor de wedstrijd; antwoorden van clubs bijhouden.
