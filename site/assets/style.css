@@ -346,3 +346,16 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
 .foot-sports a{white-space:nowrap}
 @media (max-width:760px){.foot-col.wide{grid-column:1/-1}.foot-sports{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:22px}}
 @media (max-width:360px){.foot-sports{grid-template-columns:1fr 1fr}}
+
+/* Sportkalender */
+.kal-m{margin:34px 0 12px}
+.kal{display:grid;gap:10px}
+.kal-i{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:center;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 18px}
+.kal-i.past{opacity:.55}.kal-i.now{box-shadow:inset 0 0 0 2px var(--orange),var(--shadow)}
+.kal-d b{display:block;font:800 24px/1 var(--display);text-transform:uppercase;color:#C2410C}.kal-d span{font-size:13px;color:var(--grey)}
+.kal-s{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--body);letter-spacing:.8px;text-transform:uppercase;color:var(--grey)}
+.kal-s .fi svg{width:14px;height:14px;display:block}.kal-s .fi svg *[stroke="#F6F4EF"]{stroke:var(--night)}
+.kal-t h3{margin:4px 0 2px;font-size:18px}.kal-t h3 a{color:inherit}.kal-t p{margin:0;font-size:14px}
+.kal-c{font:700 14px/1.2 var(--body);color:var(--night);text-align:right;white-space:nowrap}
+.kal-live{background:var(--orange);color:var(--night);border-radius:999px;padding:4px 9px;font-size:12px}
+@media (max-width:640px){.kal-i{grid-template-columns:80px 1fr;row-gap:6px}.kal-c{grid-column:2;text-align:left;font-size:13px;color:var(--grey)}}

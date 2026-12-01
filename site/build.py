@@ -448,7 +448,7 @@ BASE_TPL = r"""<!doctype html>
 <p class="sheet-h">Sporten</p>
 <div class="tiles">{% for kind, key, label, x in nav_items %}<a class="tile{% if key in hot_keys %} hot{% endif %}" href="{{ x[0][1] if kind == 'dd' else x }}"><span class="mi">{{ icons[key]|safe }}</span>{{ label }}{% if key in hot_keys %}<span class="tile-k">vandaag</span>{% endif %}</a>{% endfor %}{% for key, n, u in more_nav if key not in hot_keys %}<a class="tile" href="{{ u }}"><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div>
 <p class="sheet-h">Handig</p>
-<div class="quick">{% for n, u in fighter_links %}<a class="hot" href="{{ u }}"><span class="promo-dot" aria-hidden="true"></span>{{ n }}</a>{% endfor %}<a href="/vandaag/">Sport op tv vandaag</a><a href="/eredivisie/">Eredivisie</a><a href="/knvb-beker/">KNVB Beker</a><a href="/formule-1/stand/">F1 stand</a><a href="/formule-1/kalender/">F1 kalender</a><a href="/wk-darts/">WK darts schema</a><a href="/espn-programma-vandaag/">ESPN vandaag</a><a href="/ziggo-sport-programma/">Ziggo Sport</a><a href="/viaplay-programma-vandaag/">Viaplay vandaag</a><a href="/nos-sport-vandaag/">NOS vandaag</a>{% if cfg.instagram_url %}<a href="{{ cfg.instagram_url }}" rel="noopener" target="_blank">{{ ig|safe }} Instagram</a>{% endif %}</div>
+<div class="quick"><a href="/sportkalender-2027/">Sportkalender 2027</a>{% for n, u in fighter_links %}<a class="hot" href="{{ u }}"><span class="promo-dot" aria-hidden="true"></span>{{ n }}</a>{% endfor %}<a href="/vandaag/">Sport op tv vandaag</a><a href="/eredivisie/">Eredivisie</a><a href="/knvb-beker/">KNVB Beker</a><a href="/formule-1/stand/">F1 stand</a><a href="/formule-1/kalender/">F1 kalender</a><a href="/wk-darts/">WK darts schema</a><a href="/espn-programma-vandaag/">ESPN vandaag</a><a href="/ziggo-sport-programma/">Ziggo Sport</a><a href="/viaplay-programma-vandaag/">Viaplay vandaag</a><a href="/nos-sport-vandaag/">NOS vandaag</a>{% if cfg.instagram_url %}<a href="{{ cfg.instagram_url }}" rel="noopener" target="_blank">{{ ig|safe }} Instagram</a>{% endif %}</div>
 </div></div></header>
 <main id="main">
 {{ body|safe }}
@@ -469,8 +469,8 @@ BASE_TPL = r"""<!doctype html>
 <nav class="foot-cols" aria-label="Footer">
 <div class="foot-col wide"><p class="foot-h">Sporten</p><ul class="foot-sports">{% for key, n, u in foot_sports %}<li><a href="{{ u }}"><span class="fi">{{ icons[key]|safe }}</span>{{ n }}</a></li>{% endfor %}</ul></div>
 <div class="foot-col"><p class="foot-h">Voetbal</p><ul><li><a href="/eredivisie/">Eredivisie</a></li><li><a href="/knvb-beker/">KNVB Beker</a></li><li><a href="/ajax/">Ajax</a></li><li><a href="/feyenoord/">Feyenoord</a></li><li><a href="/psv/">PSV</a></li><li><a href="/az/">AZ</a></li><li><a href="/clubs/">Alle clubs</a></li></ul></div>
-<div class="foot-col"><p class="foot-h">Op tv</p><ul><li><a href="/vandaag/">Sport op tv vandaag</a></li><li><a href="/espn-programma-vandaag/">ESPN</a></li><li><a href="/ziggo-sport-programma/">Ziggo Sport</a></li><li><a href="/viaplay-programma-vandaag/">Viaplay</a></li><li><a href="/nos-sport-vandaag/">NOS</a></li></ul></div>
-<div class="foot-col"><p class="foot-h">Handig</p><ul>{% for n, u in fighter_links %}<li><a href="{{ u }}">Wanneer vecht {{ n }}?</a></li>{% endfor %}<li><a href="/formule-1/kalender/">F1 kalender 2027</a></li><li><a href="/formule-1/stand/">F1 stand</a></li><li><a href="/wk-darts/#nederlanders">Nederlanders op het WK darts</a></li><li><a href="/agenda/">Sport in je agenda</a></li></ul></div>
+<div class="foot-col"><p class="foot-h">Op tv</p><ul><li><a href="/vandaag/">Sport op tv vandaag</a></li><li><a href="/espn-programma-vandaag/">ESPN</a></li><li><a href="/ziggo-sport-programma/">Ziggo Sport</a></li><li><a href="/viaplay-programma-vandaag/">Viaplay</a></li><li><a href="/nos-sport-vandaag/">NOS</a></li><li><a href="/formule-1-kijken/">Formule 1 kijken</a></li><li><a href="/darts-kijken/">Darts kijken</a></li><li><a href="/champions-league-kijken/">Champions League kijken</a></li></ul></div>
+<div class="foot-col"><p class="foot-h">Handig</p><ul>{% for n, u in fighter_links %}<li><a href="{{ u }}">Wanneer vecht {{ n }}?</a></li>{% endfor %}<li><a href="/sportkalender-2027/">Sportkalender 2027</a></li><li><a href="/formule-1/kalender/">F1 kalender 2027</a></li><li><a href="/formule-1/stand/">F1 stand</a></li><li><a href="/wk-darts/#nederlanders">Nederlanders op het WK darts</a></li><li><a href="/agenda/">Sport in je agenda</a></li></ul></div>
 </nav></div>
 <div class="legal"><span>© {{ year }} hoelaatbegint.nl · Tijden onder voorbehoud van wijzigingen door organisatoren en zenders.</span>
 <span class="legal-links"><a href="/over/">Over ons &amp; werkwijze</a><a href="/privacy/">Privacy</a><a href="mailto:{{ cfg.contact_email }}?subject=Correctie">Fout gezien?</a></span>
@@ -639,6 +639,47 @@ MATCH = MACROS + r"""
 {% if t.scenario %}<section><div class="wrap"><h2>{{ t.scenario_title }}</h2>
 <ol class="scenario">{% for a, b in t.scenario %}<li><b>{{ a }}</b>{{ b }}</li>{% endfor %}</ol></div></section>{% endif %}
 <section><div class="wrap"><h2>Meer van {{ t.name }}</h2>{{ schedule(more) }}</div></section>
+{{ faqblock(faq) }}
+"""
+
+KIJK = MACROS + r"""
+<section class="hero"><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/vandaag/">Sport op tv</a> › {{ g.h1 }}</div>
+<h1>{{ g.h1 }}</h1>
+<p class="lede">{{ g.answer|safe }}</p>
+<div class="byline"><img src="/assets/ronald-64.jpg" alt="" width="28" height="28"><span>Door <a href="/over/">{{ cfg.owner }}</a></span><span class="checked">Kijkinformatie gecontroleerd op {{ checked }}</span></div>
+</div></section>
+{% if nx %}<div class="wrap">{{ answer(nx, "Eerstvolgende uitzending") }}</div>{% endif %}
+<section><div class="wrap">
+<h2>Waar kun je kijken?</h2>
+<table class="facts rights"><tr><th>Optie</th><td><b>Gratis?</b></td></tr>{% for n, how, free in g.options %}<tr><th>{{ n }}<br><span class="muted" style="font-weight:400">{{ how }}</span></th><td class="{{ {'Gratis':'yes','Betaald':'no','Nee':'no'}.get(free, 'part') }}">{{ free }}</td></tr>{% endfor %}</table>
+{% for h, txt in g.sections %}<h2 style="margin-top:32px">{{ h }}</h2><div class="prose"><p>{{ txt }}</p></div>{% endfor %}
+<h2 style="margin-top:32px">De komende uitzendingen</h2><p class="note">Alle tijden in Nederlandse tijd, met per uitzending de zender.</p>
+{% if list %}{{ schedule(list, True) }}{% else %}<div class="card"><h3>Even niets gepland</h3><p class="muted">Zodra er nieuwe tijden bekend zijn, staan ze hier.</p></div>{% endif %}
+<p class="note" style="margin-top:18px">Bronnen: {% for n, u in g.sources %}<a href="{{ u }}" rel="nofollow noopener" target="_blank">{{ n }}</a>{% if not loop.last %} · {% endif %}{% endfor %}.</p>
+<p style="margin-top:20px">{% for n, u in g.related %}<a class="btn" href="{{ u }}" style="margin:0 8px 8px 0">{{ n }}</a>{% endfor %}</p>
+</div></section>
+{{ faqblock(g.faq) }}
+"""
+
+KALENDER = MACROS + r"""
+<section class="hero"><div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › Sportkalender {{ year }}</div>
+<h1>Sportkalender {{ year }}</h1>
+<p class="lede">Alle grote sportevenementen van {{ year }} met Nederlanders op één pagina{% if nxt %}. Het eerstvolgende: <strong>{{ nxt.title }}</strong>, {{ nxt.when }}{% if nxt.days > 0 %} (nog {{ nxt.days }} dagen){% endif %}{% endif %}. Klik door voor de exacte tijden en zenders zodra die bekend zijn.</p>
+<div class="byline"><img src="/assets/ronald-64.jpg" alt="" width="28" height="28"><span>Door <a href="/over/">{{ cfg.owner }}</a></span><span class="checked">Data gecontroleerd op {{ checked }}</span></div>
+</div></section>
+<section><div class="wrap">
+{% for month, items in months %}<h2 class="kal-m">{{ month }}</h2>
+<div class="kal">{% for k in items %}<div class="kal-i{% if k.past %} past{% endif %}{% if k.now %} now{% endif %}">
+<div class="kal-d"><b>{{ k.d1 }}</b>{% if k.d2 %}<span>t/m {{ k.d2 }}</span>{% endif %}</div>
+<div class="kal-t"><span class="kal-s">{% if icons.get(k.sport) %}<span class="fi">{{ icons[k.sport]|safe }}</span>{% endif %}{{ k.sport_label }}</span>
+<h3>{% if k.link %}<a href="{{ k.link }}">{{ k.title }}</a>{% else %}{{ k.title }}{% endif %}</h3>
+<p class="muted">{{ k.where }}{% if k.note %} · {{ k.note }}{% endif %}</p></div>
+<div class="kal-c">{% if k.now %}<span class="kal-live">Nu bezig</span>{% elif k.past %}Afgelopen{% else %}nog {{ k.days }} {{ 'dag' if k.days == 1 else 'dagen' }}{% endif %}</div>
+</div>{% endfor %}</div>{% endfor %}
+<p class="note" style="margin-top:24px">De data komen van de organisatoren en betrouwbare sportmedia; per evenement staat de bron in de broncode van deze pagina. Exacte aanvangstijden en zenders staan op onze pagina per sport zodra ze bekend zijn.</p>
+</div></section>
 {{ faqblock(faq) }}
 """
 
@@ -1158,6 +1199,54 @@ def main():
               "email": CONFIG["contact_email"], "sameAs": CONFIG.get("same_as", []),
               "founder": {"@type": "Person", "name": CONFIG["owner"], "url": CONFIG["owner_url"], "jobTitle": "SEO-specialist",
                           "sameAs": [x for x in (CONFIG.get("owner_linkedin"), CONFIG["owner_url"]) if x]}}}])
+    # ---------------- Kijkgidsen ('formule 1 kijken' e.d.)
+    gp = ROOT / "data" / "kijkgidsen.json"
+    for slug, g in (json.loads(gp.read_text(encoding="utf-8")) if gp.exists() else {}).items():
+        if slug.startswith("_"):
+            continue
+        f = g.get("filter", {})
+        pool = [e for e in upcoming_all if e.get("start") and e["dt"] >= now - timedelta(hours=3)
+                and (not f.get("sport") or e["sport"] in f["sport"]) and (not f.get("round") or f["round"] in (e.get("round") or "").lower())]
+        pool = pool[:10]
+        nx = next((e for e in pool if e["dt"] > now), None)
+        _c = date.fromisoformat(g["checked"])
+        body = env.from_string(KIJK).render(g=g, list=pool, nx=nx, checked=f"{_c.day} {MONTHS[_c.month - 1]} {_c.year}")
+        write(g["path"], g["title"], g["description"], body, og=g.get("sport", "default"), priority="0.8",
+              jsonld=[crumbs(("Home", "/"), ("Sport op tv", "/vandaag/"), (g["h1"], g["path"])), faq_ld(g["faq"])])
+
+    # ---------------- Sportkalender
+    kp = ROOT / "data" / "kalender_2027.json"
+    if kp.exists():
+        kd = json.loads(kp.read_text(encoding="utf-8"))
+        today_nl = now.astimezone(NL).date()
+        LBL = {"f1": "Formule 1", "clubs": "Voetbal", "voetbal": "Oranje", "leeuwinnen": "Leeuwinnen", "darts": "Darts", "schaatsen": "Schaatsen",
+               "veldrijden": "Veldrijden", "hockey": "Hockey", "tennis": "Tennis", "wielrennen": "Wielrennen", "handbal": "Handbal"}
+        items, months, cur = [], [], None
+        for k in sorted(kd["events"], key=lambda x: x["start"]):
+            d1, d2 = date.fromisoformat(k["start"]), date.fromisoformat(k["end"])
+            it = dict(k, sport_label=LBL.get(k["sport"], k["sport"].capitalize()), past=d2 < today_nl, now=d1 <= today_nl <= d2,
+                      days=(d1 - today_nl).days, d1=f"{d1.day} {MONTHS[d1.month - 1][:3]}",
+                      d2=f"{d2.day} {MONTHS[d2.month - 1][:3]}" if d2 != d1 else None,
+                      when=(f"{d1.day} {MONTHS[d1.month - 1]}" + (f" t/m {d2.day} {MONTHS[d2.month - 1]}" if d2 != d1 else "")))
+            items.append(it)
+            mk = f"{MONTHS[d1.month - 1].capitalize()} {d1.year}"
+            if mk != cur:
+                months.append((mk, [])); cur = mk
+            months[-1][1].append(it)
+        nxt = next((i for i in items if not i["past"] and not i["now"]), None)
+        faq = [["Wat zijn de grootste sportevenementen van 2027?", "Met Nederlands belang onder meer: " + ", ".join(f"{i['title']} ({i['when']})" for i in items if i["sport"] in ("wielrennen", "leeuwinnen", "clubs", "schaatsen", "darts"))[:600] + "."],
+               ["Is er in 2027 een Grand Prix in Zandvoort?", "Nee. 2026 was voorlopig de laatste Grand Prix van Nederland. Het F1-seizoen 2027 begint op 14 maart in Bahrein en eindigt op 12 december in Abu Dhabi."],
+               ["Wanneer begint de Tour de France 2027?", "Op vrijdag 2 juli 2027 in Edinburgh. De Tour eindigt op zondag 25 juli in Parijs."]]
+        ld_items = [{"@type": "ListItem", "position": n + 1, "item": {"@type": "SportsEvent", "name": i["title"], "startDate": i["start"], "endDate": i["end"],
+                     "eventStatus": "https://schema.org/EventScheduled", "image": BASE + "/og/default.png",
+                     "description": f"{i['title']}, {i['when']}, {i['where']}.",
+                     "location": {"@type": "Place", "name": i["where"], "address": i["where"]}}} for n, i in enumerate(items)]
+        _c = date.fromisoformat("2026-12-01")
+        body = env.from_string(KALENDER).render(year=2027, months=months, nxt=nxt, faq=faq, checked=f"{_c.day} {MONTHS[_c.month - 1]} {_c.year}")
+        write("/sportkalender-2027/", "Sportkalender 2027: alle grote sportevenementen met Nederlanders",
+              "De sportkalender van 2027: WK darts, schaatsen, Tour de France, Giro, Grand Slams, Champions League-finale, WK vrouwenvoetbal en meer, met data en aftellen.",
+              body, priority="0.8", jsonld=[crumbs(("Home", "/"), ("Sportkalender 2027", "/sportkalender-2027/")), faq_ld(faq),
+                                            {"@context": "https://schema.org", "@type": "ItemList", "name": "Sportkalender 2027", "itemListElement": ld_items}])
     write("/privacy/", "Privacy | hoelaatbegint.nl", "Privacyverklaring van hoelaatbegint.nl: geen cookies, geen tracking.",
           env.from_string(PAGE).render(h1="Privacy", content=PRIVACY.format(**fill)), priority="0.2")
     nf = base_tpl.render(title="Pagina niet gevonden | hoelaatbegint.nl", description="", path="/404", og="default", logo=logo, jsonld=[],

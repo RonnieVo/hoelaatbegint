@@ -1,0 +1,76 @@
+{
+ "_uitleg": "Kijkgidsen (1-12-2026): evergreen pagina's 'X kijken'. Feiten gecontroleerd bij de bronnen in 'sources' op 'checked'. Programma eronder komt live uit events.json (filter). Bij wijziging rechten: hier aanpassen + broadcasters.json.",
+ "formule-1-kijken": {
+  "path": "/formule-1-kijken/", "sport": "f1", "filter": {"sport": ["f1"]}, "broadcaster": "viaplay", "checked": "2026-12-01",
+  "title": "Formule 1 kijken in 2026 en 2027: Viaplay, Videoland of F1 TV Pro?",
+  "h1": "Formule 1 kijken: zo zie je elke race",
+  "description": "Waar kijk je de Formule 1 in Nederland? Viaplay of F1 TV Pro, wat er verandert nu Viaplay bij Videoland hoort, of je gratis kunt kijken, en het programma van de volgende race in Nederlandse tijd.",
+  "answer": "Formule 1 kijk je in Nederland live bij <strong>Viaplay</strong> (alle sessies, Nederlands commentaar) of met <strong>F1 TV Pro</strong>, de app van de Formule 1 zelf. <strong>Gratis kan niet</strong>: er is geen F1 op het open net. Viaplay Nederland hoort sinds 30 oktober 2026 bij Videoland (DPG Media); de F1 blijft voorlopig gewoon te zien met een Viaplay-abonnement.",
+  "options": [
+   ["Viaplay", "Alle trainingen, kwalificaties, sprints en races live, Nederlands commentaar en studio. F1 TV Pro zit erbij inbegrepen.", "Betaald"],
+   ["F1 TV Pro", "De officiële F1-app: alle sessies live, onboards en teamradio, Engels commentaar. Ook zonder Viaplay; € 11,90 per maand (prijs november 2026), maandelijks opzegbaar.", "Betaald"],
+   ["Videoland", "Een gewoon Videoland-abonnement geeft (nog) geen F1. Videoland maakt naar verwachting in de loop van 2027 bekend hoe de sport daar verdergaat.", "Nog niet"],
+   ["Open net (NOS/RTL)", "Geen live F1. Ook de GP van Zandvoort is er niet meer: 2026 was voorlopig de laatste editie.", "Nee"]
+  ],
+  "sections": [
+   ["Wat verandert er in 2027?", "Viaplay Nederland is op 30 oktober 2026 overgenomen door DPG Media, het moederbedrijf van Videoland. Wie nu een Viaplay-abonnement heeft, houdt zijn abonnement, prijs en app; de accounts van Viaplay en Videoland worden niet samengevoegd. De F1-rechten liggen in Nederland vast tot en met 2029. Hoe en tegen welke prijs de F1 straks bij Videoland te zien is, is nog niet bekend. Zodra dat verandert, staat het hier."],
+   ["Hoe laat zijn de races?", "De starttijden verschillen per race: Europese races zijn meestal 's middags, races in Azië 's ochtends vroeg en races in Amerika 's avonds laat. Alle tijden hieronder zijn Nederlandse tijd. Het seizoen 2027 begint op 14 maart in Bahrein en eindigt op 12 december in Abu Dhabi."]
+  ],
+  "faq": [
+   ["Kan ik Formule 1 gratis kijken?", "Nee. In Nederland is de F1 alleen live te zien bij Viaplay of via F1 TV Pro. Er is geen live F1 op het open net, ook niet bij de NOS."],
+   ["Kan ik F1 kijken met een Videoland-abonnement?", "Nog niet. Na de overname blijft de Formule 1 te zien via een Viaplay-abonnement. Een gewoon Videoland-abonnement geeft geen toegang. Videoland verwacht in 2027 meer bekend te maken."],
+   ["Wat is goedkoper: Viaplay of F1 TV Pro?", "F1 TV Pro is goedkoper (€ 11,90 per maand in november 2026) en heeft alle sessies live, maar met Engels commentaar. Viaplay is duurder, heeft Nederlands commentaar en studio, en ook andere sport zoals darts; F1 TV Pro zit er dan gratis bij."],
+   ["Waar is de GP van Nederland in 2027?", "Er is geen Grand Prix van Nederland meer op de kalender: 2026 was voorlopig de laatste editie in Zandvoort."]
+  ],
+  "sources": [["Viaplay: Videoland en Viaplay (veelgestelde vragen)", "https://help.viaplay.com/nl/videoland/"], ["RacingNews365: overname Viaplay, dit verandert er", "https://racingnews365.nl/viaplay-overgenomen-door-videoland-dit-verandert-er-voor-de-f1-fans"], ["F1Maximaal: F1 niet in het standaard Videoland-abonnement", "https://www.f1maximaal.nl/formule-1/viaplay-definitief-overgenomen-f1-niet-in-het-standaardabonnement"], ["Motorsport.com: F1 live kijken, prijzen", "https://nl.motorsport.com/f1/news/f1-live-kijken-tv-online-waar-gratis-opties-meer/10302797/"], ["Formula1.com: kalender 2027", "https://www.formula1.com/en/racing/2027"]],
+  "related": [["F1 vandaag", "/formule-1/vandaag/"], ["F1 kalender", "/formule-1/kalender/"], ["F1 stand", "/formule-1/stand/"], ["Viaplay programma vandaag", "/viaplay-programma-vandaag/"]]
+ },
+ "darts-kijken": {
+  "path": "/darts-kijken/", "sport": "darts", "filter": {"sport": ["darts"]}, "broadcaster": "viaplay", "checked": "2026-12-01",
+  "title": "Darts kijken: WK darts 2027 en PDC live op tv en online",
+  "h1": "Darts kijken: zo zie je het WK en de PDC",
+  "description": "Waar kijk je darts in Nederland? Het WK darts 2027 (11 december t/m 3 januari) en alle PDC-toernooien live bij Viaplay, wat er op Viaplay TV te zien is, en het programma met Nederlandse tijden.",
+  "answer": "Darts van de PDC, waaronder het <strong>WK darts</strong> (11 december 2026 t/m 3 januari 2027), kijk je in Nederland live bij <strong>Viaplay</strong>. Een deel van de sessies is ook te zien op <strong>Viaplay TV</strong>, het tv-kanaal dat bij de meeste tv-aanbieders in het basispakket zit. Viaplay hoort sinds 30 oktober 2026 bij Videoland; de darts blijven voorlopig bij Viaplay.",
+  "options": [
+   ["Viaplay (app en Viaplay TV+)", "Alle sessies van het WK en de grote PDC-toernooien live, met Nederlands commentaar.", "Betaald"],
+   ["Viaplay TV", "Tv-kanaal (het vroegere SBS9) in het basispakket van de meeste aanbieders, bij Ziggo kanaal 13. Zendt een deel van de sessies uit; welke, maakt Viaplay per dag bekend.", "Deels gratis"],
+   ["Videoland", "Een gewoon Videoland-abonnement geeft (nog) geen darts. Na de overname blijven de darts bij Viaplay.", "Nog niet"]
+  ],
+  "sections": [
+   ["WK darts 2027: de belangrijkste data", "Het WK begint op vrijdag 11 december 2026 in Alexandra Palace in Londen, dit jaar voor het eerst in de grote Great Hall. Van 24 tot en met 27 december is er kerstpauze. De finale is op zondag 3 januari 2027. Er doen 128 spelers mee, en er zijn middag- en avondsessies."],
+   ["Livestreams van gokbedrijven", "Je vindt online ook 'gratis livestreams' van bookmakers. Daar linken wij bewust niet naar: hoelaatbegint.nl maakt geen reclame voor gokken."]
+  ],
+  "faq": [
+   ["Kan ik het WK darts gratis kijken?", "Deels. Viaplay TV, dat bij de meeste tv-aanbieders in het basispakket zit, zendt een deel van de sessies uit. Alle sessies zie je alleen met een Viaplay-abonnement."],
+   ["Op welk kanaal is Viaplay TV?", "Bij Ziggo is Viaplay TV kanaal 13. Bij andere aanbieders verschilt het kanaalnummer; kijk in de zenderlijst van je eigen aanbieder."],
+   ["Wanneer is de finale van het WK darts?", "De finale van het WK darts 2027 is op zondag 3 januari 2027 in Alexandra Palace."],
+   ["Hoe laat spelen de Nederlanders?", "Zodra de PDC het speelschema per sessie bekendmaakt, staan de wedstrijden van de Nederlanders hieronder en op de WK darts-pagina, met tijden in Nederlandse tijd."]
+  ],
+  "sources": [["Sky Sports: data WK darts 2026/27", "https://www.skysports.com/darts/news/12040/13570429/world-darts-championship-2026-27-dates-confirmed-for-alexandra-palace-with-sunday-final-in-great-hall-for-first-time"], ["Alexandra Palace: World Darts Championship 2026/2027", "https://www.alexandrapalace.com/whats-on/world-darts-championship-2026-2027/"], ["Ziggo: WK darts kijken (Viaplay TV kanaal 13)", "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma"], ["Viaplay: Videoland en Viaplay", "https://help.viaplay.com/nl/videoland/"]],
+  "related": [["WK darts schema", "/wk-darts/"], ["Darts vandaag", "/darts/vandaag/"], ["Alle darttoernooien", "/pdc-toernooien/"], ["Viaplay programma vandaag", "/viaplay-programma-vandaag/"]]
+ },
+ "champions-league-kijken": {
+  "path": "/champions-league-kijken/", "sport": "clubs", "filter": {"round": "champions league"}, "broadcaster": "ziggo", "checked": "2026-12-01",
+  "title": "Champions League kijken 2026/27: gratis via Ziggo Sport Free?",
+  "h1": "Champions League kijken: zo zie je elke wedstrijd",
+  "description": "Waar kijk je de Champions League in Nederland? Ziggo Sport (tot en met 2030/31), wat gratis is via Ziggo Sport Free, en de wedstrijden van Nederlandse clubs met aftrap in Nederlandse tijd.",
+  "answer": "De Champions League (en ook de Europa League en Conference League) is in Nederland exclusief te zien bij <strong>Ziggo Sport</strong>, tot en met seizoen 2030/31. De wedstrijden van <strong>Nederlandse clubs</strong> en de finales zijn voor iedereen <strong>gratis</strong> via Ziggo Sport Free in de Ziggo GO-app, ook zonder Ziggo. Voor alle andere wedstrijden heb je Ziggo Sport Totaal nodig.",
+  "options": [
+   ["Ziggo Sport Free (Ziggo GO-app)", "Alle Europese wedstrijden van Nederlandse clubs en de drie finales, gratis, ook zonder Ziggo-abonnement.", "Gratis"],
+   ["Ziggo Sport (kanaal 14)", "Voor Ziggo-klanten in het pakket; een selectie van wedstrijden en programma's.", "Deels"],
+   ["Ziggo Sport Totaal", "Alle wedstrijden op Ziggo Sport 1 t/m 6 en de Super Switch. Te koop bij alle tv-aanbieders.", "Betaald"]
+  ],
+  "sections": [
+   ["Champions League-finale 2027", "De finale van de Champions League 2026/27 is op zaterdag 5 juni 2027 in het Estadio Metropolitano in Madrid. Net als de vorige finale is die ook te zien via Ziggo Sport Free."],
+   ["Blijft de Champions League bij Ziggo?", "Ja. Ziggo Sport heeft in maart 2026 de exclusieve rechten op de Champions League, Europa League en Conference League verlengd tot en met seizoen 2030/31."]
+  ],
+  "faq": [
+   ["Kan ik de Champions League gratis kijken?", "De wedstrijden van Nederlandse clubs en de finales wel: die zijn gratis via Ziggo Sport Free in de Ziggo GO-app, ook zonder Ziggo. Voor de andere wedstrijden heb je Ziggo of Ziggo Sport Totaal nodig."],
+   ["Heb ik Ziggo nodig voor Ziggo Sport Free?", "Nee. Ziggo Sport Free is bedoeld voor kijkers zonder Ziggo-abonnement; je kijkt in de Ziggo GO-app."],
+   ["Tot wanneer is de Champions League bij Ziggo Sport?", "Tot en met seizoen 2030/31. Ziggo Sport verlengde de exclusieve rechten in maart 2026."],
+   ["Wanneer is de Champions League-finale 2027?", "Op zaterdag 5 juni 2027 in het Estadio Metropolitano in Madrid."]
+  ],
+  "sources": [["VodafoneZiggo: Ziggo Sport blijft thuis van Europees voetbal tot 2031", "https://www.vodafoneziggo.nl/en/nieuws/ziggo-sport-remains-the-home-of-european-football-until-2031/"], ["Ziggo Sport: finale gratis via Ziggo Sport Free", "https://www.ziggosport.nl/nieuws/266202-champions-league-finale-psg-arsenal-gratis-te-zien-voor-heel-nederland-bij-ziggo-sport/"], ["UEFA: finale 2027 in Madrid", "https://www.uefa.com/uefachampionsleague/news/029d-1eb2d5faf53c-d67c9fed04fa-1000--2027-uefa-champions-league-final-estadio-metropolitano/"]],
+  "related": [["Ziggo Sport programma", "/ziggo-sport-programma/"], ["Alle clubwedstrijden", "/clubs/"], ["PSV", "/psv/"], ["Ajax", "/ajax/"]]
+ }
+}
