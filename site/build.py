@@ -511,7 +511,7 @@ MACROS = r"""
 </div>
 {%- endmacro %}
 {% macro opinion(e) -%}
-{% if e.preview %}<aside class="preview" aria-label="Voorbeschouwing">
+{% if e.preview and "cite" not in e.preview and "<" not in e.preview %}<aside class="preview" aria-label="Voorbeschouwing">
 <div class="preview-k">Voorbeschouwing</div>
 <p>{{ e.preview }}</p>
 <p class="preview-src">Samengesteld met AI uit: {% for u in e.preview_sources %}<a href="{{ u }}" rel="noopener nofollow" target="_blank">{{ u.split('/')[2].replace('www.', '') }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>

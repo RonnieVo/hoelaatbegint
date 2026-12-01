@@ -53,11 +53,22 @@ def ask(key, e):
     return json.loads(m.group(0)) if m else {}
 
 
+def clean(t):
+    """Haal citatie-opmaak uit de web search weg: (cite index="3-7">tekst</cite> -> tekst."""
+    t = re.sub(r"</cite>\)?", "", t or "")
+    t = re.sub(r'\(?<?cite\b[^>]*>', "", t)
+    t = t.replace("</", "")
+    t = re.sub(r"\[\d+(?:[-,]\d+)*\]", "", t)
+    t = re.sub(r"<[^>]+>", "", t)
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
 def ok(out):
-    t = (out.get("text") or "").strip()
+    out["text"] = clean(out.get("text"))
+    t = out["text"]
     srcs = [s for s in out.get("sources", []) if isinstance(s, str) and s.startswith("http") and not BAD_SRC.search(s.split("/")[2])]
     out["sources"] = srcs  # nooit naar gok- of odds-sites linken (Ksa)
-    return t and srcs and 40 < len(t) < 600 and not BANNED.search(t) and not re.search(r"\b\d{1,2}[:.]\d{2}\b", t)
+    return t and srcs and 40 < len(t) < 600 and not BANNED.search(t) and not re.search(r"cite|index=|[<>{}]", t) and not re.search(r"\b\d{1,2}[:.]\d{2}\b", t)
 
 
 def group_key(e):
