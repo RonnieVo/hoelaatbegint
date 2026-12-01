@@ -26,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
     env:
       HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
       API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
@@ -64,6 +65,17 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$(date -u +%M)" -lt "15" ] && { [ "$(date -u +%H)" = "06" ] || [ "$(date -u +%H)" = "15" ]; }; }; then python pipeline/ai_preview.py; fi
+
+      - name: Vangnet Instagram-dagpost (GitHub slaat de 07:00-cron soms over)
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOW=$(TZ=Europe/Amsterdam date +%H%M); DAY=$(TZ=Europe/Amsterdam date +%F)
+          if [ "$NOW" -ge "0720" ] && [ "$NOW" -lt "1100" ] && [ ! -f "social/posts/daily-$DAY.ts" ]; then
+            BUSY=$(gh run list -w daily-post.yml -L 3 --json status,createdAt --jq "[.[]|select(.createdAt|startswith(\"$DAY\"))|select(.status!=\"completed\")]|length")
+            [ "$BUSY" = "0" ] && gh workflow run daily-post.yml -f mode=daily && echo "Dagpost alsnog gestart"
+          fi
 
       - name: Pushmeldingen (30 min vooraf)
         env:
