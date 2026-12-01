@@ -371,3 +371,8 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
 .sc-badge{position:absolute;top:14px;right:14px;background:var(--orange);color:var(--night);font:700 11px/1 var(--body);letter-spacing:.6px;text-transform:uppercase;border-radius:999px;padding:5px 8px}
 .sport-card.today .next b{display:block;font:800 24px/1 var(--display);color:#C2410C;margin-bottom:4px}
 .sc-more{display:block;margin-top:4px;font-size:13px;color:var(--grey)}
+/* sporticoon onder de tijd (oranje Noto Emoji, zelfde als Instagram) */
+@font-face{font-family:NotoEmojiSport;src:url(/assets/fonts/noto-emoji-sport.woff2) format("woff2");font-display:swap}
+.ev .t{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ev .t .si{font:normal 24px/1 NotoEmojiSport;color:var(--orange,#FF6A13)}
+@media (max-width:620px){.ev .t .si{font-size:22px}}

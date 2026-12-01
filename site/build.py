@@ -63,6 +63,10 @@ NAV = [
 ]
 MORE_NAV = [("veldrijden", "Veldrijden", "/veldrijden/"), ("glory", "Glory", "/glory/"), ("ufc", "UFC", "/ufc/"),
             ("handbal", "Handbal", "/ek-handbal-vrouwen/"), ("hockey", "Hockey", "/hockey/")]
+SPORT_EMOJI = {"clubs": "\u26BD", "voetbal": "\u26BD", "leeuwinnen": "\U0001F981", "f1": "\U0001F3CE", "darts": "\U0001F3AF",
+               "schaatsen": "\u26F8", "veldrijden": "\U0001F6B4", "handbal": "\U0001F93E", "hockey": "\U0001F3D1",
+               "glory": "\U0001F94A", "ufc": "\U0001F94A", "boksen": "\U0001F94A"}
+
 ICONS = {
     "glory": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2" stroke-linejoin="round"><path d="M7 11V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v6a5 5 0 0 1-5 5H9a4 4 0 0 1-4-4v-1.5A1.5 1.5 0 0 1 6.5 11z"/><path d="M8 21h8" stroke="#FF6A13"/><path d="M10 11h5" stroke="#FF6A13"/></svg>',
     "boksen": '<svg viewBox="0 0 24 24" fill="none" stroke="#F6F4EF" stroke-width="2" stroke-linejoin="round"><path d="M7 11V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v6a5 5 0 0 1-5 5H9a4 4 0 0 1-4-4v-1.5A1.5 1.5 0 0 1 6.5 11z"/><path d="M8 21h8" stroke="#FF6A13"/></svg>',
@@ -485,10 +489,10 @@ BASE_TPL = r"""<!doctype html>
 MACROS = r"""
 {% macro evrow(e, show_day=False) -%}
 <li class="ev" {% if e.start %}data-start="{{ e.start }}" data-sport="{{ e.sport }}"{% else %}data-end-date="{{ e.end_day.isoformat() }}"{% endif %}>
-  {% if e.time %}<div class="t">{{ e.time }}</div>{% else %}<div class="t na">{% if e.is_range %}{{ e.day.day }}–{{ e.end_day.day }} {{ months[e.end_day.month-1][:3] }}{% else %}tijd<br>volgt{% endif %}</div>{% endif %}
+  {% set si = sport_emoji.get(e.sport) %}{% if e.time %}<div class="t">{{ e.time }}{% if si %}<i class="si" aria-hidden="true">{{ si }}</i>{% endif %}</div>{% else %}<div class="t na">{% if e.is_range %}{{ e.day.day }}–{{ e.end_day.day }} {{ months[e.end_day.month-1][:3] }}{% else %}tijd<br>volgt{% endif %}{% if si %}<i class="si" aria-hidden="true">{{ si }}</i>{% endif %}</div>{% endif %}
   <div><div class="n"><a href="{{ e.url }}">{{ e.title }}</a></div>
   <div class="m">{% if show_day %}{{ e.day_label }} · {% endif %}{{ e.meta }}{% if e.time_note %} · {{ e.time_note }}{% endif %}</div></div>
-  <div class="r"><span class="tag">{{ e.sport_name }}</span>{% if e.start %}<span class="countdown"></span>{% endif %}</div>
+  <div class="r"><span class="tag">{{ "Voetbal" if e.sport == "clubs" else e.sport_name }}</span>{% if e.start %}<span class="countdown"></span>{% endif %}</div>
 </li>
 {%- endmacro %}
 {% macro schedule(events, show_day=False) -%}
@@ -499,7 +503,7 @@ MACROS = r"""
 {%- endmacro %}
 {% macro answer(e, label) -%}
 <div class="answer" data-start="{{ e.start }}" data-sport="{{ e.sport }}">
-  <div><div class="label">{{ label }} <span class="badge">{{ e.sport_name }}</span></div>
+  <div><div class="label">{{ label }} <span class="badge">{{ "Voetbal" if e.sport == "clubs" else e.sport_name }}</span></div>
   <div class="what">{{ e.title }}</div>
   <div class="when">{{ e.day_label|capitalize }}{% if e.tv %} · live op <strong>{{ e.tv_detail }}</strong>{% endif %}</div></div>
   <div class="time">{{ e.time }}<small class="countdown"></small></div>
@@ -864,6 +868,7 @@ def main():
         _items.append(("link", "boksen", "Rico Verhoeven", "/rico-verhoeven/"))
     _base = {it[1]: i for i, it in enumerate(_items)}
     _items.sort(key=lambda it: (-_score.get(it[1], -1), _base[it[1]]))
+    env.globals["sport_emoji"] = SPORT_EMOJI
     env.globals["nav_items"] = _items
     env.globals["hot_keys"] = [k for k in _score]
     # Vechterspagina's staan pas bij 'Handig' als er binnen 3 dagen een gevecht is (geen namen tussen de sporten)
