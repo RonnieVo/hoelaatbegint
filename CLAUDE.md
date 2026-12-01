@@ -46,3 +46,10 @@ Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhou
 - Instagram-pop-up (29-11, ontwerp D): in de basistemplate van build.py, CSS `.igp` in style.css, logica onderaan app.js. Na 5 s; sluiten = 14 dagen weg, klikken = 180 dagen (localStorage `igp-until`). Plaatje = nieuwste `daily-*.jpg`. Geen overlay (Google intrusive interstitials).
 - Instagram extra posts (27-11): naast de dagpost (07:00) maakt daily-post.yml `render.py extra`: toernooistart (F1-weekend, darts, schaatsen, handbal) en Eredivisie-speelronde, max 2 per dag (prioriteit PRIO in render.py: f1, darts, schaatsen, eredivisie, handbal), ingepland op 12:00 en 17:00 NL (uiterlijk 90 min voor de eerste start). Het tijdstip staat in de .ts; build.py zet een post pas in feed.xml als dat voorbij is, en run.py publiceert dan (state social_ts). Meerdere posts per dag is prima volgens Ronald.
 - Eredivisie per speelronde (27-11): football-data levert `matchday`; build maakt /eredivisie/speelronde-N/ (lopend + komend, 3 dagen na afloop 301 naar /eredivisie/). Instagram: op de dag dat een ronde begint maakt daily-post.yml ook `eredivisie-speelronde-N` (render.py ronde). Handmatig: Run workflow met mode=ronde.
+
+## Snelheid (wens Ronald, 1-12-2026): de site moet zo snel mogelijk blijven
+- Stand 1-12: homepage ~1,2 s eerste inhoud / ~1,4 s geladen (trage 4G, 4x CPU), 10 bestanden.
+- Bij elke nieuwe functie: geen extra lettertypes of diktes (alleen Barlow 700/800, Inter 400/700, Noto-sporticonen), geen externe scripts, trackers, embeds of widgets van derden.
+- Afbeeldingen alleen klein en met width/height (zoals social/thumbs, 7 kB); nooit de volle IG-post (~170 kB) op een pagina laden.
+- Liefst CSS in style.css en hooguit een paar regels JS in app.js; geen frameworks.
+- Na het bouwen even meten (Playwright met throttling) en vergelijken met de stand hierboven.
