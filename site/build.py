@@ -50,12 +50,12 @@ FIGHTERS = {"rico-verhoeven": "Rico Verhoeven", "reinier-de-ridder": "Reinier de
 # Hoofdmenu: per sport een uitklapmenu met de subpagina's waar zoekvolume op zit. De rest onder "Meer sporten".
 NAV = [
     ("f1", "Formule 1", [("Alle F1-tijden", "/formule-1/"), ("Formule 1 vandaag", "/formule-1/vandaag/"),
-                         ("F1 kalender 2027", "/formule-1/kalender/"), ("F1 stand", "/formule-1/stand/"), ("Formule 1 op tv", "/formule-1/op-tv/")]),
+                         ("F1 kalender 2027", "/formule-1/kalender/"), ("F1 stand", "/formule-1/stand/"), ("Formule 1 op tv", "/formule-1/op-tv/"), ("Formule 1 kijken", "/formule-1-kijken/")]),
     ("clubs", "Voetbal", [("Voetbal vandaag", "/voetbal/vandaag/"), ("Voetbal op tv", "/voetbal/op-tv/"),
                           ("Eredivisie programma", "/eredivisie/"), ("KNVB Beker", "/knvb-beker/"), ("Ajax", "/ajax/"), ("Feyenoord", "/feyenoord/"), ("PSV", "/psv/"),
                           ("AZ", "/az/"), ("FC Twente", "/fc-twente/"), ("FC Utrecht", "/fc-utrecht/"), ("Alle clubs", "/clubs/")]),
     ("darts", "Darts", [("WK darts schema", "/wk-darts/"), ("Darts vandaag", "/darts/vandaag/"),
-                        ("Darts op tv", "/darts/op-tv/"), ("Alle darttoernooien", "/pdc-toernooien/"), ("Nederlanders op het WK", "/wk-darts/#nederlanders")]),
+                        ("Darts op tv", "/darts/op-tv/"), ("Alle darttoernooien", "/pdc-toernooien/"), ("Nederlanders op het WK", "/wk-darts/#nederlanders"), ("Darts kijken", "/darts-kijken/")]),
     ("schaatsen", "Schaatsen", [("Schaatsprogramma", "/schaatsen/"), ("Schaatsen vandaag", "/schaatsen/vandaag/"),
                                 ("Schaatsen op tv", "/schaatsen/op-tv/")]),
     ("voetbal", "Oranje", [("Programma Oranje", "/nederlands-elftal/"), ("EK 2028", "/ek-2028/"),
@@ -448,7 +448,7 @@ BASE_TPL = r"""<!doctype html>
 <p class="sheet-h">Sporten</p>
 <div class="tiles">{% for kind, key, label, x in nav_items %}<a class="tile{% if key in hot_keys %} hot{% endif %}" href="{{ x[0][1] if kind == 'dd' else x }}"><span class="mi">{{ icons[key]|safe }}</span>{{ label }}{% if key in hot_keys %}<span class="tile-k">vandaag</span>{% endif %}</a>{% endfor %}{% for key, n, u in more_nav if key not in hot_keys %}<a class="tile" href="{{ u }}"><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div>
 <p class="sheet-h">Handig</p>
-<div class="quick"><a href="/sportkalender-2027/">Sportkalender 2027</a>{% for n, u in fighter_links %}<a class="hot" href="{{ u }}"><span class="promo-dot" aria-hidden="true"></span>{{ n }}</a>{% endfor %}<a href="/vandaag/">Sport op tv vandaag</a><a href="/eredivisie/">Eredivisie</a><a href="/knvb-beker/">KNVB Beker</a><a href="/formule-1/stand/">F1 stand</a><a href="/formule-1/kalender/">F1 kalender</a><a href="/wk-darts/">WK darts schema</a><a href="/espn-programma-vandaag/">ESPN vandaag</a><a href="/ziggo-sport-programma/">Ziggo Sport</a><a href="/viaplay-programma-vandaag/">Viaplay vandaag</a><a href="/nos-sport-vandaag/">NOS vandaag</a>{% if cfg.instagram_url %}<a href="{{ cfg.instagram_url }}" rel="noopener" target="_blank">{{ ig|safe }} Instagram</a>{% endif %}</div>
+<div class="quick">{% for n, u in fighter_links[:1] %}<a class="hot" href="{{ u }}"><span class="promo-dot" aria-hidden="true"></span>{{ n }}</a>{% endfor %}{% for n, u in handig %}<a href="{{ u }}">{{ n }}</a>{% endfor %}</div>
 </div></div></header>
 <main id="main">
 {{ body|safe }}
@@ -469,7 +469,7 @@ BASE_TPL = r"""<!doctype html>
 <nav class="foot-cols" aria-label="Footer">
 <div class="foot-col wide"><p class="foot-h">Sporten</p><ul class="foot-sports">{% for key, n, u in foot_sports %}<li><a href="{{ u }}"><span class="fi">{{ icons[key]|safe }}</span>{{ n }}</a></li>{% endfor %}</ul></div>
 <div class="foot-col"><p class="foot-h">Voetbal</p><ul><li><a href="/eredivisie/">Eredivisie</a></li><li><a href="/knvb-beker/">KNVB Beker</a></li><li><a href="/ajax/">Ajax</a></li><li><a href="/feyenoord/">Feyenoord</a></li><li><a href="/psv/">PSV</a></li><li><a href="/az/">AZ</a></li><li><a href="/clubs/">Alle clubs</a></li></ul></div>
-<div class="foot-col"><p class="foot-h">Op tv</p><ul><li><a href="/vandaag/">Sport op tv vandaag</a></li><li><a href="/espn-programma-vandaag/">ESPN</a></li><li><a href="/ziggo-sport-programma/">Ziggo Sport</a></li><li><a href="/viaplay-programma-vandaag/">Viaplay</a></li><li><a href="/nos-sport-vandaag/">NOS</a></li><li><a href="/formule-1-kijken/">Formule 1 kijken</a></li><li><a href="/darts-kijken/">Darts kijken</a></li><li><a href="/champions-league-kijken/">Champions League kijken</a></li></ul></div>
+<div class="foot-col"><p class="foot-h">Op tv</p><ul><li><a href="/vandaag/">Sport op tv vandaag</a></li><li><a href="/espn-programma-vandaag/">ESPN</a></li><li><a href="/ziggo-sport-programma/">Ziggo Sport</a></li><li><a href="/viaplay-programma-vandaag/">Viaplay</a></li><li><a href="/nos-sport-vandaag/">NOS</a></li><li><a href="/kijken/">Alle kijkgidsen</a></li></ul></div>
 <div class="foot-col"><p class="foot-h">Handig</p><ul>{% for n, u in fighter_links %}<li><a href="{{ u }}">Wanneer vecht {{ n }}?</a></li>{% endfor %}<li><a href="/sportkalender-2027/">Sportkalender 2027</a></li><li><a href="/formule-1/kalender/">F1 kalender 2027</a></li><li><a href="/formule-1/stand/">F1 stand</a></li><li><a href="/wk-darts/#nederlanders">Nederlanders op het WK darts</a></li><li><a href="/agenda/">Sport in je agenda</a></li></ul></div>
 </nav></div>
 <div class="legal"><span>© {{ year }} hoelaatbegint.nl · Tijden onder voorbehoud van wijzigingen door organisatoren en zenders.</span>
@@ -869,6 +869,11 @@ def main():
     # Vechterspagina's staan pas bij 'Handig' als er binnen 3 dagen een gevecht is (geen namen tussen de sporten)
     env.globals["fighter_links"] = [(n, f"/{f}/") for f, n in FIGHTERS.items()
                                     if any(f in e.get("clubs", []) and e["end_dt"] >= now and e["dt"] <= now + timedelta(days=3) for e in events)]
+    # 'Handig' in het menu-scherm: bewust kort (max 5 + Instagram). Vast: tv vandaag, kalender, kijkgidsen; plus 1 seizoenslink.
+    _m = now.astimezone(NL).date()
+    _season = (("WK darts schema", "/wk-darts/") if (_m.month == 12 or (_m.month == 1 and _m.day <= 4))
+               else ("F1 stand", "/formule-1/stand/") if 3 <= _m.month <= 11 else ("Schaatsprogramma", "/schaatsen/"))
+    env.globals["handig"] = [("Sport op tv vandaag", "/vandaag/"), ("Waar kijk je sport?", "/kijken/"), ("Sportkalender 2027", "/sportkalender-2027/"), _season]
     env.globals["foot_sports"] = [("f1", "Formule 1", "/formule-1/"), ("clubs", "Voetbal", "/clubs/"), ("darts", "Darts", "/wk-darts/"),
                                   ("schaatsen", "Schaatsen", "/schaatsen/"), ("voetbal", "Oranje", "/nederlands-elftal/"), ("leeuwinnen", "Leeuwinnen", "/oranje-leeuwinnen/"),
                                   ("veldrijden", "Veldrijden", "/veldrijden/"), ("handbal", "Handbal", "/ek-handbal-vrouwen/"), ("hockey", "Hockey", "/hockey/"),
@@ -1214,6 +1219,23 @@ def main():
         write(g["path"], g["title"], g["description"], body, og=g.get("sport", "default"), priority="0.8",
               jsonld=[crumbs(("Home", "/"), ("Sport op tv", "/vandaag/"), (g["h1"], g["path"])), faq_ld(g["faq"])])
 
+    # ---------------- /kijken/: één plek voor zenders en kijkgidsen (houdt het menu kort)
+    KH = [("Zenders vandaag", [("ESPN programma vandaag", "/espn-programma-vandaag/", "Eredivisie en KNVB Beker"),
+                               ("Ziggo Sport programma", "/ziggo-sport-programma/", "Champions League, Europa League, Conference League"),
+                               ("Viaplay programma vandaag", "/viaplay-programma-vandaag/", "Formule 1 en darts"),
+                               ("NOS sport vandaag", "/nos-sport-vandaag/", "Gratis: schaatsen, veldrijden, Leeuwinnen")]),
+          ("Kijkgidsen: gratis of betaald?", [("Formule 1 kijken", "/formule-1-kijken/", "Viaplay, F1 TV Pro en Videoland"),
+                                              ("Darts kijken", "/darts-kijken/", "WK darts en PDC op Viaplay en Viaplay TV"),
+                                              ("Champions League kijken", "/champions-league-kijken/", "Ziggo Sport en gratis Ziggo Sport Free")])]
+    hub_html = '<section class="hero"><div class="wrap"><div class="crumbs"><a href="/">Home</a> › Waar kijk je sport?</div><h1>Waar kijk je sport?</h1>' \
+               '<p class="lede">Welke zender heeft welke sport, wat is gratis en wat staat er vandaag op. Alles in Nederlandse tijd en maandelijks gecontroleerd.</p></div></section><section><div class="wrap">'
+    for h, links in KH:
+        hub_html += f'<h2 style="margin-top:28px">{h}</h2><div class="hub">' + "".join(
+            f'<a class="hub-i" href="{u}"><b>{n}</b><span>{d}</span></a>' for n, u, d in links) + "</div>"
+    hub_html += "</div></section>"
+    write("/kijken/", "Waar kijk je sport? Zenders, gratis en betaald | hoelaatbegint.nl",
+          "Waar kijk je Formule 1, darts, Champions League en Eredivisie? Per zender het programma van vandaag en wat gratis of betaald is.",
+          hub_html, priority="0.6", jsonld=[crumbs(("Home", "/"), ("Waar kijk je sport?", "/kijken/"))])
     # ---------------- Sportkalender
     kp = ROOT / "data" / "kalender_2027.json"
     if kp.exists():
