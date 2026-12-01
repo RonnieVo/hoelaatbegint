@@ -1,11 +1,8 @@
 /* hoelaatbegint.nl — huisstijl */
-@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:optional;src:url(/assets/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:optional;src:url(/assets/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600 700;font-display:optional;src:url(/assets/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:800;font-display:optional;src:url(/assets/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:400;font-display:optional;src:url(/assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:500;font-display:optional;src:url(/assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:600;font-display:optional;src:url(/assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-weight:700;font-display:optional;src:url(/assets/fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400 500;font-display:optional;src:url(/assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600 700;font-display:optional;src:url(/assets/fonts/inter-latin-700-normal.woff2) format("woff2")}
 
 :root{
   --night:#0E1A2B; --night-2:#1A2A40; --orange:#FF6A13; --orange-d:#D9520A;

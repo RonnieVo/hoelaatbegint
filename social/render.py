@@ -323,7 +323,19 @@ def shoot(html, path):
                       while (over() && rows().length > 1) { rows()[rows().length - 1].remove(); s.textContent = '+' + (++gone) + ' meer via de link in bio'; } } }""")
         tmp.unlink()
         pg.screenshot(path=str(path), type="jpeg", quality=92)
+        if path.name.startswith("daily-"):  # klein voorbeeldplaatje voor de Instagram-pop-up op de site (scheelt ~150 kB)
+            make_thumb(b, path)
         b.close()
+
+
+def make_thumb(browser, path):
+    th = ROOT / "social" / "thumbs" / path.name
+    th.parent.mkdir(parents=True, exist_ok=True)
+    pg = browser.new_page(viewport={"width": 156, "height": 195})
+    pg.set_content(f"<body style='margin:0'><img src='data:image/jpeg;base64,{__import__('base64').b64encode(path.read_bytes()).decode()}' style='width:156px;height:195px;display:block'>")
+    pg.wait_for_timeout(200)
+    pg.screenshot(path=str(th), type="jpeg", quality=72)
+    pg.close()
 
 
 def main():

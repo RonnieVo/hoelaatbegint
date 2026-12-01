@@ -426,7 +426,6 @@ BASE_TPL = r"""<!doctype html>
 <meta name="theme-color" content="#0E1A2B">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={{ version }}">
 {% for ld in jsonld %}<script type="application/ld+json">{{ ld|safe }}</script>
@@ -838,7 +837,8 @@ def main():
 
     env = Environment(loader=BaseLoader(), autoescape=True)
     _daily = sorted((ROOT / "social" / "posts").glob("daily-*.jpg")) if (ROOT / "social" / "posts").exists() else []
-    env.globals["ig_post"] = f"/social/posts/{_daily[-1].name}" if _daily else ""  # nieuwste dagpost als voorbeeld in de Instagram-pop-up
+    _thumb = (ROOT / "social" / "thumbs" / _daily[-1].name) if _daily else None
+    env.globals["ig_post"] = (f"/social/thumbs/{_thumb.name}" if _thumb.exists() else f"/social/posts/{_daily[-1].name}") if _daily else ""  # nieuwste dagpost als voorbeeld in de Instagram-pop-up
     # Menu wisselt mee met de dag: sporten met iets belangrijks vandaag (of vannacht vóór 08:00) staan vooraan, met stip.
     # Sporten uit 'Meer' komen die dag los in het hoofdmenu. Volgorde op belang (zelfde idee als de Instagram-keuze).
     _today = now.astimezone(NL).date()
@@ -1324,7 +1324,7 @@ def main():
     from email.utils import format_datetime
     from xml.sax.saxutils import escape as xesc
     soc = DIST / "social"
-    for sub in ("launch", "posts"):
+    for sub in ("launch", "posts", "thumbs"):
         src = ROOT / "social" / sub
         if src.exists():
             (soc / sub).mkdir(parents=True, exist_ok=True)
