@@ -584,7 +584,7 @@ TOURNAMENT = MACROS + r"""
 <ol class="scenario">{% for a, b in t.scenario %}<li><b>{{ a }}</b>{{ b }}</li>{% endfor %}</ol>
 <p class="note">{{ t.scenario_note }}</p></div></section>{% endif %}
 {% if t.players %}<section id="nederlanders"><div class="wrap"><h2>{{ t.players_title }}</h2>
-<div class="players">{% for p, how in t.players %}<a href="/darts/{{ slug(p) }}/"><b>{{ p }}</b><span>{{ how }}</span></a>{% endfor %}</div>
+<div class="players">{% for p, how in t.players %}{% set d = (t.draw or {}).get(p) %}<a href="/darts/{{ slug(p) }}/"><b>{{ p }}{% if d and d.seed %} ({{ d.seed }}){% endif %}</b><span>{% if d %}tegen {{ d.opp }}{% else %}{{ how }}{% endif %}</span></a>{% endfor %}</div>
 <p class="note">{{ t.players_note }}</p></div></section>{% endif %}
 {% if related %}<section><div class="wrap"><h2>Ook handig</h2><p>{% for n, u in related %}<a class="btn" href="{{ u }}" style="margin:0 8px 8px 0">{{ n }}</a>{% endfor %}</p></div></section>{% endif %}
 {{ faqblock(t.faq) }}
@@ -595,14 +595,14 @@ PLAYER = MACROS + r"""
 <section class="hero"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> › <a href="/wk-darts/">WK darts</a> › {{ p }}</div>
 <h1>Hoe laat speelt {{ p }}?</h1>
-<p class="lede">{% if mine %}{{ p }} speelt zijn volgende WK-wedstrijd op <strong>{{ mine[0].day_label }}{% if mine[0].time %} om {{ mine[0].time }}{% endif %}</strong>.{% else %}{{ p }} staat op de deelnemerslijst van het <strong>WK darts 2027</strong> (11 december – 3 januari, Alexandra Palace). Tegen wie en hoe laat hij zijn eerste wedstrijd speelt, wordt bepaald bij de <strong>loting op maandag 30 november</strong>; daarna staat het hier automatisch.{% endif %}</p>
+<p class="lede">{% if mine %}{{ p }} speelt zijn volgende WK-wedstrijd op <strong>{{ mine[0].day_label }}{% if mine[0].time %} om {{ mine[0].time }}{% endif %}</strong>.{% elif d %}{{ p }} speelt in de eerste ronde van het WK darts tegen <strong>{{ d.opp }}</strong>{% if d.r2 %}; bij winst wacht in ronde 2 {{ d.r2 }}{% endif %}. Op welke dag en hoe laat, maakt de PDC binnenkort bekend in het speelschema per sessie; dan staat het hier meteen, met countdown. Ronde 1 wordt gespeeld van 11 tot en met 19 december.{% else %}{{ p }} staat op de deelnemerslijst van het <strong>WK darts 2027</strong> (11 december – 3 januari, Alexandra Palace). Tegen wie en hoe laat hij zijn eerste wedstrijd speelt, wordt bepaald bij de <strong>loting op maandag 30 november</strong>; daarna staat het hier automatisch.{% endif %}</p>
 <div class="byline"><img src="/assets/ronald-64.jpg" alt="" width="28" height="28"><span>Door <a href="/over/">{{ cfg.owner }}</a></span><span class="checked">Laatst gecontroleerd: {{ built }}</span></div>
 </div></section>
 {% if mine %}<div class="wrap">{% if mine[0].start %}{{ answer(mine[0], "Volgende wedstrijd") }}{% endif %}</div>{% endif %}
 <section><div class="wrap two">
 <div class="prose"><h2>{{ p }} op het WK</h2>
 <p>{{ p }} plaatste zich via de {{ how }}. Alle 128 spelers beginnen in ronde 1, die loopt van vrijdag 11 tot en met zaterdag 19 december. Er zijn middagsessies vanaf 13:30 en avondsessies vanaf 20:00 Nederlandse tijd. Je kijkt live op Viaplay.</p></div>
-<table class="facts"><tr><th>Toernooi</th><td><a href="/wk-darts/">WK darts 2027</a></td></tr><tr><th>Gekwalificeerd via</th><td>{{ how }}</td></tr><tr><th>Ronde 1</th><td>11 t/m 19 december</td></tr><tr><th>Op tv</th><td>Viaplay</td></tr></table>
+<table class="facts"><tr><th>Toernooi</th><td><a href="/wk-darts/">WK darts 2027</a></td></tr><tr><th>Gekwalificeerd via</th><td>{{ how }}</td></tr>{% if d %}<tr><th>Tegenstander ronde 1</th><td>{{ d.opp }}</td></tr>{% if d.seed %}<tr><th>Geplaatst als</th><td>nummer {{ d.seed }}</td></tr>{% endif %}{% endif %}<tr><th>Ronde 1</th><td>11 t/m 19 december</td></tr><tr><th>Op tv</th><td>Viaplay</td></tr></table>
 </div></section>
 <section><div class="wrap"><h2>Wanneer speelt {{ p.split(' ')[0] }} als hij doorgaat?</h2>
 <ol class="scenario">{% for a, b in t.scenario %}<li><b>{{ a }}</b>{{ b }}</li>{% endfor %}</ol>
@@ -999,11 +999,14 @@ def main():
 
         # spelerspagina's
         for p, how in t.get("players", []):
-            mine = [e for e in tup if p in e.get("participants", [])]
-            faq = [[f"Hoe laat speelt {p} op het WK darts?", f"Dat wordt bekend na de loting op maandag 30 november. Daarna staat de exacte dag en tijd op deze pagina."],
+            mine = [e for e in tup if p in e.get("participants", []) or p in e["title"]]
+            d = (t.get("draw") or {}).get(p)
+            faq = ([[f"Tegen wie speelt {p} op het WK darts?", f"In de eerste ronde tegen {d['opp']}." + (f" Bij winst wacht in ronde 2 {d['r2']}." if d.get("r2") else "")]] if d else []) + [
+                   [f"Hoe laat speelt {p} op het WK darts?", (f"{p} speelt {mine[0]['day_label']}" + (f" om {mine[0]['time']}" if mine[0].get("time") else "") + ".") if mine else
+                    "De PDC maakt het speelschema per sessie kort na de loting bekend. Zodra dat er is, staat de exacte dag en tijd op deze pagina."],
                    [f"Waar kan ik {p} live zien?", "Het WK darts is in Nederland live te zien op Viaplay."],
                    [f"Wanneer is de finale?", "Zondag 3 januari 2027 om 21:00 Nederlandse tijd."]]
-            body = env.from_string(PLAYER).render(p=p, how=how, t=t, mine=mine, faq=faq)
+            body = env.from_string(PLAYER).render(p=p, how=how, t=t, mine=mine, faq=faq, d=d)
             write(f"/darts/{slugify(p)}/", f"Hoe laat speelt {p} op het WK darts 2027? | hoelaatbegint.nl",
                   f"Wanneer en hoe laat speelt {p} op het WK darts 2027? Datum, tijd, tegenstander, zender en wanneer hij speelt als hij doorgaat.",
                   body, og=slug, active=slug,

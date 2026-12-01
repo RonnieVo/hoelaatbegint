@@ -18,7 +18,7 @@
    ],
    [
     "Deelnemers",
-    "128 spelers, waarvan 17 Nederlanders (voorlopig)"
+    "128 spelers, waarvan 18 Nederlanders"
    ],
    [
     "Prijzengeld",
@@ -34,10 +34,10 @@
    ],
    [
     "Loting",
-    "30 november 2026"
+    "30 november 2026 (verricht)"
    ]
   ],
-  "intro": "Het WK darts is het grootste dartstoernooi van het jaar. Voor het eerst wordt er gespeeld in de Great Hall van Alexandra Palace. Er zijn bijna elke dag twee sessies: 's middags vanaf 13:30 en 's avonds vanaf 20:00 (Nederlandse tijd). Rond Kerst en op oudejaarsdag ligt het toernooi stil.",
+  "intro": "Het WK darts is het grootste dartstoernooi van het jaar. Voor het eerst wordt er gespeeld in de Great Hall van Alexandra Palace. Er zijn bijna elke dag twee sessies: 's middags vanaf 13:30 en 's avonds vanaf 20:00 (Nederlandse tijd). Van 24 tot en met 27 december ligt het toernooi stil (kerstpauze).",
   "scenario_title": "Wanneer speelt een Nederlander als hij doorgaat?",
   "scenario": [
    [
@@ -65,9 +65,9 @@
     "Speelt de finale op zondag 3 januari om 21:00"
    ]
   ],
-  "scenario_note": "Na de loting op 30 november rekenen we dit per speler uit, met de exacte sessie.",
-  "players_title": "Deze Nederlanders spelen het WK darts 2027",
-  "players_note": "Voorlopige lijst. Plaatsen via de Order of Merit en ProTour zijn pas definitief na de Players Championship Finals van 29 november.",
+  "scenario_note": "Zodra de PDC het sessieschema publiceert, rekenen we dit per speler uit, met de exacte sessie.",
+  "players_title": "Deze 18 Nederlanders spelen het WK darts 2027",
+  "players_note": "Tegenstanders in ronde 1 volgens de loting van maandag 30 november. Dag en tijd per wedstrijd volgen zodra de PDC het speelschema per sessie bekendmaakt. Cor Dekker (Noorwegen) en Jeffrey de Graaf (Zweden) zijn in Nederland geboren, maar spelen onder een andere vlag.",
   "players": [
    [
     "Gian van Veen",
@@ -136,9 +136,17 @@
    [
     "Stef Kosters",
     "Kwalificatie Nederland & België"
+   ],
+   [
+    "Jeffrey de Zwaan",
+    "PDC-kwalificatie"
    ]
   ],
   "faq": [
+   [
+    "Tegen wie spelen de Nederlanders op het WK darts?",
+    "Volgens de loting van 30 november: Van Veen tegen Fred Krueger, Van Gerwen tegen José Marques, Nijman tegen Van den Herik, Noppert tegen Brayden Hall, Kist tegen Luke Littler en Van Barneveld tegen Gemma Hayter. De volledige lijst staat hieronder."
+   ],
    [
     "Hoe laat begint het WK darts vandaag?",
     "De middagsessie begint om 13:30 en de avondsessie om 20:00 Nederlandse tijd. Op 11 en 14 december is er alleen een avondsessie."
@@ -153,11 +161,11 @@
    ],
    [
     "Hoeveel Nederlanders doen mee aan het WK darts?",
-    "Op dit moment staan er 17 Nederlanders op de voorlopige deelnemerslijst. De lijst is definitief na 29 november."
+    "18 Nederlanders. Opvallend bij de loting: Wessel Nijman en Jamai van den Herik treffen elkaar al in de eerste ronde, en Christian Kist speelt tegen titelverdediger Luke Littler."
    ],
    [
     "Wordt er met Kerst gedart?",
-    "Nee. Op 24, 25 en 26 december en op oudejaarsdag (31 december) is er geen darts."
+    "Nee. Van 24 tot en met 27 december is er kerstpauze. Daarna gaat het toernooi door tot de finale op zondag 3 januari."
    ]
   ],
   "sources": [
@@ -172,8 +180,104 @@
    [
     "Toernooi-informatie (Squawka)",
     "https://www.squawka.com/nl/wk-darts/"
+   ],
+   [
+    "DartFreakz: loting PDC WK",
+    "https://www.dartfreakz.nl/pdc2/loting-pdc-wk-bekend-zware-affiches-voor-nederlanders-en-belgisch-drietal-kent-tegenstanders"
    ]
-  ]
+  ],
+  "draw": {
+   "Gian van Veen": {
+    "opp": "Fred Krueger",
+    "seed": "2",
+    "r2": "Peter Wright of Henry Coates"
+   },
+   "Michael van Gerwen": {
+    "opp": "José Marques",
+    "seed": "6",
+    "r2": "Keane Barry of Fallon Sherrock"
+   },
+   "Wessel Nijman": {
+    "opp": "Jamai van den Herik",
+    "seed": "11",
+    "r2": "een Nederlander gaat sowieso door"
+   },
+   "Jamai van den Herik": {
+    "opp": "Wessel Nijman (11)",
+    "seed": null,
+    "r2": "een Nederlander gaat sowieso door"
+   },
+   "Danny Noppert": {
+    "opp": "Brayden Hall",
+    "seed": "15",
+    "r2": null
+   },
+   "Kevin Doets": {
+    "opp": "Dawid Herberg",
+    "seed": "17",
+    "r2": null
+   },
+   "Jermaine Wattimena": {
+    "opp": "Jesús Salate",
+    "seed": "20",
+    "r2": null
+   },
+   "Dirk van Duijvenbode": {
+    "opp": "Rudie van Staden",
+    "seed": "23",
+    "r2": "mogelijk Raymond van Barneveld"
+   },
+   "Niels Zonneveld": {
+    "opp": "Gary Mawson",
+    "seed": "26",
+    "r2": null
+   },
+   "Raymond van Barneveld": {
+    "opp": "Gemma Hayter",
+    "seed": null,
+    "r2": "mogelijk Dirk van Duijvenbode (23)"
+   },
+   "Christian Kist": {
+    "opp": "Luke Littler (1)",
+    "seed": null,
+    "r2": null
+   },
+   "Jimmy van Schie": {
+    "opp": "Nathan Aspinall (9)",
+    "seed": null,
+    "r2": null
+   },
+   "Jurjen van der Velde": {
+    "opp": "Gary Anderson (18)",
+    "seed": null,
+    "r2": null
+   },
+   "Maik Kuivenhoven": {
+    "opp": "Adam Sevada",
+    "seed": null,
+    "r2": null
+   },
+   "Richard Veenstra": {
+    "opp": "Man Lok Leung",
+    "seed": null,
+    "r2": null
+   },
+   "Alexander Merkx": {
+    "opp": "Alan Soutar",
+    "seed": null,
+    "r2": null
+   },
+   "Stef Kosters": {
+    "opp": "Mensur Suljovic",
+    "seed": null,
+    "r2": null
+   },
+   "Jeffrey de Zwaan": {
+    "opp": "Scott Williams",
+    "seed": null,
+    "r2": null
+   }
+  }
  },
  "ek-handbal-vrouwen": {
   "sport": "handbal",
