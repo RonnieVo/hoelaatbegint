@@ -533,7 +533,7 @@ HOME = MACROS + r"""
 <div class="wrap">{{ answer(next, "Eerstvolgende met Nederlanders") }}{{ opinion(next) }}</div>
 <section><div class="wrap"><h2>Sporten</h2>
 <div class="grid sports">
-{% for key, s in sports.items() %}<a class="card sport-card" href="/{{ s.page }}/"><div class="ico">{{ icons[key]|safe }}</div><h3>{{ s.name }}</h3><p class="next">{{ nexts[key] }}</p></a>{% endfor %}
+{% for c in cards %}<a class="card sport-card{% if c.today %} today{% endif %}" href="/{{ c.page }}/"><div class="ico">{{ icons[c.key]|safe }}</div>{% if c.today %}<span class="sc-badge">Vandaag</span>{% endif %}<h3>{{ c.name }}</h3>{% if c.today %}<p class="next"><b>{{ c.time }}</b> {{ c.what }}{% if c.more %}<span class="sc-more">+{{ c.more }} meer vandaag</span>{% endif %}</p>{% else %}<p class="next">{{ c.next }}</p>{% endif %}</a>{% endfor %}
 </div></div></section>
 <section><div class="wrap"><h2>Binnenkort</h2>
 {{ schedule(upcoming) }}
@@ -944,7 +944,22 @@ def main():
     for key in SPORTS:
         nx = next((e for e in upcoming if e["sport"] == key), None)
         nexts[key] = (f"{nx['day_label']}{', ' + nx['time'] if nx['time'] else ''}" if nx else "Binnenkort")
-    body = env.from_string(HOME).render(next=timed_nl[0], upcoming=upcoming[:14], nexts=nexts)
+    # Sportkaarten: wat vandaag nog komt staat vooraan met badge, tijd en eerste wedstrijd
+    cards, today_nl = [], now.astimezone(NL).date()
+    hot_order = env.globals.get("hot_keys", [])
+    for key, sp in SPORTS.items():
+        if key == "boksen" and not any(e["sport"] == "boksen" for e in upcoming):
+            continue  # Rico alleen als er een gevecht gepland is
+        tod = [e for e in upcoming if e["sport"] == key and e.get("start") and e["day"] == today_nl and e["end_dt"] >= now]
+        name = {"clubs": "Voetbal", "voetbal": "Oranje"}.get(key, sp["name"])
+        c = {"key": key, "page": sp["page"], "name": name, "next": nexts[key], "today": bool(tod)}
+        if tod:
+            f = tod[0]
+            c.update(time=f["time"], what=f["title"].replace(" (vrouwen)", ""), more=len(tod) - 1)
+        cards.append(c)
+    cards.sort(key=lambda c: (not c["today"], c["key"] not in ("voetbal", "leeuwinnen", "handbal") if c["today"] else 0,
+                              c.get("time", "") if c["today"] else 0))  # vandaag: Oranje eerst, dan op tijd; rest in vaste volgorde
+    body = env.from_string(HOME).render(next=timed_nl[0], upcoming=upcoming[:14], nexts=nexts, cards=cards)
     write("/", "Hoe laat begint het? Sport met Nederlanders in Nederlandse tijd | hoelaatbegint.nl",
           "Hoe laat speelt Nederland? Aanvangstijden, zender en countdown voor darts, schaatsen, Oranje, handbal, F1, veldrijden en hockey. Elke 15 minuten bijgewerkt.",
           body, jsonld=[org, {"@context": "https://schema.org", "@type": "WebSite", "name": "hoelaatbegint.nl", "url": BASE + "/",

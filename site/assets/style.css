@@ -364,3 +364,10 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
 .hub-i{display:block;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;text-decoration:none;color:var(--night)}
 .hub-i b{display:block;font:800 20px/1.1 var(--display);text-transform:uppercase}.hub-i span{display:block;margin-top:6px;font-size:14px;color:var(--grey)}
 .hub-i:hover{box-shadow:inset 0 0 0 2px var(--orange),var(--shadow)}
+
+/* Sportkaarten homepage: vandaag vooraan */
+.sport-card{position:relative}
+.sport-card.today{box-shadow:inset 0 0 0 2px var(--orange),var(--shadow)}
+.sc-badge{position:absolute;top:14px;right:14px;background:var(--orange);color:var(--night);font:700 11px/1 var(--body);letter-spacing:.6px;text-transform:uppercase;border-radius:999px;padding:5px 8px}
+.sport-card.today .next b{display:block;font:800 24px/1 var(--display);color:#C2410C;margin-bottom:4px}
+.sc-more{display:block;margin-top:4px;font-size:13px;color:var(--grey)}
