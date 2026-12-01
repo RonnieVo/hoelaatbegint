@@ -140,6 +140,12 @@ def prep(e, broadcasters, now):
         e["page"] = slugify(ev_name)
         e.setdefault("h1", f"Hoe laat begint {ev_name.strip()}?")
         e.setdefault("seo_title", f"{ev_name.strip()} hoe laat?{(' ' + main.strip() + ':') if main else ''} aanvang en waar kijken")
+    _am = amateur_sides(e) if e.get("page") else []
+    if len(_am) == 1 and not e.get("h1"):
+        _pro = [x.strip() for x in e["title"].split("–") if x.strip() != _am[0]][0]
+        e["h1"] = f"Hoe laat speelt {_am[0]} tegen {_pro}?"
+        e.setdefault("seo_title", f"Hoe laat speelt {_am[0]} tegen {_pro}? KNVB Beker {short_day(e['day'])}, {e['time']}")
+    e["amateur"] = _am
     if not e.get("h1") and e["sport"] == "clubs" and {_t.strip() for _t in e["title"].split("–")} == {"Feyenoord", "Ajax"}:
         e["h1"] = f"Hoe laat begint de Klassieker {e['title']}?"
     e["tv"] = broadcasters.get(e.get("broadcaster", ""), {}).get("name")
@@ -171,6 +177,17 @@ def organizer(e):
     return ORGANIZERS.get(e["sport"])
 
 
+# Amateurclubs in de KNVB Beker: hun bekerduel krijgt een eigen, indexeerbare pagina (lokaal zoekvolume + clubs/kranten delen het)
+AMATEURS = {"afc", "purmersteijn", "vpv purmersteijn", "vvsb", "sc genemuiden", "genemuiden", "de treffers", "quick boys",
+            "rkav volendam", "gvvv", "hsv hoek", "excelsior '31", "excelsior 31", "excelsior maassluis", "katwijk", "spakenburg", "ijsselmeervogels", "koninklijke hfc"}
+
+
+def amateur_sides(e):
+    if e.get("tournament") != "knvb-beker" or " – " not in e["title"]:
+        return []
+    return [x.strip() for x in e["title"].split("–") if x.strip().lower() in AMATEURS]
+
+
 TOP_CLUBS = {"ajax", "feyenoord", "psv", "az", "fc twente", "twente"}
 WEEKDAYS_SHORT = ["ma", "di", "wo", "do", "vr", "za", "zo"]
 MONTHS_SHORT = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
@@ -184,6 +201,8 @@ def indexable(e):
     """Alleen wedstrijden waar echt op gezocht wordt krijgen een indexeerbare pagina (rest: noindex, wel bruikbaar)."""
     if "index" in e:
         return bool(e["index"])
+    if amateur_sides(e):
+        return True
     rnd = (e.get("round") or "").lower()
     if e["sport"] in ("voetbal", "leeuwinnen", "handbal"):
         return True  # Oranje, Leeuwinnen, handbalsters, lotingen
@@ -634,6 +653,9 @@ MATCH = MACROS + r"""
 {% if e.tv %}<tr><th>Op tv</th><td>{{ e.tv_detail }}</td></tr>{% endif %}
 <tr><th>Bron</th><td><a href="{{ e.source }}" rel="nofollow noopener" target="_blank">Bekijk bron</a></td></tr>
 </table></div></section>
+{% if e.amateur %}<section id="amateurs"><div class="wrap"><h2>Amateurs in de KNVB Beker</h2>
+<p>{% if e.amateur|length == 2 %}{{ e.amateur[0] }} en {{ e.amateur[1] }} zijn allebei amateurclubs: een van de twee staat na vanavond in de volgende ronde van de beker.{% else %}{{ e.amateur[0] }} is een amateurclub en neemt het in de KNVB Beker op tegen een profclub. Voor de club, de spelers en het dorp of de wijk is dit de wedstrijd van het seizoen.{% endif %} Sinds 1954 haalden pas drie amateurclubs de halve finale: IJsselmeervogels (1975), VVSB (2016) en SV Spakenburg (2023).</p>
+{% if amateur_games %}<h3>Alle amateurclubs in deze ronde</h3>{{ schedule(amateur_games) }}{% endif %}</div></section>{% endif %}
 {% if watch %}<section id="kijken"><div class="wrap"><h2>Zo kijk je {{ e.title }}</h2>
 <div class="watch {{ 'free' if watch.free else 'paid' }}"><span class="watch-badge">{{ "Gratis" if watch.free else watch.label }}</span>
 <p>{{ watch.text }}</p>
@@ -1035,7 +1057,8 @@ def main():
         if watch and watch.get("checked"):
             _c = date.fromisoformat(watch["checked"]); watch["checked_label"] = f"{_c.day} {MONTHS[_c.month - 1]} {_c.year}"
         zpage = {"espn": "/espn-programma-vandaag/", "ziggo": "/ziggo-sport-programma/", "viaplay": "/viaplay-programma-vandaag/", "nos": "/nos-sport-vandaag/"}.get(e.get("broadcaster"))
-        body = env.from_string(MATCH).render(e=e, t=t, more=more, faq=faq, watch=watch, zpage=zpage, tvlink=b.get("affiliate_url") or b.get("url", "#"), aff=bool(b.get("affiliate_url")))
+        amateur_games = [x for x in events if x.get("amateur") and x["id"] != e["id"] and x["upcoming"]] if e.get("amateur") else []
+        body = env.from_string(MATCH).render(e=e, t=t, more=more, faq=faq, watch=watch, zpage=zpage, amateur_games=amateur_games, tvlink=b.get("affiliate_url") or b.get("url", "#"), aff=bool(b.get("affiliate_url")))
         write(e["url"], e.get("seo_title") or f"{e.get('h1') or 'Hoe laat begint ' + e['title'] + '?'} {short_day(e['day'])}, {e['time']} | hoelaatbegint.nl",
               f"{e['title']} begint {e['day_label']} om {e['time']} Nederlandse tijd{', live op ' + e['tv_detail'] if e.get('tv') else ''}. Met countdown en agenda-knop.",
               body, og=e["tournament"], active=e["tournament"],
