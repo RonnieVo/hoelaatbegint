@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T20:54:37Z",
+ "generated_at": "2026-12-01T01:58:24Z",
  "events": [
   {
    "sport": "f1",
@@ -14,7 +14,7 @@
    "round": "Race 1, kwalificatie",
    "start": "2026-03-07T05:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -32,7 +32,7 @@
    "round": "Race 1 van 23",
    "start": "2026-03-08T04:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -50,7 +50,7 @@
    "round": "Race 2, sprintrace",
    "start": "2026-03-14T03:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -68,7 +68,7 @@
    "round": "Race 2, kwalificatie",
    "start": "2026-03-14T07:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -86,7 +86,7 @@
    "round": "Race 2 van 23",
    "start": "2026-03-15T07:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -104,7 +104,7 @@
    "round": "Race 3, kwalificatie",
    "start": "2026-03-28T06:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -122,7 +122,7 @@
    "round": "Race 3 van 23",
    "start": "2026-03-29T05:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -140,7 +140,7 @@
    "round": "Race 4, sprintrace",
    "start": "2026-05-02T16:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -158,7 +158,7 @@
    "round": "Race 4, kwalificatie",
    "start": "2026-05-02T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -176,7 +176,7 @@
    "round": "Race 4 van 23",
    "start": "2026-05-03T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -194,7 +194,7 @@
    "round": "Race 5, sprintrace",
    "start": "2026-05-23T16:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -212,7 +212,7 @@
    "round": "Race 5, kwalificatie",
    "start": "2026-05-23T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -230,7 +230,7 @@
    "round": "Race 5 van 23",
    "start": "2026-05-24T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -248,7 +248,7 @@
    "round": "Race 6, kwalificatie",
    "start": "2026-06-06T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -266,7 +266,7 @@
    "round": "Race 6 van 23",
    "start": "2026-06-07T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -284,7 +284,7 @@
    "round": "Race 7, kwalificatie",
    "start": "2026-06-13T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -302,7 +302,7 @@
    "round": "Race 7 van 23",
    "start": "2026-06-14T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -320,7 +320,7 @@
    "round": "Race 8, kwalificatie",
    "start": "2026-06-27T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -338,7 +338,7 @@
    "round": "Race 8 van 23",
    "start": "2026-06-28T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -356,7 +356,7 @@
    "round": "Race 9, sprintrace",
    "start": "2026-07-04T11:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -374,7 +374,7 @@
    "round": "Race 9, kwalificatie",
    "start": "2026-07-04T15:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -392,7 +392,7 @@
    "round": "Race 9 van 23",
    "start": "2026-07-05T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -410,7 +410,7 @@
    "round": "Race 10, kwalificatie",
    "start": "2026-07-18T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -428,7 +428,7 @@
    "round": "Race 10 van 23",
    "start": "2026-07-19T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -446,7 +446,7 @@
    "round": "Race 11, kwalificatie",
    "start": "2026-07-25T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -464,7 +464,7 @@
    "round": "Race 11 van 23",
    "start": "2026-07-26T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -482,7 +482,7 @@
    "round": "Race 12, sprintrace",
    "start": "2026-08-22T10:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -500,7 +500,7 @@
    "round": "Race 12, kwalificatie",
    "start": "2026-08-22T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -518,7 +518,7 @@
    "round": "Race 12 van 23",
    "start": "2026-08-23T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -536,7 +536,7 @@
    "round": "Race 13, kwalificatie",
    "start": "2026-09-05T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -554,7 +554,7 @@
    "round": "Race 13 van 23",
    "start": "2026-09-06T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -572,7 +572,7 @@
    "round": "Race 14, kwalificatie",
    "start": "2026-09-12T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -590,7 +590,7 @@
    "round": "Race 14 van 23",
    "start": "2026-09-13T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -608,7 +608,7 @@
    "round": "Race 15, kwalificatie",
    "start": "2026-09-25T12:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -626,7 +626,7 @@
    "round": "Race 15 van 23",
    "start": "2026-09-26T11:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -644,7 +644,7 @@
    "round": "Race 16, kwalificatie",
    "start": "2026-10-03T08:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -662,7 +662,7 @@
    "round": "Race 16 van 23",
    "start": "2026-10-04T07:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -680,7 +680,7 @@
    "round": "Race 17, sprintrace",
    "start": "2026-10-10T09:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -698,7 +698,7 @@
    "round": "Race 17, kwalificatie",
    "start": "2026-10-10T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -716,7 +716,7 @@
    "round": "Race 17 van 23",
    "start": "2026-10-11T12:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -734,7 +734,7 @@
    "round": "Race 18, kwalificatie",
    "start": "2026-10-24T21:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -752,7 +752,7 @@
    "round": "Race 18 van 23",
    "start": "2026-10-25T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -770,7 +770,7 @@
    "round": "Race 19, kwalificatie",
    "start": "2026-10-31T21:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -788,7 +788,7 @@
    "round": "Race 19 van 23",
    "start": "2026-11-01T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -806,7 +806,7 @@
    "round": "Race 20, kwalificatie",
    "start": "2026-11-07T18:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -824,7 +824,7 @@
    "round": "Race 20 van 23",
    "start": "2026-11-08T17:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -842,7 +842,7 @@
    "round": "Race 21, kwalificatie",
    "start": "2026-11-21T04:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -860,7 +860,7 @@
    "round": "Race 21 van 23",
    "start": "2026-11-22T04:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -1156,7 +1156,7 @@
    "round": "Race 22, kwalificatie",
    "start": "2026-11-28T18:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -1389,7 +1389,7 @@
    "round": "Race 22 van 23",
    "start": "2026-11-29T16:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ],
@@ -1506,6 +1506,360 @@
    ]
   },
   {
+   "id": "voetbal-knvb-beker-2026-12-01-rkc-waalwijk-sc-cambuur",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "RKC Waalwijk – SC Cambuur",
+   "start": "2026-12-01T17:45:00Z",
+   "round": "Tweede ronde",
+   "city": "Waalwijk",
+   "home": "RKC Waalwijk",
+   "away": "SC Cambuur",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [],
+   "preview": "Eredivisionist Cambuur, voor het duel achtste, speelde zaterdag 2-2 gelijk tegen Sparta. RKC Waalwijk plaatste zich na 2-2 tegen Barendrecht via strafschoppen (4-1). De laatste onderlinge duels in de Eerste Divisie eindigden in 4-2 voor RKC (oktober 2025) en 1-1 (februari 2026); de winnaar bereikt de achtste finales.",
+   "preview_sources": [
+    "https://omropfryslan.nl/nl/nieuws/18987210/live-cambuur-zoekt-naar-overwinning-tegen-wisselvallig-sparta-0-0",
+    "https://voetbal.headliner.nl/item/rkc-waalwijk-ontvangt-sc-cambuur-in-tweede-ronde-eurojackpot-knvb-beker-rkcwaalwijk-4958",
+    "https://www.fifa.com/en/match-centre/match/1gwajyt0pk2jm5fx5mu36v114/25u7u2cp66kftzrrneazqp3x0/26fynsgmv2sjpdhm5ek9x3ims/ey4sm01kyg4iz8scjd0xk85jo?date=2025-07-09&searchOverlay=1"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-01-afc-purmersteijn",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "AFC – Purmersteijn",
+   "start": "2026-12-01T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Amsterdam",
+   "home": "AFC",
+   "away": "Purmersteijn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [],
+   "preview": "AFC (Tweede Divisie) en Purmersteijn (Derde Divisie) strijden om een plek in de laatste zestien van de KNVB Beker. Purmersteijn staat zevende, vier punten achter koploper Scherpenzeel; AFC won in ronde één na verlenging met 1-2 bij ACV. In de jaren vijftig en zestig troffen beide clubs elkaar regelmatig in competitieverband.",
+   "preview_sources": [
+    "https://www.hetamsterdamschevoetbal.nl/bekerkoorts-op-de-zuidas-afc-en-purmersteijn-dromen-van-de-achtste-finales/",
+    "https://www.hetamsterdamschevoetbal.nl/bekerderby-tussen-afc-en-purmersteijn-op-dinsdagavond-1-december/"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-01-almere-city-vvsb",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Almere City – VVSB",
+   "start": "2026-12-01T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Almere",
+   "home": "Almere City",
+   "away": "VVSB",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [],
+   "preview": "Almere City won in de eerste bekerronde met 0-2 bij Telstar. Derdedivisionist VVSB uit Noordwijkerhout versloeg EVV met 4-0. Beide ploegen hielden hun doel schoon. VVSB speelde eerder meermaals tegen Jong Almere City, maar nog niet tegen het eerste elftal. De winnaar van deze tweede ronde gaat door in de KNVB Beker.",
+   "preview_sources": [
+    "https://1almere.nl/nieuws/artikel/almere-city-speelt-laatste-wedstrijd-van-het-jaar-een-dag-later",
+    "https://1almere.nl/nieuws/artikel/tot-acht-kaarten-per-supporter-voor-bekeravond-almere-city-tegen-vvsb"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-01-nac-breda-sc-genemuiden",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "NAC Breda – SC Genemuiden",
+   "start": "2026-12-01T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Breda",
+   "home": "NAC Breda",
+   "away": "SC Genemuiden",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [],
+   "preview": "NAC Breda, uitkomend in de Eerste Divisie, won vrijdag met 5-2 van FC Den Bosch. Derdedivisionist SC Genemuiden won zaterdag met 3-0 bij Sparta Nijkerk en versloeg in het bekertoernooi eerder FC Dordrecht (3-2). De winnaar bereikt de volgende ronde van de KNVB Beker.",
+   "preview_sources": [
+    "https://www.nac.nl/wedstrijden/uitslagen",
+    "https://genemuidenactueel.nl/2026/11/30/hattrick-sander-egbers-brengt-sportclub-naast-koploper",
+    "https://www.futbol24.com/team/Netherlands/SC-Genemuiden"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-01-willem-ii-excelsior",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Willem II – Excelsior",
+   "start": "2026-12-01T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Tilburg",
+   "home": "Willem II",
+   "away": "Excelsior",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [],
+   "preview": "Willem II staat in de Eredivisie laatste met 4 punten uit 14 duels en won nog niet. Excelsior won op 5 september in Tilburg met 0-3 en heeft na 13 duels 14 punten. Beide ploegen ontmoeten elkaar in Tilburg in de tweede ronde van de KNVB Beker.",
+   "preview_sources": [
+    "https://www.espn.com/soccer/team/_/id/156/willem-ii",
+    "https://www.voetbalzone.nl/wedstrijd/excelsior-rotterdam-vs-willem-ii/Ln0DNVaW2RDXPZDy8w8nX",
+    "https://www.willem-ii.nl/artikel/bekeravond-tegen-excelsior-rotterdam"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-01-go-ahead-eagles-top-oss",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Go Ahead Eagles – TOP Oss",
+   "start": "2026-12-01T20:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Deventer",
+   "home": "Go Ahead Eagles",
+   "away": "TOP Oss",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [],
+   "preview": "Go Ahead Eagles verloor afgelopen weekend met 4-0 bij PSV, na een 0-5 bekerzege op HFC. TOP Oss, veertiende in de Keuken Kampioen Divisie, schakelde PEC Zwolle uit en won op 20 november met 1-0 van Roda JC. De laatste officiële ontmoeting, in maart 2021, won Go Ahead Eagles met 0-4 in Oss.",
+   "preview_sources": [
+    "https://www.hetdeventernieuws.nl/2026/11/30/vooruitblik-op-de-2e-ronde-knvb-wedstrijd-van-go-ahead-eagles/"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-02-sc-heerenveen-de-treffers",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "SC Heerenveen – De Treffers",
+   "start": "2026-12-02T17:45:00Z",
+   "round": "Tweede ronde",
+   "city": "Heerenveen",
+   "home": "SC Heerenveen",
+   "away": "De Treffers",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [],
+   "preview": "SC Heerenveen ontvangt in de tweede ronde van de KNVB Beker amateurclub De Treffers uit Groesbeek. Die schakelde in de vorige ronde eredivisionist Heracles Almelo uit (1-0). De Treffers won vier van de laatste vijf wedstrijden in alle competities. Het enige eerdere onderlinge duel, in december 2021 in de beker, won Heerenveen met 2-0.",
+   "preview_sources": [
+    "https://www.grootheerenveen.nl/nieuws/sport/146776/sc-heerenveen-loot-weer-een-amateurclub-in-beker-cambuur-treft-rkc",
+    "https://m.dongqiudi.com/en/news/291651"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-02-fc-eindhoven-quick-boys",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "FC Eindhoven – Quick Boys",
+   "start": "2026-12-02T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Eindhoven",
+   "home": "FC Eindhoven",
+   "away": "Quick Boys",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [],
+   "preview": "FC Eindhoven staat zeventiende in de Keuken Kampioen Divisie met 17 punten uit 16 duels en won in de eerste ronde met 5-3 bij FC Volendam. Quick Boys, regerend kampioen, is koploper in de Tweede Divisie en bleef acht duels ongeslagen. Beide ploegen spelen om een plek in de KNVB Beker.",
+   "preview_sources": [
+    "https://www.allesoverkatwijk.nl/nieuws/algemeen/110471/quick-boys-treft-fc-eindhoven-in-tweede-ronde-knvb-beker",
+    "https://www.vi.nl/competities/eerste-divisie/2026-2027/stand",
+    "https://voetbalindebollenstreek.nl/quick-boys-nipt-langs-jong-sparta/"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-02-fortuna-sittard-fc-twente",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Fortuna Sittard – FC Twente",
+   "start": "2026-12-02T20:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Sittard",
+   "home": "Fortuna Sittard",
+   "away": "FC Twente",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [],
+   "preview": "FC Twente staat na 14 duels tweede met 30 punten, Fortuna Sittard zevende met 23. Het competitieduel in Sittard eindigde op 10 oktober in 1-1. Het is de zesde bekerontmoeting; in 2005 won Twente met 1-3. De winnaar plaatst zich voor de volgende ronde. Twente won de beker voor het laatst in 2011.",
+   "preview_sources": [
+    "https://1908.nl/artikelen/eredivisie-stand-feyenoord-zakt-in-drie-weken-van-eerste-naar-zesde-plek-en-ziet-concurrentie-uitlopen",
+    "https://fctwente.nl/nieuws/2e-ronde-knvb-uit-tegen-fortuna-sittard",
+    "https://www.twenteinsite.nl/fc-twente-nieuws/programma-tweede-ronde-knvb-beker-fc-twente-wel-psv-feyenoord-en-az-deze-week-niet-in-actie"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-03-fc-emmen-fc-utrecht",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "FC Emmen – FC Utrecht",
+   "start": "2026-12-03T17:45:00Z",
+   "round": "Tweede ronde",
+   "city": "Emmen",
+   "home": "FC Emmen",
+   "away": "FC Utrecht",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [],
+   "preview": "FC Emmen (Keuken Kampioen Divisie) won in de eerste ronde met 0-2 bij FC Groningen. FC Utrecht won in die ronde met 0-1 bij Kozakken Boys en zondag met 4-3 bij ADO Den Haag, het eerste duel onder interim-trainer Mark Otten na het vertrek van Anthony Correia. De winnaar bereikt de achtste finales van de KNVB Beker.",
+   "preview_sources": [
+    "https://www.fcutrecht.nl/nieuws/2026/oktober/fc-utrecht-naar-emmen-in-tweede-ronde-bekertoernooi/",
+    "https://voetbal.headliner.nl/item/vak-p-eindelijk-weer-een-driepunter-voor-fc-utrecht-nieuws030-5665",
+    "https://sportspoule.com/blog/knvb-beker-2026-2027-programma-voorspellen"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-03-roda-jc-rkav-volendam",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Roda JC – RKAV Volendam",
+   "start": "2026-12-03T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Kerkrade",
+   "home": "Roda JC",
+   "away": "RKAV Volendam",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [],
+   "preview": "Roda JC staat vijfde in de Keuken Kampioen Divisie met 28 punten en verloor zondag met 1-2 van De Graafschap. Tweededivisionist RKAV Volendam klom na een 2-1 zege op AFC naar de zesde plek en won in de eerste bekerronde met 3-0 van ROHDA Raalte. De winnaar plaatst zich voor de derde ronde van de KNVB Beker.",
+   "preview_sources": [
+    "https://www.espn.nl/voetbal/wedstrijd/_/wedstrijdId/401876063",
+    "https://www.nhnieuws.nl/nieuws/365687/samenvatting-rkav-volendam-zet-opmars-voort-en-is-ook-te-sterk-voor-afc",
+    "https://drimble.nl/regio/overijssel/zwolle/108461487/rkav-volendam-treft-roda-jc-in-tweede-ronde-knvb-beker.html"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-03-ajax-fc-den-bosch",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Ajax – FC Den Bosch",
+   "start": "2026-12-03T20:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Amsterdam",
+   "home": "Ajax",
+   "away": "FC Den Bosch",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [
+    "ajax"
+   ],
+   "preview": "Ajax is na de 1-1 in De Klassieker gezakt naar de derde plaats in de eredivisie. FC Den Bosch stond in de eerste divisie na zestien duels negende met 22 punten. In januari 2023 troffen beide clubs elkaar ook in de tweede bekerronde, toen Ajax met 0-2 won. De winnaar plaatst zich voor de volgende ronde.",
+   "preview_sources": [
+    "https://www.fr12.nl/nieuws/stand-eredivisie-feyenoord-zakt-verder-weg-naar-de-zesde-plaats",
+    "https://www.livesoccertv.com/teams/netherlands/den-bosch/",
+    "https://www.voetbalnieuws.nl/nieuws/2164934/waar-en-hoe-laat-kun-je-ajax-fc-den-bosch-kijken-vn.html"
+   ]
+  },
+  {
    "id": "wb3-heerenveen-dag1",
    "sport": "schaatsen",
    "tournament": "schaatsen",
@@ -1542,7 +1896,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-04T19:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -1614,7 +1968,7 @@
    "round": "Race 23, kwalificatie",
    "start": "2026-12-05T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -1636,7 +1990,7 @@
    "page": "willem-ii-feyenoord-2026-12-05",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -1685,11 +2039,34 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-05T17:45:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
    "matchday": 15
+  },
+  {
+   "id": "ufc-fight-night-riyadh-2026-12-05",
+   "sport": "ufc",
+   "tournament": "ufc",
+   "title": "UFC Fight Night: Adesanya – Magomedov",
+   "start": "2026-12-05T18:00:00Z",
+   "round": "Fight Night",
+   "city": "Riyad",
+   "venue": "The Venue",
+   "broadcaster": "hbo",
+   "tv_detail": "HBO Max (Sport add-on)",
+   "nl": false,
+   "sources": [
+    "https://www.ziggo.nl/entertainment/sport/ufc",
+    "https://www.tapology.com/fightcenter/promotions/1-ultimate-fighting-championship-ufc"
+   ],
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://www.ziggo.nl/entertainment/sport/ufc"
   },
   {
    "id": "ere-2026-12-05-az-psv",
@@ -1708,7 +2085,7 @@
    "page": "az-psv-2026-12-05",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -1729,7 +2106,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-05T20:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -1749,7 +2126,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-06T11:15:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -1770,7 +2147,7 @@
    "page": "gp-abu-dhabi-2026",
    "source": "https://en.wikipedia.org/wiki/2026_Abu_Dhabi_Grand_Prix",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "nl": true,
    "confirmed_by": [
     "jolpica"
@@ -1793,7 +2170,7 @@
    "page": "ajax-fc-utrecht-2026-12-06",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -1814,7 +2191,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-06T13:30:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -1857,7 +2234,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-06T15:45:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -1938,7 +2315,7 @@
    "page": "viking-feyenoord-2026-12-08",
    "source": "https://www.football-data.org",
    "start": "2026-12-08T17:45:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -1991,7 +2368,7 @@
    "page": "psv-atletico-madrid-2026-12-09",
    "source": "https://www.football-data.org",
    "start": "2026-12-09T20:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2146,11 +2523,34 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-12T15:30:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
    "matchday": 16
+  },
+  {
+   "id": "glory-collision-10-voorrondes",
+   "sport": "glory",
+   "tournament": "glory",
+   "title": "Glory Collision 10: voorrondes",
+   "start": "2026-12-12T16:45:00Z",
+   "round": "Voorrondes",
+   "city": "Arnhem",
+   "venue": "GelreDome",
+   "broadcaster": "kijk",
+   "tv_detail": "KIJK (pay-per-view), vanaf 18:00 ook Veronica",
+   "nl": true,
+   "sources": [
+    "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica",
+    "https://glorykickboxing.com/watch"
+   ],
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
   },
   {
    "id": "fd-558809",
@@ -2166,11 +2566,36 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-12T17:45:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
    "matchday": 16
+  },
+  {
+   "id": "glory-collision-10-main-card",
+   "sport": "glory",
+   "tournament": "glory",
+   "title": "Glory Collision 10: Kromah – Plazibat",
+   "start": "2026-12-12T19:00:00Z",
+   "round": "Main card",
+   "city": "Arnhem",
+   "venue": "GelreDome",
+   "broadcaster": "kijk",
+   "tv_detail": "KIJK (pay-per-view)",
+   "nl": true,
+   "index": true,
+   "sources": [
+    "https://glorykickboxing.com/watch",
+    "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
+   ],
+   "note": "De uitzending begint om 17:45 op KIJK met de voorrondes (vanaf 18:00 ook op Veronica). De main card start rond 20:00. Main event: Mory Kromah verdedigt de zwaargewichttitel tegen Antonio Plazibat. Ook op de kaart: Donovan Wisse, Tarik Khbabez en een welterweight grand prix.",
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://glorykickboxing.com/watch"
   },
   {
    "id": "fd-558802",
@@ -2186,7 +2611,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-12T20:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2216,6 +2641,32 @@
    ]
   },
   {
+   "id": "ufc-335",
+   "sport": "ufc",
+   "tournament": "ufc",
+   "title": "UFC 335: Oliveira – Lopes",
+   "start": "2026-12-13T02:00:00Z",
+   "round": "Main card",
+   "city": "Las Vegas",
+   "venue": "T-Mobile Arena",
+   "broadcaster": "hbo",
+   "tv_detail": "HBO Max (Sport add-on)",
+   "nl": false,
+   "index": true,
+   "time_note": "nacht van zaterdag op zondag",
+   "sources": [
+    "https://www.ziggo.nl/entertainment/sport/ufc",
+    "https://www.postwrestling.com/2026/08/25/ufc-335-ufc-336-dates-and-locations-confirmed-to-close-out-2026/"
+   ],
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://www.ziggo.nl/entertainment/sport/ufc",
+   "note": "UFC 335 in de T-Mobile Arena in Las Vegas valt in de nacht van zaterdag 12 op zondag 13 december. De prelims beginnen ongeveer twee uur voor de main card. Main event: Charles Oliveira tegen Diego Lopes. Er staat geen Nederlander op de kaart."
+  },
+  {
    "id": "ere-2026-12-13-psv-telstar",
    "sport": "clubs",
    "tournament": "psv",
@@ -2232,7 +2683,7 @@
    "page": "psv-telstar-2026-12-13",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -2256,7 +2707,7 @@
    "page": "fc-groningen-feyenoord-2026-12-13",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -2277,7 +2728,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-13T13:30:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2297,7 +2748,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-13T15:45:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2320,7 +2771,7 @@
    "page": "ajax-cambuur-2026-12-13",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -2342,6 +2793,107 @@
    "status": "gepland",
    "checked_at": "2026-11-25T15:30:00Z",
    "nl": true
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-16-gvvv-feyenoord",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "GVVV – Feyenoord",
+   "start": "2026-12-16T17:45:00Z",
+   "round": "Tweede ronde",
+   "city": "Veenendaal",
+   "home": "GVVV",
+   "away": "Feyenoord",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [
+    "feyenoord"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-16-hsv-hoek-az",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "HSV Hoek – AZ",
+   "start": "2026-12-16T19:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Hoek",
+   "home": "HSV Hoek",
+   "away": "AZ",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-16-psv-vitesse",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "PSV – Vitesse",
+   "start": "2026-12-16T20:00:00Z",
+   "round": "Tweede ronde",
+   "city": "Eindhoven",
+   "venue": "Philips Stadion",
+   "home": "PSV",
+   "away": "Vitesse",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": [
+    "psv"
+   ]
+  },
+  {
+   "id": "voetbal-knvb-beker-2026-12-17-excelsior-31-nec",
+   "sport": "clubs",
+   "tournament": "knvb-beker",
+   "title": "Excelsior '31 – NEC",
+   "start": "2026-12-17T17:45:00Z",
+   "round": "Tweede ronde",
+   "city": "Rijssen",
+   "home": "Excelsior '31",
+   "away": "NEC",
+   "broadcaster": "espn",
+   "nl": true,
+   "sources": [
+    "https://www.eurojackpotknvbbeker.nl/",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
+   ],
+   "source": "https://www.eurojackpotknvbbeker.nl/",
+   "status": "gepland",
+   "checked_at": "2026-11-30T08:18:27Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "clubs": []
   },
   {
    "id": "ecl-2026-12-17-ajax-getafe",
@@ -2398,7 +2950,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-18T19:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2441,7 +2993,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-19T15:30:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2461,7 +3013,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-19T17:45:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2481,7 +3033,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-19T20:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2550,7 +3102,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-20T11:15:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2573,7 +3125,7 @@
    "page": "feyenoord-fc-twente-2026-12-20",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -2594,7 +3146,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-20T13:30:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2617,7 +3169,7 @@
    "page": "go-ahead-eagles-ajax-2026-12-20",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -2664,7 +3216,7 @@
    "page": "psv-pec-zwolle-2026-12-20",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -2969,7 +3521,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-08T19:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3012,7 +3564,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T15:30:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3032,7 +3584,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T17:45:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3055,7 +3607,7 @@
    "page": "willem-ii-ajax-2027-01-09",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T19:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3075,7 +3627,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T20:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3095,7 +3647,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T11:15:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3142,7 +3694,7 @@
    "page": "feyenoord-psv-2027-01-10",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T13:30:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3162,7 +3714,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T13:30:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3182,7 +3734,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T15:45:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3205,6 +3757,47 @@
    "source": "https://handball2027.com/de/node/118"
   },
   {
+   "id": "fd-558778",
+   "sport": "clubs",
+   "tournament": "eredivisie",
+   "clubs": [],
+   "nl": false,
+   "title": "SC Heerenveen – Sparta Rotterdam",
+   "home": "SC Heerenveen",
+   "away": "Sparta Rotterdam",
+   "round": "Eredivisie",
+   "matchday": 19,
+   "broadcaster": "espn",
+   "status": "gepland",
+   "source": "https://www.football-data.org",
+   "start": "2027-01-15T19:00:00Z",
+   "checked_at": "2026-12-01T01:58:24Z",
+   "confirmed_by": [
+    "football-data"
+   ]
+  },
+  {
+   "id": "glory-rivals-7",
+   "sport": "glory",
+   "tournament": "glory",
+   "title": "Glory Rivals 7",
+   "start": "2027-01-16T17:00:00Z",
+   "round": "Gevechtsavond",
+   "city": "Almere",
+   "venue": "Topsportcentrum Almere",
+   "nl": true,
+   "sources": [
+    "https://glorykickboxing.com/watch",
+    "https://en.wikipedia.org/wiki/2027_in_Glory"
+   ],
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://glorykickboxing.com/watch"
+  },
+  {
    "id": "fd-558777",
    "sport": "clubs",
    "tournament": "feyenoord",
@@ -3221,7 +3814,7 @@
    "page": "excelsior-feyenoord-2027-01-16",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T17:45:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3244,7 +3837,7 @@
    "page": "fortuna-sittard-psv-2027-01-16",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T20:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3290,7 +3883,7 @@
    "page": "ajax-fc-groningen-2027-01-17",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T13:30:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3313,7 +3906,7 @@
    "page": "galatasaray-feyenoord-2027-01-19",
    "source": "https://www.football-data.org",
    "start": "2027-01-19T17:45:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3336,7 +3929,7 @@
    "page": "viking-psv-2027-01-20",
    "source": "https://www.football-data.org",
    "start": "2027-01-20T20:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3405,7 +3998,7 @@
    "page": "ajax-telstar-2027-01-23",
    "source": "https://www.football-data.org",
    "start": "2027-01-23T15:30:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3428,7 +4021,7 @@
    "page": "feyenoord-pec-zwolle-2027-01-23",
    "source": "https://www.football-data.org",
    "start": "2027-01-23T17:45:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3451,7 +4044,7 @@
    "page": "psv-ado-den-haag-2027-01-23",
    "source": "https://www.football-data.org",
    "start": "2027-01-23T20:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3497,7 +4090,7 @@
    "page": "psv-stuttgart-2027-01-27",
    "source": "https://www.football-data.org",
    "start": "2027-01-27T20:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -3520,7 +4113,7 @@
    "page": "feyenoord-rb-leipzig-2027-01-27",
    "source": "https://www.football-data.org",
    "start": "2027-01-27T20:00:00Z",
-   "checked_at": "2026-11-29T20:54:37Z",
+   "checked_at": "2026-12-01T01:58:24Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -3549,6 +4142,29 @@
    ]
   },
   {
+   "id": "fd-558761",
+   "sport": "clubs",
+   "tournament": "psv",
+   "clubs": [
+    "psv"
+   ],
+   "nl": true,
+   "title": "Willem II – PSV",
+   "home": "Willem II",
+   "away": "PSV",
+   "round": "Eredivisie",
+   "broadcaster": "espn",
+   "matchday": 21,
+   "status": "gepland",
+   "page": "willem-ii-psv-2027-01-30",
+   "source": "https://www.football-data.org",
+   "start": "2027-01-30T19:00:00Z",
+   "checked_at": "2026-12-01T01:58:24Z",
+   "confirmed_by": [
+    "football-data"
+   ]
+  },
+  {
    "id": "wb6-calgary",
    "sport": "schaatsen",
    "tournament": "schaatsen",
@@ -3570,6 +4186,27 @@
    "confirmed_by": [
     "ai"
    ]
+  },
+  {
+   "id": "glory-111",
+   "sport": "glory",
+   "tournament": "glory",
+   "title": "Glory 111",
+   "start": "2027-02-06T17:00:00Z",
+   "round": "Gevechtsavond · start Glory Invitational",
+   "city": "Rotterdam",
+   "venue": "RTM Stage",
+   "nl": true,
+   "sources": [
+    "https://glorykickboxing.com/watch",
+    "https://glorykickboxing.com/news/glory-launches-the-2027-glory-invitational"
+   ],
+   "status": "gepland",
+   "checked_at": "2026-11-30T21:50:52Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://glorykickboxing.com/watch"
   },
   {
    "id": "hockey-pl-goldcoast",
@@ -4748,600 +5385,6 @@
    "status": "gepland",
    "checked_at": "2026-11-25T15:30:00Z",
    "nl": true
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-01-rkc-waalwijk-sc-cambuur",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "RKC Waalwijk – SC Cambuur",
-   "start": "2026-12-01T17:45:00Z",
-   "round": "Tweede ronde",
-   "city": "Waalwijk",
-   "home": "RKC Waalwijk",
-   "away": "SC Cambuur",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [],
-   "preview": "Eredivisionist Cambuur, voor het duel achtste, speelde zaterdag 2-2 gelijk tegen Sparta. RKC Waalwijk plaatste zich na 2-2 tegen Barendrecht via strafschoppen (4-1). De laatste onderlinge duels in de Eerste Divisie eindigden in 4-2 voor RKC (oktober 2025) en 1-1 (februari 2026); de winnaar bereikt de achtste finales.",
-   "preview_sources": [
-    "https://omropfryslan.nl/nl/nieuws/18987210/live-cambuur-zoekt-naar-overwinning-tegen-wisselvallig-sparta-0-0",
-    "https://voetbal.headliner.nl/item/rkc-waalwijk-ontvangt-sc-cambuur-in-tweede-ronde-eurojackpot-knvb-beker-rkcwaalwijk-4958",
-    "https://www.fifa.com/en/match-centre/match/1gwajyt0pk2jm5fx5mu36v114/25u7u2cp66kftzrrneazqp3x0/26fynsgmv2sjpdhm5ek9x3ims/ey4sm01kyg4iz8scjd0xk85jo?date=2025-07-09&searchOverlay=1"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-01-willem-ii-excelsior",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "Willem II – Excelsior",
-   "start": "2026-12-01T19:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Tilburg",
-   "home": "Willem II",
-   "away": "Excelsior",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [],
-   "preview": "Willem II staat in de Eredivisie laatste met 4 punten uit 14 duels en won nog niet. Excelsior won op 5 september in Tilburg met 0-3 en heeft na 13 duels 14 punten. Beide ploegen ontmoeten elkaar in Tilburg in de tweede ronde van de KNVB Beker.",
-   "preview_sources": [
-    "https://www.espn.com/soccer/team/_/id/156/willem-ii",
-    "https://www.voetbalzone.nl/wedstrijd/excelsior-rotterdam-vs-willem-ii/Ln0DNVaW2RDXPZDy8w8nX",
-    "https://www.willem-ii.nl/artikel/bekeravond-tegen-excelsior-rotterdam"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-01-afc-purmersteijn",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "AFC – Purmersteijn",
-   "start": "2026-12-01T19:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Amsterdam",
-   "home": "AFC",
-   "away": "Purmersteijn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [],
-   "preview": "AFC (Tweede Divisie) en Purmersteijn (Derde Divisie) strijden om een plek in de laatste zestien van de KNVB Beker. Purmersteijn staat zevende, vier punten achter koploper Scherpenzeel; AFC won in ronde één na verlenging met 1-2 bij ACV. In de jaren vijftig en zestig troffen beide clubs elkaar regelmatig in competitieverband.",
-   "preview_sources": [
-    "https://www.hetamsterdamschevoetbal.nl/bekerkoorts-op-de-zuidas-afc-en-purmersteijn-dromen-van-de-achtste-finales/",
-    "https://www.hetamsterdamschevoetbal.nl/bekerderby-tussen-afc-en-purmersteijn-op-dinsdagavond-1-december/"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-01-almere-city-vvsb",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "Almere City – VVSB",
-   "start": "2026-12-01T19:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Almere",
-   "home": "Almere City",
-   "away": "VVSB",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [],
-   "preview": "Almere City won in de eerste bekerronde met 0-2 bij Telstar. Derdedivisionist VVSB uit Noordwijkerhout versloeg EVV met 4-0. Beide ploegen hielden hun doel schoon. VVSB speelde eerder meermaals tegen Jong Almere City, maar nog niet tegen het eerste elftal. De winnaar van deze tweede ronde gaat door in de KNVB Beker.",
-   "preview_sources": [
-    "https://1almere.nl/nieuws/artikel/almere-city-speelt-laatste-wedstrijd-van-het-jaar-een-dag-later",
-    "https://1almere.nl/nieuws/artikel/tot-acht-kaarten-per-supporter-voor-bekeravond-almere-city-tegen-vvsb"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-01-nac-breda-sc-genemuiden",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "NAC Breda – SC Genemuiden",
-   "start": "2026-12-01T19:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Breda",
-   "home": "NAC Breda",
-   "away": "SC Genemuiden",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [],
-   "preview": "NAC Breda, uitkomend in de Eerste Divisie, won vrijdag met 5-2 van FC Den Bosch. Derdedivisionist SC Genemuiden won zaterdag met 3-0 bij Sparta Nijkerk en versloeg in het bekertoernooi eerder FC Dordrecht (3-2). De winnaar bereikt de volgende ronde van de KNVB Beker.",
-   "preview_sources": [
-    "https://www.nac.nl/wedstrijden/uitslagen",
-    "https://genemuidenactueel.nl/2026/11/30/hattrick-sander-egbers-brengt-sportclub-naast-koploper",
-    "https://www.futbol24.com/team/Netherlands/SC-Genemuiden"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-01-go-ahead-eagles-top-oss",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "Go Ahead Eagles – TOP Oss",
-   "start": "2026-12-01T20:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Deventer",
-   "home": "Go Ahead Eagles",
-   "away": "TOP Oss",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [],
-   "preview": "Go Ahead Eagles verloor afgelopen weekend met 4-0 bij PSV, na een 0-5 bekerzege op HFC. TOP Oss, veertiende in de Keuken Kampioen Divisie, schakelde PEC Zwolle uit en won op 20 november met 1-0 van Roda JC. De laatste officiële ontmoeting, in maart 2021, won Go Ahead Eagles met 0-4 in Oss.",
-   "preview_sources": [
-    "https://www.hetdeventernieuws.nl/2026/11/30/vooruitblik-op-de-2e-ronde-knvb-wedstrijd-van-go-ahead-eagles/"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-02-sc-heerenveen-de-treffers",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "SC Heerenveen – De Treffers",
-   "start": "2026-12-02T17:45:00Z",
-   "round": "Tweede ronde",
-   "city": "Heerenveen",
-   "home": "SC Heerenveen",
-   "away": "De Treffers",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [],
-   "preview": "SC Heerenveen ontvangt in de tweede ronde van de KNVB Beker amateurclub De Treffers uit Groesbeek. Die schakelde in de vorige ronde eredivisionist Heracles Almelo uit (1-0). De Treffers won vier van de laatste vijf wedstrijden in alle competities. Het enige eerdere onderlinge duel, in december 2021 in de beker, won Heerenveen met 2-0.",
-   "preview_sources": [
-    "https://www.grootheerenveen.nl/nieuws/sport/146776/sc-heerenveen-loot-weer-een-amateurclub-in-beker-cambuur-treft-rkc",
-    "https://m.dongqiudi.com/en/news/291651"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-02-fc-eindhoven-quick-boys",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "FC Eindhoven – Quick Boys",
-   "start": "2026-12-02T19:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Eindhoven",
-   "home": "FC Eindhoven",
-   "away": "Quick Boys",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [],
-   "preview": "FC Eindhoven staat zeventiende in de Keuken Kampioen Divisie met 17 punten uit 16 duels en won in de eerste ronde met 5-3 bij FC Volendam. Quick Boys, regerend kampioen, is koploper in de Tweede Divisie en bleef acht duels ongeslagen. Beide ploegen spelen om een plek in de KNVB Beker.",
-   "preview_sources": [
-    "https://www.allesoverkatwijk.nl/nieuws/algemeen/110471/quick-boys-treft-fc-eindhoven-in-tweede-ronde-knvb-beker",
-    "https://www.vi.nl/competities/eerste-divisie/2026-2027/stand",
-    "https://voetbalindebollenstreek.nl/quick-boys-nipt-langs-jong-sparta/"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-02-fortuna-sittard-fc-twente",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "Fortuna Sittard – FC Twente",
-   "start": "2026-12-02T20:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Sittard",
-   "home": "Fortuna Sittard",
-   "away": "FC Twente",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [],
-   "preview": "FC Twente staat na 14 duels tweede met 30 punten, Fortuna Sittard zevende met 23. Het competitieduel in Sittard eindigde op 10 oktober in 1-1. Het is de zesde bekerontmoeting; in 2005 won Twente met 1-3. De winnaar plaatst zich voor de volgende ronde. Twente won de beker voor het laatst in 2011.",
-   "preview_sources": [
-    "https://1908.nl/artikelen/eredivisie-stand-feyenoord-zakt-in-drie-weken-van-eerste-naar-zesde-plek-en-ziet-concurrentie-uitlopen",
-    "https://fctwente.nl/nieuws/2e-ronde-knvb-uit-tegen-fortuna-sittard",
-    "https://www.twenteinsite.nl/fc-twente-nieuws/programma-tweede-ronde-knvb-beker-fc-twente-wel-psv-feyenoord-en-az-deze-week-niet-in-actie"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-03-fc-emmen-fc-utrecht",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "FC Emmen – FC Utrecht",
-   "start": "2026-12-03T17:45:00Z",
-   "round": "Tweede ronde",
-   "city": "Emmen",
-   "home": "FC Emmen",
-   "away": "FC Utrecht",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [],
-   "preview": "FC Emmen (Keuken Kampioen Divisie) won in de eerste ronde met 0-2 bij FC Groningen. FC Utrecht won in die ronde met 0-1 bij Kozakken Boys en zondag met 4-3 bij ADO Den Haag, het eerste duel onder interim-trainer Mark Otten na het vertrek van Anthony Correia. De winnaar bereikt de achtste finales van de KNVB Beker.",
-   "preview_sources": [
-    "https://www.fcutrecht.nl/nieuws/2026/oktober/fc-utrecht-naar-emmen-in-tweede-ronde-bekertoernooi/",
-    "https://voetbal.headliner.nl/item/vak-p-eindelijk-weer-een-driepunter-voor-fc-utrecht-nieuws030-5665",
-    "https://sportspoule.com/blog/knvb-beker-2026-2027-programma-voorspellen"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-03-roda-jc-rkav-volendam",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "Roda JC – RKAV Volendam",
-   "start": "2026-12-03T19:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Kerkrade",
-   "home": "Roda JC",
-   "away": "RKAV Volendam",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [],
-   "preview": "Roda JC staat vijfde in de Keuken Kampioen Divisie met 28 punten en verloor zondag met 1-2 van De Graafschap. Tweededivisionist RKAV Volendam klom na een 2-1 zege op AFC naar de zesde plek en won in de eerste bekerronde met 3-0 van ROHDA Raalte. De winnaar plaatst zich voor de derde ronde van de KNVB Beker.",
-   "preview_sources": [
-    "https://www.espn.nl/voetbal/wedstrijd/_/wedstrijdId/401876063",
-    "https://www.nhnieuws.nl/nieuws/365687/samenvatting-rkav-volendam-zet-opmars-voort-en-is-ook-te-sterk-voor-afc",
-    "https://drimble.nl/regio/overijssel/zwolle/108461487/rkav-volendam-treft-roda-jc-in-tweede-ronde-knvb-beker.html"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-03-ajax-fc-den-bosch",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "Ajax – FC Den Bosch",
-   "start": "2026-12-03T20:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Amsterdam",
-   "home": "Ajax",
-   "away": "FC Den Bosch",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [
-    "ajax"
-   ],
-   "preview": "Ajax is na de 1-1 in De Klassieker gezakt naar de derde plaats in de eredivisie. FC Den Bosch stond in de eerste divisie na zestien duels negende met 22 punten. In januari 2023 troffen beide clubs elkaar ook in de tweede bekerronde, toen Ajax met 0-2 won. De winnaar plaatst zich voor de volgende ronde.",
-   "preview_sources": [
-    "https://www.fr12.nl/nieuws/stand-eredivisie-feyenoord-zakt-verder-weg-naar-de-zesde-plaats",
-    "https://www.livesoccertv.com/teams/netherlands/den-bosch/",
-    "https://www.voetbalnieuws.nl/nieuws/2164934/waar-en-hoe-laat-kun-je-ajax-fc-den-bosch-kijken-vn.html"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-16-gvvv-feyenoord",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "GVVV – Feyenoord",
-   "start": "2026-12-16T17:45:00Z",
-   "round": "Tweede ronde",
-   "city": "Veenendaal",
-   "home": "GVVV",
-   "away": "Feyenoord",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [
-    "feyenoord"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-16-hsv-hoek-az",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "HSV Hoek – AZ",
-   "start": "2026-12-16T19:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Hoek",
-   "home": "HSV Hoek",
-   "away": "AZ",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": []
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-16-psv-vitesse",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "PSV – Vitesse",
-   "start": "2026-12-16T20:00:00Z",
-   "round": "Tweede ronde",
-   "city": "Eindhoven",
-   "venue": "Philips Stadion",
-   "home": "PSV",
-   "away": "Vitesse",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": [
-    "psv"
-   ]
-  },
-  {
-   "id": "voetbal-knvb-beker-2026-12-17-excelsior-31-nec",
-   "sport": "clubs",
-   "tournament": "knvb-beker",
-   "title": "Excelsior '31 – NEC",
-   "start": "2026-12-17T17:45:00Z",
-   "round": "Tweede ronde",
-   "city": "Rijssen",
-   "home": "Excelsior '31",
-   "away": "NEC",
-   "broadcaster": "espn",
-   "nl": true,
-   "sources": [
-    "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
-   ],
-   "source": "https://www.eurojackpotknvbbeker.nl/",
-   "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "clubs": []
-  },
-  {
-   "id": "glory-collision-10-voorrondes",
-   "sport": "glory",
-   "tournament": "glory",
-   "title": "Glory Collision 10: voorrondes",
-   "start": "2026-12-12T16:45:00Z",
-   "round": "Voorrondes",
-   "city": "Arnhem",
-   "venue": "GelreDome",
-   "broadcaster": "kijk",
-   "tv_detail": "KIJK (pay-per-view), vanaf 18:00 ook Veronica",
-   "nl": true,
-   "sources": [
-    "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica",
-    "https://glorykickboxing.com/watch"
-   ],
-   "status": "gepland",
-   "checked_at": "2026-11-30T21:50:52Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "source": "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
-  },
-  {
-   "id": "glory-collision-10-main-card",
-   "sport": "glory",
-   "tournament": "glory",
-   "title": "Glory Collision 10: Kromah – Plazibat",
-   "start": "2026-12-12T19:00:00Z",
-   "round": "Main card",
-   "city": "Arnhem",
-   "venue": "GelreDome",
-   "broadcaster": "kijk",
-   "tv_detail": "KIJK (pay-per-view)",
-   "nl": true,
-   "index": true,
-   "sources": [
-    "https://glorykickboxing.com/watch",
-    "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
-   ],
-   "note": "De uitzending begint om 17:45 op KIJK met de voorrondes (vanaf 18:00 ook op Veronica). De main card start rond 20:00. Main event: Mory Kromah verdedigt de zwaargewichttitel tegen Antonio Plazibat. Ook op de kaart: Donovan Wisse, Tarik Khbabez en een welterweight grand prix.",
-   "status": "gepland",
-   "checked_at": "2026-11-30T21:50:52Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "source": "https://glorykickboxing.com/watch"
-  },
-  {
-   "id": "glory-rivals-7",
-   "sport": "glory",
-   "tournament": "glory",
-   "title": "Glory Rivals 7",
-   "start": "2027-01-16T17:00:00Z",
-   "round": "Gevechtsavond",
-   "city": "Almere",
-   "venue": "Topsportcentrum Almere",
-   "nl": true,
-   "sources": [
-    "https://glorykickboxing.com/watch",
-    "https://en.wikipedia.org/wiki/2027_in_Glory"
-   ],
-   "status": "gepland",
-   "checked_at": "2026-11-30T21:50:52Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "source": "https://glorykickboxing.com/watch"
-  },
-  {
-   "id": "glory-111",
-   "sport": "glory",
-   "tournament": "glory",
-   "title": "Glory 111",
-   "start": "2027-02-06T17:00:00Z",
-   "round": "Gevechtsavond · start Glory Invitational",
-   "city": "Rotterdam",
-   "venue": "RTM Stage",
-   "nl": true,
-   "sources": [
-    "https://glorykickboxing.com/watch",
-    "https://glorykickboxing.com/news/glory-launches-the-2027-glory-invitational"
-   ],
-   "status": "gepland",
-   "checked_at": "2026-11-30T21:50:52Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "source": "https://glorykickboxing.com/watch"
-  },
-  {
-   "id": "ufc-fight-night-riyadh-2026-12-05",
-   "sport": "ufc",
-   "tournament": "ufc",
-   "title": "UFC Fight Night: Adesanya – Magomedov",
-   "start": "2026-12-05T18:00:00Z",
-   "round": "Fight Night",
-   "city": "Riyad",
-   "venue": "The Venue",
-   "broadcaster": "hbo",
-   "tv_detail": "HBO Max (Sport add-on)",
-   "nl": false,
-   "sources": [
-    "https://www.ziggo.nl/entertainment/sport/ufc",
-    "https://www.tapology.com/fightcenter/promotions/1-ultimate-fighting-championship-ufc"
-   ],
-   "status": "gepland",
-   "checked_at": "2026-11-30T21:50:52Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "source": "https://www.ziggo.nl/entertainment/sport/ufc"
-  },
-  {
-   "id": "ufc-335",
-   "sport": "ufc",
-   "tournament": "ufc",
-   "title": "UFC 335: Oliveira – Lopes",
-   "start": "2026-12-13T02:00:00Z",
-   "round": "Main card",
-   "city": "Las Vegas",
-   "venue": "T-Mobile Arena",
-   "broadcaster": "hbo",
-   "tv_detail": "HBO Max (Sport add-on)",
-   "nl": false,
-   "index": true,
-   "time_note": "nacht van zaterdag op zondag",
-   "sources": [
-    "https://www.ziggo.nl/entertainment/sport/ufc",
-    "https://www.postwrestling.com/2026/08/25/ufc-335-ufc-336-dates-and-locations-confirmed-to-close-out-2026/"
-   ],
-   "status": "gepland",
-   "checked_at": "2026-11-30T21:50:52Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "source": "https://www.ziggo.nl/entertainment/sport/ufc",
-   "note": "UFC 335 in de T-Mobile Arena in Las Vegas valt in de nacht van zaterdag 12 op zondag 13 december. De prelims beginnen ongeveer twee uur voor de main card. Main event: Charles Oliveira tegen Diego Lopes. Er staat geen Nederlander op de kaart."
   }
  ]
 }
