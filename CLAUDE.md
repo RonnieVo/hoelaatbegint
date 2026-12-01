@@ -53,3 +53,9 @@ Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhou
 - Afbeeldingen alleen klein en met width/height (zoals social/thumbs, 7 kB); nooit de volle IG-post (~170 kB) op een pagina laden.
 - Liefst CSS in style.css en hooguit een paar regels JS in app.js; geen frameworks.
 - Na het bouwen even meten (Playwright met throttling) en vergelijken met de stand hierboven.
+
+## Linkbuilding zonder budget (gestart 1-12-2026)
+- Amateurclubs in de KNVB Beker krijgen een eigen indexeerbare pagina (AMATEURS in build.py; titel "Hoe laat speelt X tegen Y?").
+- 1-12 gemaild vanuit Ronalds Gmail: pers@gvvv.nl, bas@hsvhoek.nl, jolienligtenberg@excelsior31.nl, secretaris@detreffers.nl. Niet gemaild: Quick Boys (alleen contactformulier Mediazaken), RKAV Volendam (site onbereikbaar).
+- Regionale omroepen (RTV Utrecht, Omroep Zeeland, RTV Oost, Omroep Gelderland) blokkeren automatisch lezen; tips gaan via hun formulier/WhatsApp.
+- Bij nieuwe bekerrondes: zelfde aanpak, 1-2 weken voor de wedstrijd; antwoorden van clubs bijhouden.
