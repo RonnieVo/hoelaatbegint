@@ -209,7 +209,117 @@ def vice(seconds, seed):
     return mix[:n]
 
 
-SPECIAL = {"kerst": kerst, "feest": feest, "vice": vice}
+def crowd(mix, notes, start, step, vol=0.35, seed=3):
+    """Zingend stadionpubliek: veel licht ontstemde stemmen met wisselende inzet + ruis (adem/gejoel)."""
+    rng = np.random.default_rng(seed)
+    for v in range(10):
+        det = rng.uniform(-0.012, 0.012)
+        lag = int(rng.uniform(0, 0.03) * SR)
+        oct_ = -12 if v % 3 == 0 else 0
+        p = start + lag
+        for m, l in notes:
+            n = int(step * l)
+            if m is not None and p + n <= len(mix):
+                t = np.arange(n) / SR
+                vib = 1 + 0.006 * np.sin(2 * np.pi * 5.5 * t + v)
+                f = NOTE(m + oct_) * (1 + det) * vib
+                ph = 2 * np.pi * np.cumsum(f) / SR
+                x = np.sin(ph) + 0.45 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)  # klinkerachtig 'ooh'
+                mix[p:p + n] += lowpass(x, 0.12) * _env(n, 0.05, 0.9 * l * step / SR + 0.2) * vol / 10
+            p += n
+    noise = rng.standard_normal(len(mix))
+    mix += lowpass(noise, 0.03) * 0.05  # zaalgeruis
+
+
+def shout(mix, pos, rng, vol=0.6):
+    """'HEY!' van het publiek."""
+    n = int(0.18 * SR)
+    if pos + n > len(mix):
+        return
+    t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * t) for f in (700, 1150, 2400)) * rng.standard_normal(n) * 0.5
+    mix[pos:pos + n] += x * _env(n, 0.005, 0.07) * vol
+
+
+def stadium_beat(mix, n, beat, rng, claps=True):
+    for b in range(int(n / beat) + 1):
+        s = b * beat
+        mix[s:s + 9000] += kick(9000) * 0.9
+        if claps and b % 2:
+            mix[s:s + 6000] += clap(6000, rng) * 1.1
+        o = s + beat // 2
+        mix[o:o + 3000] += hat(3000, rng) * 0.9
+
+
+# When the Saints Go Marching In: traditional (VS, 19e eeuw), publiek domein. Hét stadionlied.
+SAINTS = [(60, 1), (64, 1), (65, 1), (67, 5), (60, 1), (64, 1), (65, 1), (67, 5),
+          (60, 1), (64, 1), (65, 1), (67, 2), (64, 2), (60, 2), (64, 2), (62, 6),
+          (64, 1), (64, 1), (62, 1), (60, 3), (60, 1), (64, 2), (67, 2), (67, 1), (65, 5),
+          (64, 1), (65, 1), (67, 2), (64, 2), (60, 2), (62, 2), (60, 6)]
+
+
+def oranje(seconds, seed):
+    """Oranje: stadion-/après-ski-feest (vierkwartskick, offbeat-bas, koperstoten) met zingend publiek
+    op When the Saints (publiek domein). 128 bpm, F-majeur."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    beat = int(60 / 128 * SR)
+    mix = np.zeros(n + 16 * beat)
+    stadium_beat(mix, n, beat, rng)
+    chords = [(53, 0), (53, 0), (60, 0), (53, 0)]  # F F C F (per 2 maten)
+    bar = beat * 4
+    for k in range(int(n / bar) + 1):
+        root = chords[(k // 2) % 4][0]
+        for i in range(4):  # offbeat-bas (après-ski)
+            q = k * bar + i * beat + beat // 2
+            mix[q:q + beat // 2] += lowpass(saw(NOTE(root - 12), beat // 2), 0.07) * _env(beat // 2, 0.003, 0.1) * 0.6
+        for i in (0, 3, 6):  # koperstoten
+            q = k * bar + i * beat // 2
+            ch = sum(saw(NOTE(root + 12 + iv), beat // 2, 0.006) for iv in (0, 4, 7)) / 3
+            mix[q:q + beat // 2] += lowpass(ch, 0.25) * _env(beat // 2, 0.01, 0.12) * 0.32
+    tune = [(m + 5, l) for m, l in SAINTS]  # naar F
+    melody_line(mix, tune, beat * 2, beat, "square", 0.16, 0.35, 0.3)
+    crowd(mix, tune, beat * 2, beat, 0.55, seed)
+    for b in range(0, int(n / beat), 8):
+        shout(mix, b * beat + beat * 7, rng)
+    return mix[:n]
+
+
+# Deck the Halls: traditioneel Welsh (18e eeuw), publiek domein. Ally Pally-kerstfeest.
+DECK = [(67, 1.5), (65, 0.5), (64, 1), (62, 1), (60, 1), (62, 1), (64, 1), (60, 1),
+        (62, 0.5), (64, 0.5), (65, 0.5), (62, 0.5), (64, 1.5), (62, 0.5), (60, 1), (59, 1), (60, 2), (None, 2),
+        (67, 1.5), (65, 0.5), (64, 1), (62, 1), (60, 1), (62, 1), (64, 1), (60, 1),
+        (62, 0.5), (64, 0.5), (65, 0.5), (62, 0.5), (64, 1.5), (62, 0.5), (60, 1), (59, 1), (60, 2), (None, 2)]
+
+
+def darts(seconds, seed):
+    """WK darts: Ally Pally-feest. Zingende zaal op Deck the Halls (publiek domein), stampende beat,
+    sleebellen en 'HEY!'. 140 bpm."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    beat = int(60 / 140 * SR)
+    mix = np.zeros(n + 16 * beat)
+    stadium_beat(mix, n, beat, rng)
+    for b in range(int(n / beat) + 1):  # sleebellen
+        for h in (0, beat // 2):
+            x = rng.standard_normal(4000) * _env(4000, 0.001, 0.04)
+            x = np.diff(np.concatenate([[0], np.diff(np.concatenate([[0], x]))]))
+            mix[b * beat + h:b * beat + h + 4000] += x * 0.3
+    chords = [48, 55, 48, 55, 53, 48, 55, 48]  # C G C G F C G C
+    bar = beat * 4
+    for k in range(int(n / bar) + 1):
+        r = chords[k % 8]
+        for i in range(8):  # pompende bas in achtsten
+            q = k * bar + i * beat // 2
+            mix[q:q + beat // 2] += lowpass(saw(NOTE(r - 12), beat // 2), 0.06) * _env(beat // 2, 0.003, 0.12) * 0.5
+    melody_line(mix, [(m + 12 if m else None, l) for m, l in DECK], beat * 2, beat, "bell", 0.3, 0.5, 0.4)
+    crowd(mix, DECK, beat * 2, beat, 0.6, seed)
+    for b in range(0, int(n / beat), 8):
+        shout(mix, b * beat + beat * 6, rng, 0.7)
+    return mix[:n]
+
+
+SPECIAL = {"kerst": kerst, "feest": feest, "vice": vice, "oranje": oranje, "darts": darts}
 
 
 def track(style="stadion", seconds=12.0, seed=7):
