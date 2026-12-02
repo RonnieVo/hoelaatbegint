@@ -161,7 +161,7 @@ def wedstrijd(e, ref, out):
 <div data-in=2.2 style="margin-top:60px"><div style="font:700 36px B;letter-spacing:6px;color:#FF6A13">AFTRAP OVER</div><div class=cd id=cd></div></div></div>
 {endcard('Countdown en agenda-knop<br>voor elke wedstrijd')}"""
     secs = int((e["dt"] - ref).total_seconds())
-    music_style = "stadion" if e["sport"] in ("voetbal", "leeuwinnen", "clubs", "handbal") else "spanning"
+    music_style = "feest" if e["sport"] in ("voetbal", "leeuwinnen") else ("stadion" if e["sport"] in ("clubs", "handbal") else "spanning")
     render(page(body, dur, secs), dur, out, music_style, secs)
     cap = (f"{captions.emoji(e)} {when.upper()}: {e['title']} ⏱️\n\n"
            f"🕒 Aftrap {e['dt']:%H:%M} (Nederlandse tijd)\n📺 {tv}" + (f"\n💸 {fl}" if fl else "") +
@@ -183,7 +183,7 @@ def darts(day, rows, left, out, total=18):
 <div style="font:800 64px B">NOG {left} VAN DE {total}</div><div style="font:600 34px I">Nederlanders in het toernooi</div>
 <div style="height:18px;background:#0F1A2B33;border-radius:9px;margin-top:16px"><div style="height:18px;width:{pct}%;background:#0F1A2B;border-radius:9px"></div></div></div></div>
 {endcard('Elke Nederlander: tijd,<br>tegenstander en uitslag')}"""
-    render(page(body, dur), dur, out, "spanning")
+    render(page(body, dur), dur, out, "kerst" if day.month in (12, 1) else "spanning")
     cap = (f"🎯 WK darts vandaag: zo laat gooien de Nederlanders ({dlabel(day)})\n\n" +
            "\n".join(f"🎯 {t or 'tijd volgt'} · {p} – {o}" for t, p, o in rows) +
            f"\n\nNog {left} van de {total} Nederlanders in de race. Wie wordt wereldkampioen? 👇\n\n"
@@ -202,7 +202,7 @@ def f1(events, gp, out, ref):
 <div class=rows style="top:800px">{items}
 <div data-in=2.2 style="margin-top:40px;text-align:center"><div style="font:700 36px B;letter-spacing:6px;color:#FF6A13">LICHTEN UIT OVER</div><div class=cd id=cd></div></div></div>
 {endcard('Alle F1-tijden en<br>de kalender 2027')}"""
-    render(page(body, dur, secs), dur, out, "spanning", secs)
+    render(page(body, dur, secs), dur, out, "vice", secs)
     cap = (f"🏎️ {gp}: alle tijden in Nederlandse tijd\n\n" +
            "\n".join(f"🏎️ {DAG[e['dt'].weekday()]} {e['dt']:%H:%M} · {(e['title'].split(': ')[-1] if ': ' in e['title'] else 'Race').capitalize()}" for e in events) +
            "\n\n📺 Live bij Viaplay\nBewaar deze, dan mis je de start niet 📌\n\n#formule1 #f1 #verstappen #abudhabigp #hoelaatbegint")

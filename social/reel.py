@@ -63,12 +63,10 @@ def big_day(day, rows):
 
 
 def style_for(day):
-    sp = set(SPORTS_OF_DAY.get(day, []))
-    if sp & {"voetbal", "leeuwinnen"}:
-        return "stadion"
-    if sp & {"f1", "darts", "glory", "ufc", "boksen"}:
-        return "spanning"
-    return ["hiphop", "zomer"][day.toordinal() % 2]
+    """Dagreel: elke dag een ander muziekje (de andere soorten reels hebben hun eigen vaste stijl)."""
+    if (day.month, day.day) in ((12, 24), (12, 25), (12, 26), (12, 31), (1, 1)):
+        return "kerst"
+    return ["hiphop", "vice", "zomer", "spanning"][day.toordinal() % 4]
 
 
 def caption(day, rows):

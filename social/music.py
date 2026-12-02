@@ -98,7 +98,127 @@ def hiphop(seconds, seed):
     return mix[:n]
 
 
+def tone(freq, n, kind="saw"):
+    t = np.arange(n) / SR
+    if kind == "square":
+        return np.sign(np.sin(2 * np.pi * freq * t)) * 0.6
+    if kind == "bell":
+        return (np.sin(2 * np.pi * freq * t) + 0.5 * np.sin(2 * np.pi * freq * 2.76 * t) * np.exp(-t * 6)) * 0.7
+    return saw(freq, n)
+
+
+def melody_line(mix, notes, start, step, kind="saw", vol=0.3, decay=0.25, filt=0.15):
+    """notes: lijst (midi of None, lengte in stappen)."""
+    p = start
+    for m, l in notes:
+        n = int(step * l)
+        if m is not None and p + n <= len(mix):
+            mix[p:p + n] += lowpass(tone(NOTE(m), n, kind), filt) * _env(n, 0.004, decay) * vol
+        p += n
+    return p
+
+
+# Jingle Bells (James Lord Pierpont, 1857): publiek domein. Eigen arrangement.
+JINGLE = [(64, 1), (64, 1), (64, 2), (64, 1), (64, 1), (64, 2), (64, 1), (67, 1), (60, 1.5), (62, 0.5), (64, 4),
+          (65, 1), (65, 1), (65, 1.5), (65, 0.5), (65, 1), (64, 1), (64, 1), (64, 0.5), (64, 0.5), (64, 1), (62, 1), (62, 1), (64, 1), (62, 2), (67, 2)]
+
+
+def kerst(seconds, seed):
+    """Kerst-darts: Jingle Bells-melodie op klokjes, sleebellen en een vrolijke beat (160 bpm)."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    beat = int(60 / 160 * SR)
+    mix = np.zeros(n + 8 * beat)
+    for b in range(int(n / beat) + 1):
+        s = b * beat
+        if b % 2 == 0:
+            mix[s:s + 9000] += kick(9000) * 0.7
+        else:
+            mix[s:s + 6000] += clap(6000, rng) * 0.8
+        for h in (0, beat // 2):  # sleebellen
+            x = rng.standard_normal(4000) * _env(4000, 0.001, 0.04)
+            x = np.diff(np.concatenate([[0], np.diff(np.concatenate([[0], x]))]))
+            mix[s + h:s + h + 4000] += x * 0.35
+    chords = [48, 48, 53, 55]  # C C F G
+    bar = beat * 4
+    for k in range(int(n / bar) + 1):
+        r = chords[k % 4]
+        for i in range(4):
+            q = k * bar + i * beat
+            mix[q:q + beat] += lowpass(saw(NOTE(r - 12 + (7 if i % 2 else 0)), beat), 0.05) * _env(beat, 0.003, 0.15) * 0.5
+    p = 0
+    while p < n:
+        p = melody_line(mix, [(m + 12, l) for m, l in JINGLE], p, beat, "bell", 0.42, 0.5, 0.4)
+    return mix[:n]
+
+
+def feest(seconds, seed):
+    """Oranje-feest: hoempa/carnaval-beat (zoals bij Oranjefeesten), eigen melodie, 132 bpm."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    beat = int(60 / 132 * SR)
+    mix = np.zeros(n + 8 * beat)
+    chords = [(50, "M"), (57, "M"), (50, "M"), (57, "M"), (55, "M"), (50, "M"), (57, "M"), (50, "M")]  # D A D A G D A D
+    for b in range(int(n / beat) + 1):
+        s = b * beat
+        root, _ = chords[(b // 4) % len(chords)]
+        mix[s:s + 9000] += kick(9000) * 0.8
+        mix[s:s + beat // 2] += lowpass(saw(NOTE(root - 12 + (0 if b % 2 == 0 else 7)), beat // 2), 0.06) * _env(beat // 2, 0.003, 0.12) * 0.6  # hoem
+        o = s + beat // 2
+        ch = sum(saw(NOTE(root + 12 + iv), beat // 2) for iv in (0, 4, 7)) / 3
+        mix[o:o + beat // 2] += lowpass(ch, 0.2) * _env(beat // 2, 0.003, 0.08) * 0.4  # pa
+        mix[o:o + 3000] += hat(3000, rng) * 1.2
+        if b % 2:
+            mix[s:s + 6000] += clap(6000, rng) * 0.9
+    tune = [(74, 1), (74, 1), (78, 1), (81, 1), (81, 2), (78, 2), (76, 1), (76, 1), (79, 1), (83, 1), (81, 4),
+            (79, 1), (79, 1), (76, 1), (79, 1), (78, 2), (74, 2), (76, 1), (78, 1), (76, 1), (73, 1), (74, 4)]
+    p = beat * 4
+    while p < n:
+        p = melody_line(mix, tune, p, beat, "square", 0.22, 0.3, 0.25)
+    return mix[:n]
+
+
+def vice(seconds, seed):
+    """Retro synthwave à la open-wereld-games uit de jaren 80 (sfeer, eigen muziek), 100 bpm."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    beat = int(60 / 100 * SR)
+    six = beat // 4
+    mix = np.zeros(n + 8 * beat)
+    chords = [(57, "m"), (53, "M"), (48, "M"), (55, "M")]
+    for b in range(int(n / beat) + 1):
+        s = b * beat
+        mix[s:s + 9000] += kick(9000) * 0.8
+        if b % 2:
+            sn = rng.standard_normal(14000) * _env(14000, 0.001, 0.18) * 0.6  # grote 80s-snare
+            mix[s:s + 14000] += sn
+        for h in range(4):
+            mix[s + h * six:s + h * six + 2000] += hat(2000, rng) * 0.5
+    bar = beat * 4
+    for k in range(int(n / bar) + 1):
+        root, q = chords[k % 4]
+        third = 3 if q == "m" else 4
+        pad = sum(saw(NOTE(root + iv), bar, 0.008) for iv in (0, third, 7, 12)) / 4
+        mix[k * bar:k * bar + bar] += lowpass(pad, 0.04) * 0.25
+        arp = [root + 12, root + 12 + third, root + 19, root + 24]
+        for i in range(16):  # arpeggio in zestienden
+            q2 = k * bar + i * six
+            mix[q2:q2 + six] += lowpass(saw(NOTE(arp[i % 4]), six), 0.2) * _env(six, 0.002, 0.08) * 0.22
+            if i % 2 == 0:
+                mix[q2:q2 + six] += lowpass(saw(NOTE(root - 12), six), 0.04) * _env(six, 0.002, 0.1) * 0.45
+    return mix[:n]
+
+
+SPECIAL = {"kerst": kerst, "feest": feest, "vice": vice}
+
+
 def track(style="stadion", seconds=12.0, seed=7):
+    if style in SPECIAL:
+        mix = SPECIAL[style](seconds, seed)
+        fade = int(0.25 * SR)
+        mix[:fade] *= np.linspace(0, 1, fade)
+        mix[-fade * 2:] *= np.linspace(1, 0, fade * 2)
+        return np.tanh(mix * 1.3) * 0.8
     if style == "hiphop":
         mix = hiphop(seconds, seed)
         fade = int(0.25 * SR)
