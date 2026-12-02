@@ -60,3 +60,6 @@ Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhou
 - 1-12 ook: Quick Boys via formulier Mediazaken; tips gemaild aan nieuws@rtvutrecht.nl (GVVV), info@oost.nl (Excelsior '31), omroep@gld.nl (De Treffers). Omroep Zeeland (HSV Hoek): alleen formulier met reCAPTCHA, door Ronald zelf te versturen.
 - 1-12 lokale kranten gemaild: derijnpost@bdu.nl (GVVV), redactie.hvr@dwfmedia.nl (Hart van Rijssen), redactie@allesoverkatwijk.nl (Quick Boys), redactie@zeeuwsmediacentrum.nl (ZVA, HSV Hoek), redactie@nieuw-volendam.nl + cc redactie.edamvolendam@rodi.nl (RKAV). DeGroesbeek.nl en Omroep Zeeland: formulier met captcha, door Ronald te versturen.
 - Bij nieuwe bekerrondes: zelfde aanpak, 1-2 weken voor de wedstrijd; antwoorden van clubs bijhouden.
+
+## Google-favorieten (voorkeursbronnen)
+- 2-12-2026: hoelaatbegint.nl geeft nog 'Geen resultaten' op google.com/preferences/favorites?q=hoelaatbegint.nl (site te nieuw). Bij elke volgende klus van na half december opnieuw kijken. Zodra hij er staat: alleen de deeplink (geen Google-script, snelheidsregel) in de footer en als tweede knop in de Instagram-pop-up, met de tekst 'Zet ons als favoriet in Google'.
