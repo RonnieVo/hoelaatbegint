@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import music  # noqa: E402
+import captions  # noqa: E402
 from reel import DAYS, EMOJI, FONTS, FPS, LOGO, MONTHS, NL, ROOT, TV  # noqa: E402
 
 DAG = ["ma", "di", "wo", "do", "vr", "za", "zo"]
@@ -162,12 +163,11 @@ def wedstrijd(e, ref, out):
     secs = int((e["dt"] - ref).total_seconds())
     music_style = "stadion" if e["sport"] in ("voetbal", "leeuwinnen", "clubs", "handbal") else "spanning"
     render(page(body, dur, secs), dur, out, music_style, secs)
-    cap = (f"{when.upper()}: {e['title']} ⏱️\n\n"
+    cap = (f"{captions.emoji(e)} {when.upper()}: {e['title']} ⏱️\n\n"
            f"🕒 Aftrap {e['dt']:%H:%M} (Nederlandse tijd)\n📺 {tv}" + (f"\n💸 {fl}" if fl else "") +
            "\n\nWie wint er? Zeg het in de comments 👇\nTag iemand met wie je kijkt.\n\n"
-           + tags(*([] if e["sport"] in ("voetbal", "leeuwinnen", "handbal") else ["#" + home.replace(" ", "").lower(), "#" + away.replace(" ", "").lower()]),
-                  {"voetbal": "#oranje #nederlandselftal", "leeuwinnen": "#leeuwinnen #oranjeleeuwinnen", "clubs": "#eredivisie #voetbal",
-                   "handbal": "#handbal #ekhandbal"}.get(e["sport"], ""), "#sportoptv #hoelaatbegint"))
+           + tags(*([] if e["sport"] in ("voetbal", "leeuwinnen", "handbal") else ["#" + home.replace(" ", "").replace("FC", "").lower(), "#" + away.replace(" ", "").replace("FC", "").lower()]),
+                  captions.tagline([e])))
     return out, cap
 
 
@@ -185,7 +185,7 @@ def darts(day, rows, left, out, total=18):
 {endcard('Elke Nederlander: tijd,<br>tegenstander en uitslag')}"""
     render(page(body, dur), dur, out, "spanning")
     cap = (f"🎯 WK darts vandaag: zo laat gooien de Nederlanders ({dlabel(day)})\n\n" +
-           "\n".join(f"{t or 'tijd volgt'} · {p} – {o}" for t, p, o in rows) +
+           "\n".join(f"🎯 {t or 'tijd volgt'} · {p} – {o}" for t, p, o in rows) +
            f"\n\nNog {left} van de {total} Nederlanders in de race. Wie wordt wereldkampioen? 👇\n\n"
            "📺 Live bij Viaplay · alle tijden en uitslagen: link in bio\n\n#wkdarts #darts #pdc #vangerwen #vanveen #ally pally #hoelaatbegint").replace("#ally pally", "#allypally")
     return out, cap
@@ -204,7 +204,7 @@ def f1(events, gp, out, ref):
 {endcard('Alle F1-tijden en<br>de kalender 2027')}"""
     render(page(body, dur, secs), dur, out, "spanning", secs)
     cap = (f"🏎️ {gp}: alle tijden in Nederlandse tijd\n\n" +
-           "\n".join(f"{DAG[e['dt'].weekday()]} {e['dt']:%H:%M} · {(e['title'].split(': ')[-1] if ': ' in e['title'] else 'Race').capitalize()}" for e in events) +
+           "\n".join(f"🏎️ {DAG[e['dt'].weekday()]} {e['dt']:%H:%M} · {(e['title'].split(': ')[-1] if ': ' in e['title'] else 'Race').capitalize()}" for e in events) +
            "\n\n📺 Live bij Viaplay\nBewaar deze, dan mis je de start niet 📌\n\n#formule1 #f1 #verstappen #abudhabigp #hoelaatbegint")
     return out, cap
 
@@ -258,8 +258,8 @@ def week(monday, evs, out):
 {endcard('De hele week, met zender<br>en countdown')}"""
     render(page(body, dur, extra_css=".row{padding:18px 26px;margin-bottom:14px}.row b{font-size:62px;min-width:150px}.n{font-size:36px}"), dur, out, "stadion")
     cap = ("📅 De sportweek met Nederlanders (" + f"{monday.day}–{sun.day} {MONTHS[sun.month - 1]})\n\n" +
-           "\n".join(f"{DAG[e['dt'].weekday()]} {e['dt']:%H:%M} · {e['title']}" for e in evs[:10]) +
-           "\n\nWaar kijk jij het meest naar uit? 👇\nBewaar deze voor de hele week 📌\n\n#sportoptv #sportweek #eredivisie #hoelaatbegint")
+           "\n".join(f"{captions.emoji(e)} {DAG[e['dt'].weekday()]} {e['dt']:%H:%M} · {e['title']}" for e in evs[:10]) +
+           "\n\nWaar kijk jij het meest naar uit? 👇\nBewaar deze voor de hele week 📌\n\n" + captions.tagline(evs, "#sportweek #sportoptv #hoelaatbegint"))
     return out, cap
 
 

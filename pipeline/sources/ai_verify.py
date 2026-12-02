@@ -151,6 +151,8 @@ def fetch(existing):
                 if e.get("sport") not in ALLOWED_SPORTS:
                     e["sport"] = TASK_SPORT[slug]
                 e["source"] = e["sources"][0]
+                if slug == "clubs":  # Europese clubduels zijn nooit Oranje (2-12: Sint-Truiden – Ajax kwam als 'voetbal' binnen)
+                    e["sport"] = "clubs"
                 if slug == "knvb-beker":  # bekerduels ook op de pagina's van Ajax/Feyenoord/PSV
                     e["sport"] = "clubs"
                     e["clubs"] = [c for c, n in (("ajax", "Ajax"), ("feyenoord", "Feyenoord"), ("psv", "PSV")) if re.search(rf"\b{n}\b", e["title"])]

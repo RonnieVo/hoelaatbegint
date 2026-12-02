@@ -2409,11 +2409,11 @@
   },
   {
    "id": "voetbal-conference-league-2026-12-10-sint-truiden-ajax",
-   "sport": "voetbal",
+   "sport": "clubs",
    "tournament": "clubs",
    "title": "Sint-Truiden – Ajax",
    "start": "2026-12-10T20:00:00Z",
-   "round": "Competitiefase, speelronde 5",
+   "round": "Conference League, competitiefase speelronde 5",
    "city": "Sint-Truiden",
    "venue": "Stayen",
    "participants": [

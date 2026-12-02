@@ -39,6 +39,7 @@ TAGS = {"clubs": "#eredivisie", "voetbal": "#oranje", "leeuwinnen": "#leeuwinnen
         "schaatsen": "#schaatsen", "veldrijden": "#veldrijden", "handbal": "#handbal", "hockey": "#hockey",
         "glory": "#glory #kickboksen", "ufc": "#ufc", "boksen": "#boksen"}
 SPORTS_OF_DAY = {}
+EVENTS_OF_DAY = {}
 
 
 def today_rows(day):
@@ -51,6 +52,7 @@ def today_rows(day):
         if dt.date() == day:
             rows.append((dt, EMOJI.get(e["sport"], ""), e["title"], e.get("tv_detail") or TV.get(e.get("broadcaster"), "")))
             SPORTS_OF_DAY.setdefault(day, []).append(e["sport"])
+            EVENTS_OF_DAY.setdefault(day, []).append((dt, e))
     return sorted(rows)
 
 
@@ -72,11 +74,12 @@ def style_for(day):
 def caption(day, rows):
     label = f"{DAYS[day.weekday()].capitalize()} {day.day} {MONTHS[day.month - 1]}"
     lines = [f"{label}: zo laat begint de sport met Nederlanders 🧡", ""]
-    lines += [f"{dt:%H:%M} · {t}" + (f" ({z})" if z else "") for dt, _, t, z in rows[:8]]
+    import captions
+    evs = [e for _, e in sorted(EVENTS_OF_DAY.get(day, []), key=lambda x: x[0])]
+    lines += [f"{captions.emoji(e)} {dt:%H:%M} · {t}" + (f" ({z})" if z else "") for (dt, _, t, z), e in zip(rows[:8], evs[:8])]
     if len(rows) > 8:
         lines.append(f"+{len(rows) - 8} meer op de site")
-    tags = " ".join(dict.fromkeys(TAGS.get(x, "") for x in SPORTS_OF_DAY.get(day, []) if TAGS.get(x)))
-    lines += ["", "Countdown, zender en agenda-knop per wedstrijd: link in bio.", "", f"{tags} #sportoptv #hoelaatbegint".strip()]
+    lines += ["", "Welke kijk jij? 👇", "Countdown, zender en agenda-knop per wedstrijd: link in bio.", "", captions.tagline(evs)]
     return "\n".join(lines)
 
 

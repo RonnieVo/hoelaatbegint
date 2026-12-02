@@ -21,6 +21,7 @@ OUT = ROOT / "dist" / "social"
 FONTS = (ROOT / "site" / "assets" / "fonts").as_uri()
 EMOJI_FONT = (ROOT / "social" / "fonts" / "noto-emoji-sport.woff2").as_uri()
 LOGO = (ROOT / "site" / "assets" / "logo.svg").read_text()
+import captions as cap_  # noqa: E402  (emoji + hashtags per competitie)
 TAGS = {"darts": "#darts #pdc", "voetbal": "#oranje #nederlandselftal", "handbal": "#handbal #ekhandbal",
         "f1": "#f1 #formule1", "hockey": "#hockey #proleague", "schaatsen": "#schaatsen", "veldrijden": "#veldrijden #cyclocross", "clubs": "#voetbal #eredivisie #europeesvoetbal", "leeuwinnen": "#oranjeleeuwinnen #leeuwinnen",
         "glory": "#glory #glorykickboxing #kickboksen", "ufc": "#ufc #mma", "boksen": "#boksen #ricoverhoeven"}
@@ -183,11 +184,11 @@ def daily(day):
     html = page(build.d_label(day).capitalize(), "Sport<br>vandaag", rows(evs, soon=soon, more=len(all_evs) - len(evs)))
     lines = [f"Vandaag, {build.d_label(day)}:", ""]
     for e in all_evs:  # caption: alles; plaatje: de belangrijkste 6
-        lines.append(f"{e['time'] or 'tijd volgt'} · {e['title']}" + (f" ({e['tv']})" if e.get("tv") else ""))
+        lines.append(f"{cap_.emoji(e)} {e['time'] or 'tijd volgt'} · {e['title']}" + (f" ({e['tv']})" if e.get("tv") else ""))
     if soon:
-        lines += ["", "Binnenkort:"] + [f"{e['day_label']} {e['time']} · {e['title']}" for e in soon]
+        lines += ["", "Binnenkort:"] + [f"{cap_.emoji(e)} {e['day_label']} {e['time']} · {e['title']}" for e in soon]
     lines += ["", "Alle tijden in Nederlandse tijd. Countdown en agenda-knop via de link in bio.", "",
-              " ".join(dict.fromkeys(TAGS[e["sport"]] for e in evs)) + " #sportoptv #hoelaatbegint"]
+              cap_.tagline(all_evs)]
     return html, "\n".join(lines)
 
 
@@ -200,9 +201,9 @@ def week(monday):
         return None, None
     html = page(f"{monday.day} t/m {build.range_label(monday, sunday).split(' t/m ')[1]}", "Sportweek", rows(evs, True, more=total - len(evs)))
     cap = "\n".join([f"De sportweek van {build.range_label(monday, sunday)}:", ""] +
-                    [f"{e['day_label']} {e['time']} · {e['title']}" for e in evs] +
+                    [f"{cap_.emoji(e)} {e['day_label']} {e['time']} · {e['title']}" for e in evs] +
                     ([f"En nog {total - len(evs)} andere wedstrijden en sessies: het hele weekoverzicht staat op hoelaatbegint.nl (link in bio)."] if total > len(evs) else []) +
-                    ["", "#sportoptv #hoelaatbegint"])
+                    ["", cap_.tagline(evs)])
     return html, cap
 
 
@@ -229,7 +230,7 @@ def ronde(day):
             if e["day_label"] != cur:
                 cur = e["day_label"]
                 lines += ["", cur.capitalize()] if len(lines) > 2 else [cur.capitalize()]
-            lines.append(f"{e['time'] or 'tijd volgt'} · {e['title']}")
+            lines.append(f"⚽ {e['time'] or 'tijd volgt'} · {e['title']}")
         lines += ["", "Alle wedstrijden live op ESPN. Alle tijden in Nederlandse tijd; per wedstrijd een countdown via de link in bio.", "",
                   "#eredivisie #voetbal #espn #speelronde" + str(n) + " #hoelaatbegint"]
         return f"eredivisie-speelronde-{n}", html, "\n".join(lines)
@@ -271,8 +272,8 @@ def toernooien(day):
         html = page(kicker or build.d_label(day), title, rows(short, True), list_top=top,
                     foot_left=build.range_label(block[0]["day"], block[-1]["day"]) if block[0]["day"] != block[-1]["day"] else build.d_label(day))
         lines = [f"{name_t}: het programma{' van het weekend' if block[-1]['day'] != day else ''}.", ""]
-        lines += [f"{e['day_label']} {e['time']} · {label(e)}" + (f" ({e['tv']})" if e.get("tv") else "") for e in block]
-        lines += ["", "Alle tijden in Nederlandse tijd. Countdown en agenda-knop via de link in bio.", "", TAGS.get(block[0]["sport"], "") + " #hoelaatbegint"]
+        lines += [f"{cap_.emoji(e)} {e['day_label']} {e['time']} · {label(e)}" + (f" ({e['tv']})" if e.get("tv") else "") for e in block]
+        lines += ["", "Alle tijden in Nederlandse tijd. Countdown en agenda-knop via de link in bio.", "", cap_.tagline(block, "#hoelaatbegint")]
         out.append((f"toernooi-{slug}-{day.isoformat()}", html, "\n".join(lines), block[0]["sport"], block[0]["dt"]))
     return out
 
