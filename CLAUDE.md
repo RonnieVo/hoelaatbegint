@@ -63,3 +63,8 @@ Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhou
 
 ## Google-favorieten (voorkeursbronnen)
 - 2-12-2026: hoelaatbegint.nl geeft nog 'Geen resultaten' op google.com/preferences/favorites?q=hoelaatbegint.nl (site te nieuw). Bij elke volgende klus van na half december opnieuw kijken. Zodra hij er staat: alleen de deeplink (geen Google-script, snelheidsregel) in de footer en als tweede knop in de Instagram-pop-up, met de tekst 'Zet ons als favoriet in Google'.
+
+## Titelwijzigingen op data (2-12-2026, evalueren rond 16-12 met nieuwe GSC-export)
+- Op basis van keywords.json + GSC 26-11/1-12: ajax/feyenoord/psv-titel begint met "programma" (49,5k vs speelschema 12,1k); EK handbal vrouwen "programma en tijden"; schaatsen "Schaatsen programma en op tv" (14,8k); formule-1 begint met "F1 tijden" (246k).
+- Wedstrijden >21 dagen vooruit: titel "Wanneer is X? <datum>" + FAQ (GSC: "nederland portugal wanneer/datum").
+- Grootste gat volgens zoekvolume: "darts uitslagen" (33k, piek 90k) en "wk darts schema" piek in december; uitslagen bewust uitgesteld door Ronald.
