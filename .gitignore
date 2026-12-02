@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 data/changed.json
 .DS_Store
+social/.reelframes*

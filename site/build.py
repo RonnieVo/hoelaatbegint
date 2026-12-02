@@ -1380,14 +1380,15 @@ def main():
         src = ROOT / "social" / sub
         if src.exists():
             (soc / sub).mkdir(parents=True, exist_ok=True)
-            for f in src.glob("*.jpg"):
+            for f in list(src.glob("*.jpg")) + list(src.glob("*.mp4")):
                 shutil.copy(f, soc / sub / f.name)
     def _when(f):
         ts = f.with_suffix(".ts")
         return int(ts.read_text()) if ts.exists() else int(f.stat().st_mtime)
     now_ts = int(datetime.now(UTC).timestamp())
     # Alleen posts waarvan het geplande tijdstip voorbij is: zo spreidt Zapier ze over de dag (update.yml bouwt elke 15 min)
-    posts = sorted((f for f in (ROOT / "social" / "posts").glob("*.jpg") if _when(f) <= now_ts), key=_when, reverse=True)[:10] \
+    _pp = ROOT / "social" / "posts"
+    posts = sorted((f for f in (list(_pp.glob("*.jpg")) + list(_pp.glob("*.mp4"))) if _when(f) <= now_ts), key=_when, reverse=True)[:10] \
         if (ROOT / "social" / "posts").exists() else []
     items = []
     for f in posts:
@@ -1396,7 +1397,7 @@ def main():
         url = f"https://hoelaatbegint.pages.dev/social/posts/{f.name}"
         items.append(f"<item><title>{xesc(f.stem)}</title><link>{url}</link><guid isPermaLink=\"false\">{xesc(f.stem)}</guid>"
                      f"<pubDate>{format_datetime(when)}</pubDate><description>{xesc(cap)}</description>"
-                     f"<enclosure url=\"{url}\" type=\"image/jpeg\" length=\"{f.stat().st_size}\"/></item>")
+                     f"<enclosure url=\"{url}\" type=\"{'video/mp4' if f.suffix == '.mp4' else 'image/jpeg'}\" length=\"{f.stat().st_size}\"/></item>")
     soc.mkdir(exist_ok=True)
     (soc / "feed.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>hoelaatbegint Instagram</title>'
                                   f'<link>{BASE}</link><description>Instagram-posts van hoelaatbegint.nl</description>{"".join(items)}</channel></rss>', encoding="utf-8")

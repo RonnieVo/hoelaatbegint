@@ -68,3 +68,9 @@ Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhou
 - Op basis van keywords.json + GSC 26-11/1-12: ajax/feyenoord/psv-titel begint met "programma" (49,5k vs speelschema 12,1k); EK handbal vrouwen "programma en tijden"; schaatsen "Schaatsen programma en op tv" (14,8k); formule-1 begint met "F1 tijden" (246k).
 - Wedstrijden >21 dagen vooruit: titel "Wanneer is X? <datum>" + FAQ (GSC: "nederland portugal wanneer/datum").
 - WK-darts-uitslagen (2-12, akkoord Ronald): AI-taak wk-darts vult bij gespeelde wedstrijden result (titelvolgorde) + winner; kijkt ook 2 dagen terug. Spelerspagina toont lede (won/uitgeschakeld), blok #uitslagen en FAQ "Heeft X gewonnen?"; /wk-darts/#nederlanders toont status; wedstrijdpagina toont uitslag. Alleen darts. Geen extra AI-runs (zelfde dagelijkse controle). Bron nooit een goksite.
+
+## Reels (2-12-2026, ontwerp B gekozen door Ronald)
+- social/reel.py: 1080x1920 MP4, 12 s, ontwerp B (draaiend stopwatch-logo, lijst met oranje sporticonen, tikkende countdown naar de eerste start, eindbeeld "Link in bio"). Frames via Playwright, ffmpeg erbij.
+- Muziek: social/music.py, zelf gesynthetiseerd (stijlen stadion/spanning/zomer/hiphop), dus rechtenvrij. GEEN bestaande/virale nummers (auteursrecht; IG muteert/blokkeert). Ronald vroeg om "Erewhon" (FIENDS, 2025): kan alleen handmatig in de IG-app; "hiphop"-stijl is de eigen variant in die sfeer.
+- Alleen op grote dagen (big_day: Oranje/Leeuwinnen, handbal, F1, vechtsport, darts in dec/jan, of >=4 items). daily-post.yml: `reel.py auto` -> social/posts/reel-<datum>.mp4 + .txt + .ts (11:00 NL, of direct bij een vroege start).
+- Feed: build.py neemt ook *.mp4 op (enclosure video/mp4). Zapier-workflow (versie 2-12) post .mp4 als reel (publish_video), .jpg als foto.
