@@ -1,7 +1,7 @@
 """Extra reel-soorten naast de dagreel (wens Ronald 2-12-2026, doel: bereik).
 
 Soorten:
-  wedstrijd  – één grote wedstrijd: teams, aftrap, zender, gratis/betaald, tikkende countdown
+  wedstrijd  – één grote wedstrijd: teams, aftrap, zender, gratis/betaald, vaste aftraptijd (geen countdown: reels worden uren later nog bekeken)
   darts      – WK darts: de Nederlanders van vandaag + teller "nog X van 18 over"
   f1         – F1-weekend: alle sessies in Nederlandse tijd
   kijk       – "Zo kijk je ..." uitleg uit data/kijkgidsen.json (bewaar-reel)
@@ -157,8 +157,7 @@ def wedstrijd(e, ref, out):
 <div class=rows style="top:1040px;text-align:center">
 <div data-in=0.6><span class=pill style="font-size:120px;border:none;background:#FF6A13;color:#0F1A2B">{e['dt']:%H:%M}</span></div>
 <div data-in=1.1 style="margin-top:46px;font:700 54px I">{EMOJI.get(e['sport'], '')and f"<span style='font-family:E;color:#FF6A13'>{EMOJI.get(e['sport'])}</span> "}{escape(tv)}</div>
-{f'<div data-in=1.5 style="margin-top:20px;font:500 42px I;color:#C9D1DD">{escape(fl)}</div>' if fl else ''}
-<div data-in=2.2 style="margin-top:60px"><div style="font:700 36px B;letter-spacing:6px;color:#FF6A13">AFTRAP OVER</div><div class=cd id=cd></div></div></div>
+{f'<div data-in=1.5 style="margin-top:20px;font:500 42px I;color:#C9D1DD">{escape(fl)}</div>' if fl else ''}</div>
 {endcard('Countdown en agenda-knop<br>voor elke wedstrijd')}"""
     secs = int((e["dt"] - ref).total_seconds())
     music_style = "oranje" if e["sport"] in ("voetbal", "leeuwinnen") else ("stadion" if e["sport"] in ("clubs", "handbal") else "spanning")
@@ -199,8 +198,7 @@ def f1(events, gp, out, ref):
     race = events[-1]
     secs = int((race["dt"] - ref).total_seconds())
     body = f"""<div class=hook><div class=kick>Formule 1 · Nederlandse tijd</div><div class=h1 style="font-size:{120 if len(gp) > 16 else 140}px">{escape(gp)}</div></div>
-<div class=rows style="top:800px">{items}
-<div data-in=2.2 style="margin-top:40px;text-align:center"><div style="font:700 36px B;letter-spacing:6px;color:#FF6A13">LICHTEN UIT OVER</div><div class=cd id=cd></div></div></div>
+<div class=rows style="top:800px">{items}</div>
 {endcard('Alle F1-tijden en<br>de kalender 2027')}"""
     render(page(body, dur, secs), dur, out, "vice", secs)
     cap = (f"🏎️ {gp}: alle tijden in Nederlandse tijd\n\n" +

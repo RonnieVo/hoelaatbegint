@@ -1,4 +1,4 @@
-"""Instagram-reel (1080x1920 MP4) met de sport van vandaag, in de huisstijl, met tikkende countdown en eigen muziek.
+"""Instagram-reel (1080x1920 MP4) met de sport van vandaag, in de huisstijl, met de vaste starttijd van de eerste wedstrijd en eigen muziek (geen countdown: de reel wordt uren later nog bekeken).
 
 Frame voor frame gerenderd met Playwright (deterministisch) en met ffmpeg samengevoegd.
 Muziek: social/music.py (zelf gesynthetiseerd, dus rechtenvrij).
@@ -128,7 +128,7 @@ h1{font:800 150px/.92 B;text-transform:uppercase;margin-top:10px}.date{font:500 
 .end{background:#FF6A13;color:#0F1A2B}.end .wm span{color:#fff}.end .cta{background:#0F1A2B;color:#fff}"""
         top = f"<div class=top><div class=logo>{LOGO}</div><div class=wm>hoelaatbegint<span>.nl</span></div></div>"
         head = f"<div class=head><div class=kick>Sport met Nederlanders</div><h1>Vandaag<br>op tv</h1><div class=date>{label}</div></div>"
-        clock = f"<div class=clock><div class=cdl>Eerste start<br>{first[0]:%H:%M}</div><div class=cd id=cd></div></div>"
+        clock = f"<div class=clock><div class=cdl>Eerste start</div><div class=cd id=cd>{first[0]:%H:%M}</div></div>"
     elif variant == "B":  # Stopwatch: groot draaiend logo als intro, daarna lijst en countdown-pil
         css = """body{background:radial-gradient(1200px 900px at 50% 0%,#1F3354,#0F1A2B 70%);color:#fff}
 .big{position:absolute;left:50%;top:150px;width:300px;height:300px;margin-left:-150px}
@@ -142,7 +142,7 @@ h1{font:800 120px/.95 B;text-transform:uppercase;margin-top:18px}.date{font:500 
 body.compact .big{width:220px;height:220px;margin-left:-110px;top:120px} body.compact .head{top:370px} body.compact .list{top:690px!important}"""
         top = f"<div class='big logo'>{LOGO.replace('<line x1=\"32\" y1=\"36\" x2=\"32\" y2=\"22\"', '<line id=hand x1=\"32\" y1=\"36\" x2=\"32\" y2=\"22\"', 1)}</div>"
         head = f"<div class=head><div class=wm>hoelaatbegint<span>.nl</span></div><h1>Vandaag op tv</h1><div class=date>{label}</div></div>"
-        clock = f"<div class=clock><div class=cdl>Eerste start over</div><div class=cd id=cd></div></div>"
+        clock = f"<div class=clock><div class=cdl>Eerste start</div><div class=cd id=cd>{rows[0][0]:%H:%M}</div></div>"
     else:  # C: Oranje: volledig oranje achtergrond, navy kaarten, merknaam groot
         css = """body{background:#FF6A13;color:#0F1A2B}
 .stripe{position:absolute;right:-220px;top:-120px;width:760px;height:2400px;background:#ff7f33;transform:rotate(18deg)}
@@ -155,7 +155,7 @@ h1{font:800 168px/.9 B;text-transform:uppercase;margin-top:40px;color:#0F1A2B}.d
 .end{background:#0F1A2B;color:#fff}.end .cta{background:#FF6A13;color:#0F1A2B}"""
         top = "<div class=stripe></div>"
         head = f"<div class=head><div class=top><div class=logo>{LOGO}</div><div class=wm>hoelaatbegint<span>.nl</span></div></div><h1>Vandaag<br>op tv</h1><div class=date>{label}</div></div>"
-        clock = f"<div class=clock><div class=cdl>Eerste start<br>{first[0]:%H:%M}</div><div class=cd id=cd></div></div>"
+        clock = f"<div class=clock><div class=cdl>Eerste start</div><div class=cd id=cd>{first[0]:%H:%M}</div></div>"
     return f"""<!doctype html><html><head><meta charset=utf-8><style>{common}{css}</style></head><body class="{'compact' if len(shown) >= 4 else ''}">
 {top}{head}<div class=list>{items}{more}{clock}</div>
 <div class=end><div class=logo>{LOGO}</div><div class=wm>hoelaatbegint<span>.nl</span></div><p>Countdown, zender en<br>agenda-knop per wedstrijd</p><div class=cta>Link in bio</div></div>
@@ -170,7 +170,6 @@ window.frame=function(t){{
   document.querySelectorAll('[data-i]').forEach(el=>{{const s=1.0+0.4*+el.dataset.i; const b=ease((t-s)/0.6);
     el.style.opacity=b; el.style.transform=`translateX(${{(1-b)*140}}px)`;}});
   const c=document.querySelector('.clock'); const k=ease((t-3.2)/0.6); c.style.opacity=k;
-  const left=Math.max(0,Math.round(T0-t)); document.getElementById('cd').textContent=pad(Math.floor(left/3600))+':'+pad(Math.floor(left%3600/60))+':'+pad(left%60);
   const hand=document.getElementById('hand'); if(hand) hand.style.transform=`rotate(${{t*360/2.5}}deg)`;
   const e=document.querySelector('.end'); const z=ease((t-{DUR - 2.8})/0.5);
   e.style.opacity=z; e.querySelector('.cta').style.transform=`scale(${{0.9+0.1*ease((t-{DUR - 2.3})/0.4)}})`;
