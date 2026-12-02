@@ -5,7 +5,7 @@ Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhou
 - GitHub-crons zijn onbetrouwbaar (1-2 dec: update.yml draaide maar ~2x per dag, dagpost viel 2x uit). Daarom crons op scheve minuten (7,22,37,52 / 3,19,43), dagpost post alleen tussen 07:00-09:59 NL en nooit dubbel, en update.yml start daily-post.yml zelf als er om 07:15 NL nog geen daily-<datum> is.
 - Alles is automatisch: `.github/workflows/update.yml` (elke 15 min), `daily-post.yml` (Instagram 07:00 NL), `weekly.yml` (maandag).
 - Data: `data/events.json` wordt door `pipeline/run.py` bijgehouden. Startdata stond in `data/seed.py` (stand 25-11-2026); draai seed.py NIET opnieuw zonder reden, het overschrijft de bijgehouden data.
-- Teksten per toernooi/club: `data/tournaments.json`. Zenders: `data/broadcasters.json`.
+- Teksten per toernooi/club: `data/tournaments.json`. Sinds 2-12 hebben alle 18 Eredivisieclubs een pagina (data komt gratis uit football-data/API-Football; geen AI-kosten). Zenders: `data/broadcasters.json`.
 - Site: `python site/build.py` -> `dist/` (Cloudflare Pages-project `hoelaatbegint`).
 - Zuinige teststand: AI-controle 1x per dag per actief toernooi (`pipeline/sources/ai_verify.py`), AI-captions en AI-inleidingen uit, Clubdata via football-data.org (gratis: Eredivisie + Champions League, secret FOOTBALL_DATA_KEY); Europa/Conference League en beker via de AI-controle. API-Football gratis laag geeft geen actuele seizoenen (alleen 2022–2024) en wordt overgeslagen; Pro-plan ($19/maand) zou het oplossen. Maandlimiet Anthropic ~€30.
 - Geen gokreclame of odds op de site (Ksa-leidraad 18 maart 2026).

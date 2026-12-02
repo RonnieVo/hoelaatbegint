@@ -845,13 +845,18 @@ def main():
             txt = slugify(e["title"] + " " + " ".join(e.get("participants", [])))
             e["clubs"] = sorted(set(e.get("clubs", [])) | {f for f in FIGHTERS if f in txt})
     CLUB_TOKENS = {"ajax": ("ajax",), "feyenoord": ("feyenoord",), "psv": ("psv",), "az": ("az",), "fc-utrecht": ("utrecht",), "fc-twente": ("twente",),
-                  "sc-heerenveen": ("heerenveen",), "fc-groningen": ("groningen",), "nec": ("nec",), "go-ahead-eagles": ("eagles",)}
+                  "sc-heerenveen": ("heerenveen",), "fc-groningen": ("groningen",), "nec": ("nec",), "go-ahead-eagles": ("eagles",),
+                  "ado-den-haag": ("ado",), "sc-cambuur": ("cambuur",), "excelsior": ("excelsior",), "fortuna-sittard": ("fortuna",),
+                  "pec-zwolle": ("pec",), "sparta-rotterdam": ("sparta",), "telstar": ("telstar",), "willem-ii": ("willem",)}
     for e in events_raw:  # clubwedstrijden aan de juiste clubpagina('s) koppelen
         if e["sport"] == "clubs":
             toks = set(slugify(e["title"] + " " + " ".join(e.get("participants", []))).split("-"))
             if "jong" in toks:  # Jong Ajax/Jong PSV e.d. horen niet op de clubpagina
                 toks = set()
-            e["clubs"] = sorted(set(e.get("clubs", [])) | {c for c, ts in CLUB_TOKENS.items() if any(x in toks for x in ts)})
+            hit = {c for c, ts in CLUB_TOKENS.items() if any(x in toks for x in ts)}
+            if "excelsior" in hit and toks & {"31", "maassluis"}:  # amateurclubs Excelsior '31 / Maassluis zijn niet Excelsior Rotterdam
+                hit.discard("excelsior")
+            e["clubs"] = sorted(set(e.get("clubs", [])) | hit)
     events = sorted((prep(e, broadcasters, now) for e in events_raw), key=lambda e: (e["dt"], e["id"]))
     upcoming_all = [e for e in events if e["upcoming"]]
     upcoming = [e for e in upcoming_all if e["nl"]]  # home/vandaag: alleen sport met Nederlanders

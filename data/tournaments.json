@@ -966,6 +966,38 @@
    [
     "Go Ahead Eagles",
     "go-ahead-eagles"
+   ],
+   [
+    "ADO Den Haag",
+    "ado-den-haag"
+   ],
+   [
+    "SC Cambuur",
+    "sc-cambuur"
+   ],
+   [
+    "Excelsior",
+    "excelsior"
+   ],
+   [
+    "Fortuna Sittard",
+    "fortuna-sittard"
+   ],
+   [
+    "PEC Zwolle",
+    "pec-zwolle"
+   ],
+   [
+    "Sparta Rotterdam",
+    "sparta-rotterdam"
+   ],
+   [
+    "Telstar",
+    "telstar"
+   ],
+   [
+    "Willem II",
+    "willem-ii"
    ]
   ]
  },
@@ -2102,6 +2134,566 @@
    [
     "Kan ik het programma van Go Ahead Eagles in mijn agenda zetten?",
     "Ja. Abonneer je op de agenda van Go Ahead Eagles op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "ado-den-haag": {
+  "sport": "clubs",
+  "slug": "ado-den-haag",
+  "name": "ADO Den Haag",
+  "h1": "Hoe laat speelt ADO Den Haag?",
+  "title": "ADO Den Haag programma en speelschema: hoe laat speelt ADO Den Haag?",
+  "description": "Het speelschema van ADO Den Haag: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>ADO Den Haag</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "ADO Den Haag"
+   ],
+   [
+    "Stad",
+    "Den Haag"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van ADO Den Haag wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt ADO Den Haag vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van ADO Den Haag staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is ADO Den Haag te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van ADO Den Haag in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van ADO Den Haag op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "sc-cambuur": {
+  "sport": "clubs",
+  "slug": "sc-cambuur",
+  "name": "SC Cambuur",
+  "h1": "Hoe laat speelt SC Cambuur?",
+  "title": "SC Cambuur programma en speelschema: hoe laat speelt SC Cambuur?",
+  "description": "Het speelschema van SC Cambuur: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>SC Cambuur</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "SC Cambuur"
+   ],
+   [
+    "Stad",
+    "Leeuwarden"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van SC Cambuur wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt SC Cambuur vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van SC Cambuur staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is SC Cambuur te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van SC Cambuur in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van SC Cambuur op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "excelsior": {
+  "sport": "clubs",
+  "slug": "excelsior",
+  "name": "Excelsior",
+  "h1": "Hoe laat speelt Excelsior?",
+  "title": "Excelsior programma en speelschema: hoe laat speelt Excelsior?",
+  "description": "Het speelschema van Excelsior: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>Excelsior</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "Excelsior"
+   ],
+   [
+    "Stad",
+    "Rotterdam"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van Excelsior wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt Excelsior vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van Excelsior staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is Excelsior te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van Excelsior in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van Excelsior op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "fortuna-sittard": {
+  "sport": "clubs",
+  "slug": "fortuna-sittard",
+  "name": "Fortuna Sittard",
+  "h1": "Hoe laat speelt Fortuna Sittard?",
+  "title": "Fortuna Sittard programma en speelschema: hoe laat speelt Fortuna Sittard?",
+  "description": "Het speelschema van Fortuna Sittard: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>Fortuna Sittard</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "Fortuna Sittard"
+   ],
+   [
+    "Stad",
+    "Sittard"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van Fortuna Sittard wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt Fortuna Sittard vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van Fortuna Sittard staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is Fortuna Sittard te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van Fortuna Sittard in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van Fortuna Sittard op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "pec-zwolle": {
+  "sport": "clubs",
+  "slug": "pec-zwolle",
+  "name": "PEC Zwolle",
+  "h1": "Hoe laat speelt PEC Zwolle?",
+  "title": "PEC Zwolle programma en speelschema: hoe laat speelt PEC Zwolle?",
+  "description": "Het speelschema van PEC Zwolle: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>PEC Zwolle</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "PEC Zwolle"
+   ],
+   [
+    "Stad",
+    "Zwolle"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van PEC Zwolle wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt PEC Zwolle vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van PEC Zwolle staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is PEC Zwolle te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van PEC Zwolle in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van PEC Zwolle op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "sparta-rotterdam": {
+  "sport": "clubs",
+  "slug": "sparta-rotterdam",
+  "name": "Sparta Rotterdam",
+  "h1": "Hoe laat speelt Sparta Rotterdam?",
+  "title": "Sparta Rotterdam programma en speelschema: hoe laat speelt Sparta Rotterdam?",
+  "description": "Het speelschema van Sparta Rotterdam: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>Sparta Rotterdam</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "Sparta Rotterdam"
+   ],
+   [
+    "Stad",
+    "Rotterdam"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van Sparta Rotterdam wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt Sparta Rotterdam vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van Sparta Rotterdam staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is Sparta Rotterdam te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van Sparta Rotterdam in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van Sparta Rotterdam op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "telstar": {
+  "sport": "clubs",
+  "slug": "telstar",
+  "name": "Telstar",
+  "h1": "Hoe laat speelt Telstar?",
+  "title": "Telstar programma en speelschema: hoe laat speelt Telstar?",
+  "description": "Het speelschema van Telstar: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>Telstar</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "Telstar"
+   ],
+   [
+    "Stad",
+    "Velsen-Zuid"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van Telstar wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt Telstar vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van Telstar staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is Telstar te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van Telstar in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van Telstar op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
+   ]
+  ],
+  "sources": [
+   [
+    "Eredivisie-programma en zenders (Ziggo)",
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/programma"
+   ],
+   [
+    "Live voetbal op tv: zenders (VI)",
+    "https://www.vi.nl/nieuws/overzicht-van-al-het-live-voetbal-op-tv-kijk-hier-naar-competities-en-interlands"
+   ]
+  ],
+  "related": [
+   [
+    "Eredivisie programma",
+    "/eredivisie/"
+   ],
+   [
+    "KNVB Beker",
+    "/knvb-beker/"
+   ],
+   [
+    "Voetbal op tv",
+    "/voetbal/op-tv/"
+   ]
+  ]
+ },
+ "willem-ii": {
+  "sport": "clubs",
+  "slug": "willem-ii",
+  "name": "Willem II",
+  "h1": "Hoe laat speelt Willem II?",
+  "title": "Willem II programma en speelschema: hoe laat speelt Willem II?",
+  "description": "Het speelschema van Willem II: alle wedstrijden in de Eredivisie, de beker en Europa, met aanvangstijd in Nederlandse tijd, zender en countdown. Automatisch bijgewerkt.",
+  "answer": "Hieronder staat de eerstvolgende wedstrijd van <strong>Willem II</strong>, met aanvangstijd in Nederlandse tijd en de zender. Eredivisiewedstrijden zijn live op <strong>ESPN</strong>, Europese wedstrijden op <strong>Ziggo Sport</strong>.",
+  "facts": [
+   [
+    "Club",
+    "Willem II"
+   ],
+   [
+    "Stad",
+    "Tilburg"
+   ],
+   [
+    "Eredivisie op tv",
+    "ESPN (ESPN 1 t/m 4)"
+   ],
+   [
+    "Europees voetbal op tv",
+    "Ziggo Sport"
+   ],
+   [
+    "Bijgewerkt",
+    "Elke 2 uur, automatisch"
+   ]
+  ],
+  "intro": "Het programma van Willem II wordt automatisch opgehaald, inclusief verplaatste wedstrijden en nieuwe Europese of bekerduels. Zodra de KNVB of UEFA een aanvangstijd vastlegt, staat die hier.",
+  "faq": [
+   [
+    "Hoe laat speelt Willem II vandaag?",
+    "De aanvangstijd van de eerstvolgende wedstrijd van Willem II staat bovenaan deze pagina, in Nederlandse tijd."
+   ],
+   [
+    "Op welke zender is Willem II te zien?",
+    "Eredivisiewedstrijden zijn live op ESPN. Europese wedstrijden van Nederlandse clubs zendt Ziggo Sport uit. Bekerwedstrijden zijn meestal op ESPN."
+   ],
+   [
+    "Kan ik het programma van Willem II in mijn agenda zetten?",
+    "Ja. Abonneer je op de agenda van Willem II op deze pagina; nieuwe en verplaatste wedstrijden komen er automatisch in."
    ]
   ],
   "sources": [
