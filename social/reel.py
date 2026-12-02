@@ -207,15 +207,12 @@ def make(variant, day, rows, out, ref=None, style="stadion"):
 
 
 def auto(day):
-    """Voor daily-post.yml: maakt bij een grote dag social/posts/reel-<datum>.mp4 + .txt + .ts (11:00 NL)."""
+    """Voor daily-post.yml: maakt elke dag social/posts/reel-<datum>.mp4 + .txt + .ts (20 min na de dagpost)."""
     rows = today_rows(day)
-    if not rows or not big_day(day, rows):
-        print("geen reel vandaag (geen grote sportdag)")
+    if not rows:
+        print("geen reel vandaag (niets met een tijd)")
         return None
-    at = datetime.combine(day, datetime.min.time(), NL).replace(hour=11)
-    first = rows[0][0]
-    if first - at < timedelta(minutes=90):  # vroeg begin: reel direct na de dagpost
-        at = datetime.now(NL)
+    at = datetime.now(NL) + timedelta(minutes=20)  # elke dag, kort na de dagpost (wens Ronald 2-12)
     posts = ROOT / "social" / "posts"
     out = make("B", day, rows, posts / f"reel-{day}.mp4", at, style_for(day))
     out.with_suffix(".txt").write_text(caption(day, rows), encoding="utf-8")

@@ -72,5 +72,5 @@ Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhou
 ## Reels (2-12-2026, ontwerp B gekozen door Ronald)
 - social/reel.py: 1080x1920 MP4, 12 s, ontwerp B (draaiend stopwatch-logo, lijst met oranje sporticonen, tikkende countdown naar de eerste start, eindbeeld "Link in bio"). Frames via Playwright, ffmpeg erbij.
 - Muziek: social/music.py, zelf gesynthetiseerd (stijlen stadion/spanning/zomer/hiphop), dus rechtenvrij. GEEN bestaande/virale nummers (auteursrecht; IG muteert/blokkeert). Ronald vroeg om "Erewhon" (FIENDS, 2025): kan alleen handmatig in de IG-app; "hiphop"-stijl is de eigen variant in die sfeer.
-- Alleen op grote dagen (big_day: Oranje/Leeuwinnen, handbal, F1, vechtsport, darts in dec/jan, of >=4 items). daily-post.yml: `reel.py auto` -> social/posts/reel-<datum>.mp4 + .txt + .ts (11:00 NL, of direct bij een vroege start).
+- Elke dag met minstens één wedstrijd met tijd (wens Ronald 2-12), 20 min na de dagpost. daily-post.yml: `reel.py auto` -> social/posts/reel-<datum>.mp4 + .txt + .ts. Eerste reel: woensdag 2-12 rond 12:00 met de hand.
 - Feed: build.py neemt ook *.mp4 op (enclosure video/mp4). Zapier-workflow (versie 2-12) post .mp4 als reel (publish_video), .jpg als foto.
