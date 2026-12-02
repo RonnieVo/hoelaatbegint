@@ -64,6 +64,7 @@ jobs:
           git config user.name "hoelaatbegint-bot"; git config user.email "bot@hoelaatbegint.nl"
           git add social/posts social/thumbs
           git commit -m "Instagram-post ${{ steps.plan.outputs.name }}" || echo "niets nieuws"
+          git checkout -- data/lastmod.json 2>/dev/null || true   # anders botst de autostash met de update-run (2 dec: build crashte op conflicttekens)
           for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break; sleep 5; done
           python site/build.py
 
