@@ -78,3 +78,11 @@ Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhou
 - Retentie/bereik: tekst vanaf frame 0, snelle wissels, voortgangsbalk, naadloze loop (laatste 0,35 s terug naar begin), captions met vraag of 'bewaar/tag' en 5-7 hashtags.
 - Captions (2-12, wens Ronald): elke regel begint met een sport-emoji (⚽ 🎯 🏎️ ⛸️ 🦁 🤾 🥊 …) en hashtags komen uit social/captions.py op COMPETITIE (toernooi/ronde: #knvbbeker, #championsleague, #conferenceleague, #eredivisie, #wkdarts …), niet op sport. Les: de dagreel van 2-12 had #eredivisie bij bekerduels (Ronald heeft het in de app aangepast). Gebruikt in render.py, reel.py en reels_extra.py.
 - 2-12: Sint-Truiden – Ajax stond als sport 'voetbal' (= Oranje) -> clubs; ai_verify zet bij de taak 'clubs' nu altijd sport clubs.
+
+## TikTok (sinds 2-12-2026, via Buffer-API, gratis plan)
+- Account @hoelaatbegint is een PERSOONLIJK account (de app bood alleen 'geverifieerd zakelijk' met KvK-certificaat; niet nodig voor Buffer, en persoonlijk houdt de volledige muziekbibliotheek). Klikbare bio-link pas bij 1.000 volgers; tot die tijd 'hoelaatbegint.nl' als tekst.
+- Buffer gekoppeld door Ronald; secret BUFFER_API_KEY. TikTok-kanaal id 6b10043e8541f09ecb1b2eef.
+- social/buffer.py: `run` in update.yml (na deploy, niet bij push) plant elke reel (*.mp4) die binnen 6 uur aan de beurt is in op de .ts-tijd (= Instagram-tijd; als die al voorbij is over 5 min, max 3 uur te laat). Video-URL = pages.dev/social/posts/…; pas inplannen als HEAD 200 video/* geeft. Status in data/buffer_state.json (niets dubbel). Caption via tiktok_caption(): 'link in bio' -> 'hoelaatbegint.nl', + #sporttok #sportoptv.
+- Handmatig testen: Actions › "Buffer test (TikTok)" (buffer.yml) met mode channels / draft / run. 2-12: channels en draft (reel-2026-12-02) gelukt.
+- Instagram blijft via Zapier; buffer.py raakt alleen VIDEO_SERVICES (nu alleen tiktok). Uitbreiden met youtube/facebook (Buffer gratis = 3 kanalen) kan door ze in Buffer te koppelen, aan VIDEO_SERVICES toe te voegen en eerst met draft te testen (YouTube heeft mogelijk een titel in metadata nodig).
+- Free plan: max 10 ingeplande posts per kanaal, 3.000 API-verzoeken/maand (wij ~300).
