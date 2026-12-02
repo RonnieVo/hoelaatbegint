@@ -21,6 +21,13 @@ from pathlib import Path
 import requests
 
 from . import Skip
+try:
+    from ai_usage import log as _log
+except ImportError:
+    try:
+        from pipeline.ai_usage import log as _log
+    except ImportError:
+        from ..ai_usage import log as _log  # type: ignore
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
 INTENSIVE_HOURS = {5, 9, 13, 17, 21}  # UTC, alleen bij AI_VERIFY_MODE=intensief
@@ -90,6 +97,7 @@ def ask(task, known):
               "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES}],
               "messages": [{"role": "user", "content": prompt}]})
     r.raise_for_status()
+    _log(r.json(), 'controle')
     text = "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
     return parse_array(text)
 

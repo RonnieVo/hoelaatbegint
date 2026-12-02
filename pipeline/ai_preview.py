@@ -12,6 +12,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
+try:
+    from ai_usage import log as _log
+except ImportError:
+    try:
+        from pipeline.ai_usage import log as _log
+    except ImportError:
+        from ..ai_usage import log as _log  # type: ignore
 
 ROOT = Path(__file__).resolve().parent.parent
 EVENTS = ROOT / "data" / "events.json"
@@ -48,6 +55,7 @@ def ask(key, e):
               "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 3}],
               "messages": [{"role": "user", "content": prompt}]})
     r.raise_for_status()
+    _log(r.json(), 'voorbeschouwing')
     text = "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
     m = re.search(r"\{[\s\S]*\}", text)
     return json.loads(m.group(0)) if m else {}
