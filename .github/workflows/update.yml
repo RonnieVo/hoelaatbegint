@@ -2,7 +2,7 @@ name: Data bijwerken en site publiceren
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # elke 15 minuten
+    - cron: "7,22,37,52 * * * *"   # elke 15 min, op scheve minuten: GitHub slaat :00/:15-crons bij drukte vaak over
   workflow_dispatch:
     inputs:
       indexnow_all:
@@ -72,7 +72,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           NOW=$(TZ=Europe/Amsterdam date +%H%M); DAY=$(TZ=Europe/Amsterdam date +%F)
-          if [ "$NOW" -ge "0720" ] && [ "$NOW" -lt "1100" ] && [ ! -f "social/posts/daily-$DAY.ts" ]; then
+          if [ "$NOW" -ge "0715" ] && [ "$NOW" -lt "1100" ] && [ ! -f "social/posts/daily-$DAY.ts" ]; then
             BUSY=$(gh run list -w daily-post.yml -L 3 --json status,createdAt --jq "[.[]|select(.createdAt|startswith(\"$DAY\"))|select(.status!=\"completed\")]|length")
             [ "$BUSY" = "0" ] && gh workflow run daily-post.yml -f mode=daily && echo "Dagpost alsnog gestart"
           fi

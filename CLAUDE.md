@@ -2,7 +2,7 @@
 
 Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhoudt; hij doet zelf zo min mogelijk.
 
-- Vangnet: update.yml start daily-post.yml zelf als er om 07:20 NL nog geen daily-<datum> is (GitHub sloeg op 1-12 alle 07:00-crons over).
+- GitHub-crons zijn onbetrouwbaar (1-2 dec: update.yml draaide maar ~2x per dag, dagpost viel 2x uit). Daarom crons op scheve minuten (7,22,37,52 / 3,19,43), dagpost post alleen tussen 07:00-09:59 NL en nooit dubbel, en update.yml start daily-post.yml zelf als er om 07:15 NL nog geen daily-<datum> is.
 - Alles is automatisch: `.github/workflows/update.yml` (elke 15 min), `daily-post.yml` (Instagram 07:00 NL), `weekly.yml` (maandag).
 - Data: `data/events.json` wordt door `pipeline/run.py` bijgehouden. Startdata stond in `data/seed.py` (stand 25-11-2026); draai seed.py NIET opnieuw zonder reden, het overschrijft de bijgehouden data.
 - Teksten per toernooi/club: `data/tournaments.json`. Zenders: `data/broadcasters.json`.
