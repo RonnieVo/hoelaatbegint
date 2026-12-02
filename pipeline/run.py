@@ -27,7 +27,7 @@ TRUSTED_APIS = {"jolpica", "api-football", "football-data"}  # één bron is gen
 OFFICIAL = ("eurohandball.com", "ihf.info", "pdc.tv", "uefa.com", "fifa.com", "onsoranje.nl", "knvb.nl", "eredivisie.nl",
             "fih.hockey", "knhb.nl", "knsb.nl", "isu.org", "schaatsen.nl", "uci.org", "formula1.com", "fia.com",
             "nos.nl", "ziggo.nl", "viaplay.nl", "espn.nl")
-AI_FIELDS = {"start", "date", "end_date", "time_known", "time_note", "venue", "city", "status", "result", "sources", "source", "participants"}
+AI_FIELDS = {"start", "date", "end_date", "time_known", "time_note", "venue", "city", "status", "result", "winner", "sources", "source", "participants"}
 
 
 def _slug(x):

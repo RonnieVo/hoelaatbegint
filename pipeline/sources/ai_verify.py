@@ -28,7 +28,7 @@ MAX_SEARCHES = int(os.environ.get("AI_MAX_SEARCHES", "4"))
 ROOT = Path(__file__).resolve().parents[2]
 
 TASKS = {
-    "wk-darts": "PDC WK darts 2027 (Alexandra Palace, 11 dec 2026 – 3 jan 2027). De loting is op 30 november verricht. Zodra de PDC het sessieschema heeft gepubliceerd: elke wedstrijd met een Nederlandse speler als apart item, titel 'Speler – Tegenstander' (bv. 'Gian van Veen – Fred Krueger', 'Wessel Nijman – Jamai van den Herik'), participants met de Nederlander(s), round 'Ronde 1', start = starttijd van de SESSIE (middag 13:30 of avond 20:00 NL-tijd, in UTC), tv Viaplay. Nederlanders: Van Veen, Van Gerwen, Nijman, Van den Herik, Noppert, Doets, Wattimena, Van Duijvenbode, Zonneveld, Van Barneveld, Kist, Van Schie, Van der Velde, Kuivenhoven, Veenstra, Merkx, Kosters, De Zwaan. Bronnen: pdc.tv, viaplay.nl, dartsnieuws.com.",
+    "wk-darts": "PDC WK darts 2027 (Alexandra Palace, 11 dec 2026 – 3 jan 2027). De loting is op 30 november verricht. UITSLAGEN: vul bij elke al gespeelde wedstrijd van een Nederlander 'result' (setstand in titelvolgorde, bv. '3-1') en 'winner' (volledige naam), alleen volgens pdc.tv, dartsnieuws.com of nos.nl, nooit van een goksite. Voeg na een gewonnen partij de wedstrijd in de volgende ronde toe zodra die bekend is. Zodra de PDC het sessieschema heeft gepubliceerd: elke wedstrijd met een Nederlandse speler als apart item, titel 'Speler – Tegenstander' (bv. 'Gian van Veen – Fred Krueger', 'Wessel Nijman – Jamai van den Herik'), participants met de Nederlander(s), round 'Ronde 1', start = starttijd van de SESSIE (middag 13:30 of avond 20:00 NL-tijd, in UTC), tv Viaplay. Nederlanders: Van Veen, Van Gerwen, Nijman, Van den Herik, Noppert, Doets, Wattimena, Van Duijvenbode, Zonneveld, Van Barneveld, Kist, Van Schie, Van der Velde, Kuivenhoven, Veenstra, Merkx, Kosters, De Zwaan. Bronnen: pdc.tv, viaplay.nl, dartsnieuws.com.",
     "rico-verhoeven": "Het eerstvolgende gevecht van Rico Verhoeven (boksen of kickboksen), als het officieel is aangekondigd. Geef de datum; geef 'start' alleen met de verwachte opkomsttijd van zijn gevecht in UTC als die door organisator of zender is genoemd. Titel als 'Rico Verhoeven – Deontay Wilder'. Met Nederlandse zender (broadcaster of tv_detail, bv. 'DAZN (pay-per-view)'), city, venue en participants ['Rico Verhoeven']. Niets verzinnen: geen bevestigd gevecht = geen item. Bronnen: ad.nl, telegraaf.nl, nos.nl, dazn.com, box.live.",
     "glory": "Alle Glory Kickboxing-evenementen (Collision, genummerde Glory-avonden, Glory Rivals) in de komende 75 dagen. Per avond twee items als de tijden bekend zijn: de uitzending/voorrondes en de main card, met de Nederlandse aanvangstijd en de Nederlandse zender (KIJK, Veronica, ...). Titel als 'Glory Collision 10: Kromah – Plazibat' (main event) of 'Glory Collision 10: voorrondes'. Bronnen: glorykickboxing.com, kijk.nl, talpa.com, ziggo.nl.",
     "ufc": "Alle UFC-evenementen in de komende 45 dagen: genummerde UFC-avonden (PPV) en Fight Nights. Per evenement één item met de aanvang van de MAIN CARD in Nederlandse tijd (let op: avonden in de VS vallen in de nacht van zaterdag op zondag, dan is de datum de zondag) en de Nederlandse zender (meestal HBO Max met Sport add-on, soms Eurosport 1). Titel als 'UFC 335: Oliveira – Lopes'. Zet nl=true en participants alleen als er een Nederlandse vechter op de kaart staat (bv. Reinier de Ridder). Bronnen: ufc.com, ziggo.nl/entertainment/sport/ufc, hbomax.com.",
@@ -56,7 +56,9 @@ Gebruik in tekstwaarden geen dubbele aanhalingstekens. Elk element:
  "date": "<YYYY-MM-DD als de tijd nog niet bekend is>", "end_date": "<optioneel>",
  "round": "...", "city": "...", "venue": "...", "participants": ["<Nederlandse deelnemers>"],
  "home": "...", "away": "...", "broadcaster": "viaplay|ziggo|nos|espn|hbo|kijk",
- "nl": true, "sources": ["<url>", "<url>"]}"""
+ "nl": true, "sources": ["<url>", "<url>"],
+ "result": "<ALLEEN bij een gespeelde wedstrijd met officiële uitslag: eindstand in de volgorde van de titel, bv. '3-1'>",
+ "winner": "<ALLEEN bij een gespeelde wedstrijd: volledige naam van de winnaar>"}"""
 
 
 def due(known, now):
@@ -127,6 +129,9 @@ def fetch(existing):
     for slug, task in TASKS.items():
         if slug == "pdc-toernooien":  # alle darts behalve het WK (ook toernooien met een eigen pagina)
             known = [e for e in existing if e.get("sport") == "darts" and e.get("tournament") != "wk-darts" and (e.get("end_date") or e.get("date") or e.get("start", ""))[:10] >= today]
+        elif slug == "wk-darts":  # ook de wedstrijden van de afgelopen 2 dagen: daar moet de uitslag bij
+            since = (now - timedelta(days=2)).strftime("%Y-%m-%d")
+            known = [e for e in existing if e.get("tournament") == slug and (e.get("date") or e.get("start", ""))[:10] >= since]
         else:
             known = [e for e in existing if e.get("tournament") == slug and (e.get("end_date") or e.get("date") or e.get("start", ""))[:10] >= today]
         known_t = {e["id"]: e.get("tournament") for e in known}

@@ -67,4 +67,4 @@ Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhou
 ## Titelwijzigingen op data (2-12-2026, evalueren rond 16-12 met nieuwe GSC-export)
 - Op basis van keywords.json + GSC 26-11/1-12: ajax/feyenoord/psv-titel begint met "programma" (49,5k vs speelschema 12,1k); EK handbal vrouwen "programma en tijden"; schaatsen "Schaatsen programma en op tv" (14,8k); formule-1 begint met "F1 tijden" (246k).
 - Wedstrijden >21 dagen vooruit: titel "Wanneer is X? <datum>" + FAQ (GSC: "nederland portugal wanneer/datum").
-- Grootste gat volgens zoekvolume: "darts uitslagen" (33k, piek 90k) en "wk darts schema" piek in december; uitslagen bewust uitgesteld door Ronald.
+- WK-darts-uitslagen (2-12, akkoord Ronald): AI-taak wk-darts vult bij gespeelde wedstrijden result (titelvolgorde) + winner; kijkt ook 2 dagen terug. Spelerspagina toont lede (won/uitgeschakeld), blok #uitslagen en FAQ "Heeft X gewonnen?"; /wk-darts/#nederlanders toont status; wedstrijdpagina toont uitslag. Alleen darts. Geen extra AI-runs (zelfde dagelijkse controle). Bron nooit een goksite.

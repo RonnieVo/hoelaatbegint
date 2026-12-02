@@ -606,7 +606,7 @@ TOURNAMENT = MACROS + r"""
 <ol class="scenario">{% for a, b in t.scenario %}<li><b>{{ a }}</b>{{ b }}</li>{% endfor %}</ol>
 <p class="note">{{ t.scenario_note }}</p></div></section>{% endif %}
 {% if t.players %}<section id="nederlanders"><div class="wrap"><h2>{{ t.players_title }}</h2>
-<div class="players">{% for p, how in t.players %}{% set d = (t.draw or {}).get(p) %}<a href="/darts/{{ slug(p) }}/"><b>{{ p }}{% if d and d.seed %} ({{ d.seed }}){% endif %}</b><span>{% if d %}tegen {{ d.opp }}{% else %}{{ how }}{% endif %}</span></a>{% endfor %}</div>
+<div class="players">{% for p, how in t.players %}{% set d = (t.draw or {}).get(p) %}<a href="/darts/{{ slug(p) }}/"><b>{{ p }}{% if d and d.seed %} ({{ d.seed }}){% endif %}</b><span>{% if pstatus and pstatus.get(p) %}{{ pstatus[p] }}{% elif d %}tegen {{ d.opp }}{% else %}{{ how }}{% endif %}</span></a>{% endfor %}</div>
 <p class="note">{{ t.players_note }}</p></div></section>{% endif %}
 {% if related %}<section><div class="wrap"><h2>Ook handig</h2><p>{% for n, u in related %}<a class="btn" href="{{ u }}" style="margin:0 8px 8px 0">{{ n }}</a>{% endfor %}</p></div></section>{% endif %}
 {{ faqblock(t.faq) }}
@@ -617,10 +617,12 @@ PLAYER = MACROS + r"""
 <section class="hero"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> › <a href="/wk-darts/">WK darts</a> › {{ p }}</div>
 <h1>Hoe laat speelt {{ p }}?</h1>
-<p class="lede">{% if mine %}{{ p }} speelt zijn volgende WK-wedstrijd op <strong>{{ mine[0].day_label }}{% if mine[0].time %} om {{ mine[0].time }}{% endif %}</strong>.{% elif d %}{{ p }} speelt in de eerste ronde van het WK darts tegen <strong>{{ d.opp }}</strong>{% if d.r2 %}; bij winst wacht in ronde 2 {{ d.r2 }}{% endif %}. Op welke dag en hoe laat, maakt de PDC binnenkort bekend in het speelschema per sessie; dan staat het hier meteen, met countdown. Ronde 1 wordt gespeeld van 11 tot en met 19 december.{% else %}{{ p }} staat op de deelnemerslijst van het <strong>WK darts 2027</strong> (11 december – 3 januari, Alexandra Palace). Tegen wie en hoe laat hij zijn eerste wedstrijd speelt, wordt bepaald bij de <strong>loting op maandag 30 november</strong>; daarna staat het hier automatisch.{% endif %}</p>
+<p class="lede">{% if out %}{{ p }} is <strong>uitgeschakeld</strong> op het WK darts: hij verloor {% if out.round %}{{ out.round|inronde }} {% endif %}van {{ out.opp }} met <strong>{{ out.result }}</strong>.{% elif played and not mine %}{{ p }} won {% if played[-1].round %}{{ played[-1].round|inronde }} {% endif %}van {{ played[-1].opp }} met <strong>{{ played[-1].result }}</strong>. Wanneer hij zijn volgende wedstrijd speelt, staat hier zodra de PDC het bekendmaakt.{% elif mine %}{% if played %}{{ p }} won van {{ played[-1].opp }} ({{ played[-1].result }}). {% endif %}{{ p }} speelt zijn volgende WK-wedstrijd op <strong>{{ mine[0].day_label }}{% if mine[0].time %} om {{ mine[0].time }}{% endif %}</strong>.{% elif d %}{{ p }} speelt in de eerste ronde van het WK darts tegen <strong>{{ d.opp }}</strong>{% if d.r2 %}; bij winst wacht in ronde 2 {{ d.r2 }}{% endif %}. Op welke dag en hoe laat, maakt de PDC binnenkort bekend in het speelschema per sessie; dan staat het hier meteen, met countdown. Ronde 1 wordt gespeeld van 11 tot en met 19 december.{% else %}{{ p }} staat op de deelnemerslijst van het <strong>WK darts 2027</strong> (11 december – 3 januari, Alexandra Palace). Tegen wie en hoe laat hij zijn eerste wedstrijd speelt, wordt bepaald bij de <strong>loting op maandag 30 november</strong>; daarna staat het hier automatisch.{% endif %}</p>
 <div class="byline"><img src="/assets/ronald-64.jpg" alt="" width="28" height="28"><span>Door <a href="/over/">{{ cfg.owner }}</a></span><span class="checked">Laatst gecontroleerd: {{ built }}</span></div>
 </div></section>
 {% if mine %}<div class="wrap">{% if mine[0].start %}{{ answer(mine[0], "Volgende wedstrijd") }}{% endif %}</div>{% endif %}
+{% if played %}<section id="uitslagen"><div class="wrap"><h2>Uitslagen van {{ p }} op het WK</h2>
+<table class="facts results">{% for e in played %}<tr><th>{{ e.round or "WK" }} · {{ e.day_label }}</th><td>{{ "Gewonnen" if e.won else "Verloren" }} van {{ e.opp }}: <strong>{{ e.result }}</strong></td></tr>{% endfor %}</table></div></section>{% endif %}
 <section><div class="wrap two">
 <div class="prose"><h2>{{ p }} op het WK</h2>
 <p>{{ p }} plaatste zich via de {{ how }}. Alle 128 spelers beginnen in ronde 1, die loopt van vrijdag 11 tot en met zaterdag 19 december. Er zijn middagsessies vanaf 13:30 en avondsessies vanaf 20:00 Nederlandse tijd. Je kijkt live op Viaplay.</p></div>
@@ -638,7 +640,8 @@ MATCH = MACROS + r"""
 <section class="hero"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> › <a href="/{{ t.slug }}/">{{ t.name }}</a> › {{ e.title }}</div>
 <h1>{{ e.h1 or "Hoe laat begint " ~ e.title ~ "?" }}</h1>
-<p class="lede">{{ e.title }} begint <strong>{{ e.day_label }} om {{ e.time }}</strong> Nederlandse tijd{% if e.city %} in {{ e.city }}{% endif %}.{% if e.tv %} Je kijkt live op <strong>{{ e.tv_detail }}</strong>.{% endif %}</p>
+{% if e.result and e.sport == "darts" %}<p class="lede">Uitslag: <strong>{{ e.title }} {{ e.result }}</strong>{% if e.winner %}. {{ e.winner }} wint{% endif %}. De wedstrijd werd gespeeld op {{ e.day_label }}.</p>{% else %}
+<p class="lede">{{ e.title }} begint <strong>{{ e.day_label }} om {{ e.time }}</strong> Nederlandse tijd{% if e.city %} in {{ e.city }}{% endif %}.{% if e.tv %} Je kijkt live op <strong>{{ e.tv_detail }}</strong>.{% endif %}</p>{% endif %}
 <div class="byline"><img src="/assets/ronald-64.jpg" alt="" width="28" height="28"><span>Door <a href="/over/">{{ cfg.owner }}</a></span><span class="checked">Laatst gecontroleerd: {{ built }}</span></div>
 </div></section>
 <div class="wrap">{{ answer(e, e.round or "Wedstrijd") }}{{ opinion(e) }}</div>
@@ -891,6 +894,7 @@ def main():
     _base = {it[1]: i for i, it in enumerate(_items)}
     _items.sort(key=lambda it: (-_score.get(it[1], -1), _base[it[1]]))
     env.globals["sport_emoji"] = SPORT_EMOJI
+    env.filters["inronde"] = lambda r: (f"in {r.lower()}" if (r or "").lower().startswith("ronde") else f"in de {(r or '').lower()}") if r else ""
     env.globals["nav_items"] = _items
     env.globals["hot_keys"] = [k for k in _score]
     # Vechterspagina's staan pas bij 'Handig' als er binnen 3 dagen een gevecht is (geen namen tussen de sporten)
@@ -1018,7 +1022,13 @@ def main():
         related += [tuple(x) for x in t.get("related", [])]
         if slug == "eredivisie":
             related = [(f"Speelronde {n}", f"/eredivisie/speelronde-{n}/") for n in ronde_links] + related
-        body = env.from_string(TOURNAMENT).render(t=t, events=tup, next=nx, related=related)
+        pstatus = {}
+        for p, _h in t.get("players", []):
+            pl = sorted([e for e in tev if e.get("result") and (p in e.get("participants", []) or p in e["title"])], key=lambda e: e["dt"])
+            if pl:
+                o = next((x.strip() for x in pl[-1]["title"].split("–") if x.strip() != p), "")
+                pstatus[p] = (f"won van {o} ({pl[-1]['result']})" if (pl[-1].get("winner") or "").strip() == p else f"uitgeschakeld door {o} ({pl[-1]['result']})")
+        body = env.from_string(TOURNAMENT).render(t=t, events=tup, next=nx, related=related, pstatus=pstatus)
         lds = [crumbs(("Home", "/"), (t["name"], f"/{slug}/")), faq_ld(t["faq"])] + [jsonld_event(e) for e in tup if e.get("start")]
         write(f"/{slug}/", f"{t['title']} | hoelaatbegint.nl", t["description"], body, og=slug,
               active=slug, jsonld=lds, priority="0.9")
@@ -1026,14 +1036,22 @@ def main():
 
         # spelerspagina's
         for p, how in t.get("players", []):
-            mine = [e for e in tup if p in e.get("participants", []) or p in e["title"]]
+            _his = [e for e in tev if p in e.get("participants", []) or p in e["title"]]
+            played = sorted([e for e in _his if e.get("result")], key=lambda e: e["dt"])
+            for e in played:
+                e["opp"] = next((x.strip() for x in e["title"].split("–") if x.strip() != p), "")
+                e["won"] = (e.get("winner") or "").strip() == p
+            out = next((e for e in played if e.get("winner") and not e["won"]), None)
+            mine = [] if out else [e for e in _his if e["upcoming"] and not e.get("result")]
             d = (t.get("draw") or {}).get(p)
-            faq = ([[f"Tegen wie speelt {p} op het WK darts?", f"In de eerste ronde tegen {d['opp']}." + (f" Bij winst wacht in ronde 2 {d['r2']}." if d.get("r2") else "")]] if d else []) + [
+            res_faq = [[f"Heeft {p} gewonnen op het WK darts?", (f"Nee. {p} verloor {env.filters['inronde'](out.get('round')) or 'op het WK'} van {out['opp']} ({out['result']}) en is uitgeschakeld." if out else
+                         f"Ja. {p} won zijn laatste WK-wedstrijd van {played[-1]['opp']} met {played[-1]['result']}.")]] if played else []
+            faq = res_faq + ([] if out else [[f"Tegen wie speelt {p} op het WK darts?", f"In de eerste ronde tegen {d['opp']}." + (f" Bij winst wacht in ronde 2 {d['r2']}." if d.get("r2") else "")]] if d else []) + [
                    [f"Hoe laat speelt {p} op het WK darts?", (f"{p} speelt {mine[0]['day_label']}" + (f" om {mine[0]['time']}" if mine[0].get("time") else "") + ".") if mine else
-                    "De PDC maakt het speelschema per sessie kort na de loting bekend. Zodra dat er is, staat de exacte dag en tijd op deze pagina."],
+                    (f"{p} is uitgeschakeld en speelt niet meer op dit WK." if out else "De PDC maakt het speelschema per sessie kort na de loting bekend. Zodra dat er is, staat de exacte dag en tijd op deze pagina.")],
                    [f"Waar kan ik {p} live zien?", "Het WK darts is in Nederland live te zien op Viaplay."],
                    [f"Wanneer is de finale?", "Zondag 3 januari 2027 om 21:00 Nederlandse tijd."]]
-            body = env.from_string(PLAYER).render(p=p, how=how, t=t, mine=mine, faq=faq, d=d)
+            body = env.from_string(PLAYER).render(p=p, how=how, t=t, mine=mine, faq=faq, d=d, played=played, out=out)
             write(f"/darts/{slugify(p)}/", f"Hoe laat speelt {p} op het WK darts 2027? | hoelaatbegint.nl",
                   f"Wanneer en hoe laat speelt {p} op het WK darts 2027? Datum, tijd, tegenstander, zender en wanneer hij speelt als hij doorgaat.",
                   body, og=slug, active=slug,
