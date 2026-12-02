@@ -178,6 +178,94 @@ window.frame=function(t){{
 </script></body></html>"""
 
 
+# Geschatte duur incl. rust/pauzes (minuten), alleen voor de lengte van de blokken in de tijdlijn
+DURATION = {"clubs": 115, "voetbal": 115, "leeuwinnen": 115, "handbal": 95, "hockey": 100, "f1": 120,
+            "darts": 180, "schaatsen": 150, "veldrijden": 75, "glory": 180, "ufc": 240, "boksen": 240}
+
+
+def html_timeline(day, rows):
+    """Ontwerp T (gekozen door Ronald 2-12, idee 2): avond-tijdlijn. Per wedstrijd een rij met naam + zender en een oranje
+    blok op een uurbalk; een wit bolletje schuift over de dag. Geen countdown, alleen vaste tijden."""
+    font = lambda f: (FONTS / f).as_uri()
+    label = f"{DAYS[day.weekday()]} {day.day} {MONTHS[day.month - 1]}"
+    evs = [e for _, e in sorted(EVENTS_OF_DAY.get(day, []), key=lambda x: x[0])]
+    d = [{"dt": dt, "em": em, "t": t, "z": z, "end": dt + timedelta(minutes=DURATION.get(e["sport"], 120))}
+         for (dt, em, t, z), e in zip(rows, evs)][:5]
+    s = min(r["dt"] for r in d).replace(minute=0, second=0)
+    e = max(r["end"] for r in d)
+    e = (e.replace(minute=0, second=0) + timedelta(hours=1)) if e.minute or e.second else e
+    hrs = max(1, round((e - s).total_seconds() / 3600))
+    step = 1 if hrs <= 6 else (2 if hrs <= 12 else 3)
+    W = 900
+    span = (e - s).total_seconds()
+    x = lambda t: max(0.0, min(W, (t - s).total_seconds() / span * W))
+    ticks, h = [], s
+    while h <= e:
+        ticks.append(f"<div class=tick style='left:{x(h):.0f}px'><span>{h:%H}:00</span></div>")
+        h += timedelta(hours=step)
+    lane_h = 250 if len(d) <= 3 else (190 if len(d) == 4 else 160)
+    lanes = "".join(
+        f"<div class=lane style='top:{110 + i * lane_h}px'><div class=lbl><i class=em>{r['em']}</i><span>{escape(r['t'])}</span>"
+        f"<small>{escape(r['z'].split(' /')[0])}</small></div>"
+        f"<div class=blk data-w='{max(120, x(r['end']) - x(r['dt'])):.0f}' style='left:{min(x(r['dt']), W - 120):.0f}px'><b>{r['dt']:%H:%M}</b></div></div>"
+        for i, r in enumerate(d))
+    more = (f"<div class=more>+ {len(rows) - 5} {'evenement' if len(rows) - 5 == 1 else 'evenementen'} vandaag</div>") if len(rows) > 5 else ""
+    top = f"<div class='big logo'>{LOGO.replace('<line x1=\"32\" y1=\"36\" x2=\"32\" y2=\"22\"', '<line id=hand x1=\"32\" y1=\"36\" x2=\"32\" y2=\"22\"', 1)}</div>"
+    H = 130 + lane_h * len(d)
+    return f"""<!doctype html><html><head><meta charset=utf-8><style>
+@font-face{{font-family:B;font-weight:800;src:url({font('barlow-condensed-latin-800-normal.woff2')})}}
+@font-face{{font-family:B;font-weight:700;src:url({font('barlow-condensed-latin-700-normal.woff2')})}}
+@font-face{{font-family:I;font-weight:400 500;src:url({font('inter-latin-400-normal.woff2')})}}
+@font-face{{font-family:I;font-weight:600 700;src:url({font('inter-latin-700-normal.woff2')})}}
+@font-face{{font-family:E;src:url({font('noto-emoji-sport.woff2')})}}
+*{{margin:0;box-sizing:border-box}}
+body{{width:1080px;height:1920px;font-family:I;overflow:hidden;position:relative;color:#fff;background:radial-gradient(1200px 900px at 50% 0%,#1F3354,#0F1A2B 70%)}}
+.logo svg{{width:100%;height:100%}} #hand{{transform-origin:32px 36px}}
+.big{{position:absolute;left:50%;top:120px;width:220px;height:220px;margin-left:-110px}}
+.head{{position:absolute;left:0;right:0;top:370px;text-align:center}}
+.wm{{font:800 72px B}} .wm span{{color:#FF6A13}}
+h1{{font:800 120px/.95 B;text-transform:uppercase;margin-top:14px}} .date{{font:500 44px I;color:#C9D1DD;margin-top:14px}}
+.tl{{position:absolute;left:90px;width:{W}px;top:{760 if len(d) <= 3 else 720}px;height:{H}px}}
+.axis{{position:absolute;left:0;right:0;top:60px;height:4px;background:#ffffff44}}
+.tick{{position:absolute;top:40px;width:2px;height:44px;background:#ffffff55}}
+.tick span{{position:absolute;top:-46px;left:-45px;width:90px;text-align:center;font:700 36px B;color:#C9D1DD}}
+.lane{{position:absolute;left:0;right:0}}
+.lbl{{display:flex;align-items:center;gap:14px;white-space:nowrap;margin-bottom:12px}}
+.lbl .em{{font:normal 40px/1 E;color:#FF6A13;font-style:normal}}
+.lbl span{{font:700 38px I;overflow:hidden;text-overflow:ellipsis;max-width:620px}}
+.lbl small{{font:600 30px I;color:#C9D1DD;margin-left:auto}}
+.blk{{position:absolute;top:66px;height:72px;background:#FF6A13;color:#0F1A2B;border-radius:18px;padding:0 18px;display:flex;align-items:center;overflow:hidden;width:0}}
+.blk b{{font:800 50px B}}
+.now{{position:absolute;top:50px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #FF6A1355;opacity:0}}
+.more{{position:absolute;left:90px;right:90px;bottom:-60px;text-align:center;font:600 36px I;color:#C9D1DD}}
+.end{{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;opacity:0;background:#0F1A2B}}
+.end .logo{{width:260px;height:260px}} .end .wm{{font-size:120px;margin-top:40px}}
+.end p{{font:500 46px/1.4 I;margin-top:30px}}
+.end .cta{{margin-top:60px;font:800 66px B;padding:24px 64px;border-radius:999px;text-transform:uppercase;background:#FF6A13;color:#0F1A2B}}
+.bar{{position:absolute;left:0;bottom:0;height:14px;background:#FF6A13}}
+</style></head><body>
+{top}<div class=head><div class=wm>hoelaatbegint<span>.nl</span></div><h1>Vandaag op tv</h1><div class=date>{label}</div></div>
+<div class=tl><div class=axis></div>{''.join(ticks)}{lanes}<div class=now></div>{more}</div>
+<div class=end><div class=logo>{LOGO}</div><div class=wm>hoelaatbegint<span>.nl</span></div><p>Zender en agenda-knop<br>per wedstrijd</p><div class=cta>Link in bio</div></div>
+<div class=bar></div>
+<script>
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+window.frame=function(t){{
+  const h=document.querySelector('.head'); const a=ease(t/0.8); h.style.opacity=a; h.style.transform=`translateY(${{(1-a)*60}}px)`;
+  const hand=document.getElementById('hand'); if(hand) hand.style.transform=`rotate(${{t*360/2.5}}deg)`;
+  const ax=ease((t-0.6)/0.6); document.querySelectorAll('.axis,.tick').forEach(el=>el.style.opacity=ax);
+  document.querySelectorAll('.lane').forEach((l,i)=>{{const s=1.0+0.5*i; const b=ease((t-s)/0.5);
+    const lb=l.querySelector('.lbl'); lb.style.opacity=b; lb.style.transform=`translateX(${{(1-b)*120}}px)`;
+    const bk=l.querySelector('.blk'); bk.style.width=(ease((t-s-0.2)/0.7)*+bk.dataset.w)+'px';}});
+  const m=document.querySelector('.more'); if(m) m.style.opacity=ease((t-3.8)/0.5);
+  const n=document.querySelector('.now'); const q=Math.min(Math.max((t-3.6)/5.0,0),1); n.style.left=(q*{W})+'px'; n.style.opacity=t>3.6&&t<{DUR - 2.8}?1:0;
+  const e=document.querySelector('.end'); const z=ease((t-{DUR - 2.8})/0.5);
+  e.style.opacity=z; e.querySelector('.cta').style.transform=`scale(${{0.9+0.1*ease((t-{DUR - 2.3})/0.4)}})`;
+  document.querySelector('.bar').style.width=(t/{DUR}*100)+'%';
+}};
+</script></body></html>"""
+
+
 def make(variant, day, rows, out, ref=None, style="stadion"):
     from playwright.sync_api import sync_playwright
     ref = ref or datetime.now(NL)
@@ -186,7 +274,7 @@ def make(variant, day, rows, out, ref=None, style="stadion"):
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
     page_file = tmp / "reel.html"
-    page_file.write_text(html(variant, day, rows, first_secs), encoding="utf-8")
+    page_file.write_text(html_timeline(day, rows) if variant == "T" else html(variant, day, rows, first_secs), encoding="utf-8")
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
@@ -214,7 +302,7 @@ def auto(day):
         return None
     at = datetime.now(NL) + timedelta(minutes=20)  # elke dag, kort na de dagpost (wens Ronald 2-12)
     posts = ROOT / "social" / "posts"
-    out = make("B", day, rows, posts / f"reel-{day}.mp4", at, style_for(day))
+    out = make("T", day, rows, posts / f"reel-{day}.mp4", at, style_for(day))  # T = avond-tijdlijn (Ronald 2-12)
     out.with_suffix(".txt").write_text(caption(day, rows), encoding="utf-8")
     out.with_suffix(".ts").write_text(str(int(at.timestamp())))
     return out
