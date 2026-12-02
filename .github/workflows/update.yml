@@ -101,6 +101,15 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=hoelaatbegint --branch=main
 
+      - name: TikTok via Buffer (reels inplannen)
+        if: always() && github.event_name != 'push'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python social/buffer.py run
+          git add data/buffer_state.json 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "Buffer-status bijgewerkt" && git pull -q --rebase origin main && git push -q; } || true
+
       - name: Zoekmachines seinen (IndexNow)
         if: (steps.data.outputs.changed == 'true' || inputs.indexnow_all == 'true') && steps.data.outputs.deploy == 'true'
         run: python pipeline/indexnow.py

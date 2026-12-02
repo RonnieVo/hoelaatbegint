@@ -1,0 +1,22 @@
+name: Buffer test (TikTok)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "channels = kanalen tonen, draft = nieuwste reel als concept in Buffer, run = nu inplannen"
+        default: "channels"
+
+jobs:
+  buffer:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python social/buffer.py ${{ github.event.inputs.mode }}
