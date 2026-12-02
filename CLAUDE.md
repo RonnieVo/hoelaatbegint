@@ -89,5 +89,5 @@ Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhou
 
 ## Kosten (stand 2-12-2026)
 - Anthropic: gewone dag ±$0,10–0,40; pieken $2,5–5 alleen op bouwdagen met geforceerde controles. November ±$15, december t/m 2-12 $0,49. Limiet $30/maand, tegoed $53,65, auto-reload UIT -> tegoed raakt rond maart-april 2027 op: tijdig waarschuwen. Sinds 2-12 logt pipeline/ai_usage.py elke aanroep in data/ai_usage.json (tokens, zoekopdrachten, $; prijs Sonnet 5.5 $3/$15 per MTok + $0,01/search). Boven ±$1/dag: 16:00-controle alleen Oranje/topduels, 2 zoekopdrachten, Haiku voor routine.
-- Zapier Pro ($58,50/maand, 1.500 taken) is van Ronald en wordt ook voor travertinmeubels.nl gebruikt: houden. hoelaatbegint gebruikt ±50-120 taken/maand, geen extra kosten. Instagram blijft via Zapier.
+- Zapier: Ronald had Pro laagste niveau (750 taken) voor travertinmeubels.nl; stond op 2-12 op Pro 1.500 ($58,50/maand). Advies 2-12: terug naar Pro 750 vóór 25-12 (verbruik ±50 taken/week incl. hoelaatbegint + MCP). Instagram blijft via Zapier. Nadert het gebruik 750: Instagram naar Buffer verplaatsen (gratis kanaal over).
 - Gratis: Cloudflare Pages, GitHub Actions (openbare repo), football-data.org, OneSignal, Buffer (TikTok). Domein ±€10/jaar.
