@@ -1057,10 +1057,16 @@ def main():
         if watch and watch.get("checked"):
             _c = date.fromisoformat(watch["checked"]); watch["checked_label"] = f"{_c.day} {MONTHS[_c.month - 1]} {_c.year}"
         zpage = {"espn": "/espn-programma-vandaag/", "ziggo": "/ziggo-sport-programma/", "viaplay": "/viaplay-programma-vandaag/", "nos": "/nos-sport-vandaag/"}.get(e.get("broadcaster"))
+        # Ver vooruit zoeken mensen op "wanneer"/"datum" (GSC 2-12: "nederland portugal wanneer/datum", 0 kliks op 'Hoe laat begint')
+        _far = (e["day"] - now.date()).days > 21 and not e.get("seo_title") and e["sport"] != "clubs"
+        _title = (f"Wanneer is {e['title']}? {e['day_label']} {e['day'].year}, {e['time']}" if _far else
+                  e.get("seo_title") or f"{e.get('h1') or 'Hoe laat begint ' + e['title'] + '?'} {short_day(e['day'])}, {e['time']} | hoelaatbegint.nl")
+        if _far:
+            faq.insert(0, [f"Wanneer is {e['title']}?", f"{e['title']} is op {e['day_label']} {e['day'].year}. De wedstrijd begint om {e['time']} Nederlandse tijd."])
         amateur_games = [x for x in events if x.get("amateur") and x["id"] != e["id"] and x["upcoming"]] if e.get("amateur") else []
         body = env.from_string(MATCH).render(e=e, t=t, more=more, faq=faq, watch=watch, zpage=zpage, amateur_games=amateur_games, tvlink=b.get("affiliate_url") or b.get("url", "#"), aff=bool(b.get("affiliate_url")))
-        write(e["url"], e.get("seo_title") or f"{e.get('h1') or 'Hoe laat begint ' + e['title'] + '?'} {short_day(e['day'])}, {e['time']} | hoelaatbegint.nl",
-              f"{e['title']} begint {e['day_label']} om {e['time']} Nederlandse tijd{', live op ' + e['tv_detail'] if e.get('tv') else ''}. Met countdown en agenda-knop.",
+        write(e["url"], _title,
+              (f"Datum: {e['day_label']} {e['day'].year}. " if _far else "") + f"{e['title']} begint {e['day_label']} om {e['time']} Nederlandse tijd{', live op ' + e['tv_detail'] if e.get('tv') else ''}. Met countdown en agenda-knop.",
               body, og=e["tournament"], active=e["tournament"],
               jsonld=[jsonld_event(e), crumbs(("Home", "/"), (t["name"], f"/{t['slug']}/"), (e["title"], e["url"])), faq_ld(faq)], priority="0.8",
               index=indexable(e))
