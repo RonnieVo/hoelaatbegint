@@ -4,3 +4,4 @@ __pycache__/
 data/changed.json
 .DS_Store
 social/.reelframes*
+social/reels/

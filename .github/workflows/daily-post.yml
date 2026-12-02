@@ -59,7 +59,7 @@ jobs:
           fi
           # Extra posts (toernooi-start, Eredivisie-speelronde): max 2, ingepland op 12:00 en 17:00 NL via .ts (feed toont ze pas dan)
           if [ "${{ steps.plan.outputs.mode }}" = "daily" ]; then python social/render.py extra ${{ steps.plan.outputs.date }} || true; fi
-          if [ "${{ steps.plan.outputs.mode }}" = "daily" ]; then (which ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg) && pip install -q numpy && python social/reel.py auto ${{ steps.plan.outputs.date }} || true; fi
+          if [ "${{ steps.plan.outputs.mode }}" = "daily" ]; then (which ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg) && pip install -q numpy && python social/reel.py auto ${{ steps.plan.outputs.date }} && python social/reels_extra.py auto ${{ steps.plan.outputs.date }} || true; fi
           if [ "${{ steps.plan.outputs.mode }}" = "ronde" ]; then python social/render.py ronde ${{ steps.plan.outputs.date }} || true; fi
           find social/posts -type f -mtime +21 -delete
           git config user.name "hoelaatbegint-bot"; git config user.email "bot@hoelaatbegint.nl"
