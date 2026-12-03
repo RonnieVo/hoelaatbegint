@@ -2,7 +2,7 @@ name: Data bijwerken en site publiceren
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"   # elke 15 min, op scheve minuten: GitHub slaat :00/:15-crons bij drukte vaak over
+    - cron: "8,23,38,53 * * * *"   # elke 15 min, op scheve minuten: GitHub slaat :00/:15-crons bij drukte vaak over
   workflow_dispatch:
     inputs:
       indexnow_all:

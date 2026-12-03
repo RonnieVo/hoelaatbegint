@@ -4,9 +4,9 @@ on:
   schedule:
     # 05:00 en 06:00 UTC: het script post alleen als het in Nederland 07:00 is (zomer- én wintertijd)
     # Scheve minuten (niet :00/:30): GitHub slaat ronde crons bij drukte vaak over (1 en 2 december gebeurd)
-    - cron: "3 5,6 * * *"
-    - cron: "19 5,6,7 * * *"   # reserve
-    - cron: "43 5,6,7 * * *"   # reserve
+    - cron: "2 5,6 * * *"
+    - cron: "18 5,6,7 * * *"   # reserve
+    - cron: "41 5,6,7 * * *"   # reserve
     - cron: "4 6,7 * * 1"      # maandag: weekoverzicht om 08:00 NL-tijd
   workflow_dispatch:
     inputs:
