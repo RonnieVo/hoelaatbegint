@@ -2202,6 +2202,12 @@
    "nl": true,
    "confirmed_by": [
     "jolpica"
+   ],
+   "preview": "Kimi Antonelli (427 punten) en Mercedes zijn al kampioen; Max Verstappen is met 316 punten zeker van plaats twee. Het circuit meet 5,281 kilometer en telt 16 bochten, met een rechte van 1,2 kilometer tussen bocht 5 en 6. Red Bull en McLaren strijden nog om de derde plek bij de constructeurs.",
+   "preview_sources": [
+    "https://www.gpfans.com/nl/f1-nieuws/1093593/gp-abu-dhabi-weerbericht-voorspelt-31-graden-voor-seizoensfinale/",
+    "https://www.abudhabi.gp/en/yas-marina-circuit",
+    "https://actueel365.nl/gp-abu-dhabi-2026-formule-1-tijdschema-starttijd"
    ]
   },
   {
@@ -2226,7 +2232,13 @@
    "confirmed_by": [
     "football-data"
    ],
-   "matchday": 15
+   "matchday": 15,
+   "preview": "Ajax staat na veertien speelronden derde met 29 punten, drie minder dan koploper PSV, en bleef in de laatste vijf competitiewedstrijden ongeslagen. FC Utrecht is dertiende met 15 punten en won één van de laatste vijf duels. Vorig seizoen pakte Utrecht vier punten tegen Ajax in twee competitieduels.",
+   "preview_sources": [
+    "https://www.voetbalzone.nl/competities/eredivisie/standen/akmkihra9ruad09ljapsm84b3",
+    "https://www.vi.nl/competities/eredivisie/2026-2027/stand",
+    "https://www.whoscored.com/matches/1980235/preview/netherlands-eredivisie-2025-2026-ajax-fc-utrecht"
+   ]
   },
   {
    "id": "fd-558818",
@@ -2269,6 +2281,12 @@
    "checked_at": "2026-11-25T18:47:12Z",
    "confirmed_by": [
     "ai"
+   ],
+   "preview": "Op de 500 meter rijden bij de vrouwen onder meer Femke Kok, Angel Daleman en Suzanne Schulting, bij de mannen Johan Talsma, Stefan Westenbroek en Kayo Vos. Daleman won dit seizoen viermaal goud op de 500 meter in de wereldbeker. Het baanrecord in Thialf op de 500 meter is 36,67 van Femke Kok.",
+   "preview_sources": [
+    "https://schaatsgekkies.nl/2026/12/02/programma-schaatsen-wereldbeker-world-cup-3-heerenveen-thialf/",
+    "https://www.meemetoranje.nl/schaatsen/nieuws/world-cup-schaatsen-thialf-heerenveen-2026-programma-deelnemers/",
+    "https://en.wikipedia.org/wiki/Thialf"
    ]
   },
   {
