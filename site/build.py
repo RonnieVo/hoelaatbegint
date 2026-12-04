@@ -119,6 +119,8 @@ def prep(e, broadcasters, now):
         e["day_label"] = d_label(loc.date())
         e["end_day"] = loc.date()
         e["end_dt"] = dt + timedelta(minutes=SPORTS[e["sport"]]["minutes"])
+        if e["sport"] in END_SPORTS and not e.get("round", "").lower().startswith(("loting", "training", "vrije training")):
+            e["end_label"] = e["end_dt"].astimezone(NL).strftime("%H:%M")  # schatting incl. rust/pauzes (uniek: 'hoe laat is het afgelopen')
     else:
         a = date.fromisoformat(e["date"])
         b = date.fromisoformat(e.get("end_date", e["date"]))
@@ -354,6 +356,16 @@ def watch_info(e, b):
     return {"free": free, "label": label, "text": text, "official": b.get("official"), "name": b.get("name"), "checked": b.get("checked")}
 
 
+# Dunne pagina's buiten de index (4-12-2026, scaled-content voorkomen). Clubs van 2-12 gefaseerd terugzetten
+# (max ±2 per week, pas met eigen inhoud); zie CLAUDE.md 'Kwaliteit boven aantal'.
+THIN_NOINDEX = {"/ado-den-haag/", "/sc-cambuur/", "/excelsior/", "/fortuna-sittard/", "/pec-zwolle/", "/sparta-rotterdam/",
+                "/telstar/", "/willem-ii/", "/hockey/vandaag/", "/veldrijden/vandaag/", "/voetbal/vandaag/", "/agenda/", "/privacy/"}
+EMPTY_NOINDEX = {"/pdc-toernooien/", "/reinier-de-ridder/"}  # Rico bewust wel: groot zoekvolume, feiten over laatste gevecht
+
+# Sporten met een voorspelbare duur: alleen daar tonen we 'afgelopen rond ±HH:MM' (darts/schaatsen/vechtsport niet: te wisselend)
+END_SPORTS = {"clubs", "voetbal", "leeuwinnen", "handbal", "hockey", "f1"}
+
+
 def match_faq(e, b, more, t_name=None):
     """Vragen en antwoorden per wedstrijdpagina, alleen uit de gegevens die we hebben (niets verzonnen)."""
     name = e["h1"][len("Hoe laat begint "):].rstrip("?") if (e.get("h1") or "").startswith("Hoe laat begint ") else e["title"]
@@ -364,6 +376,10 @@ def match_faq(e, b, more, t_name=None):
             + (f" {e['time_note'][0].upper() + e['time_note'][1:]}." if e.get("time_note") else "")
             + "".join(f" De uitzending begint al om {x['time']} met de {x['round'].lower()}." for x in more[:1]
                       if x["day"] == e["day"] and x["dt"] < e["dt"] and x.get("round") and e["sport"] in ("glory", "ufc", "boksen"))]]
+    if e.get("end_label"):
+        faq.append([f"Hoe laat is {name} afgelopen?",
+                    f"Reken op ongeveer {e['end_label']} Nederlandse tijd. Dat is een schatting op basis van de gebruikelijke speelduur inclusief rust"
+                    + (" en eventuele verlenging niet meegerekend." if e["sport"] in ("clubs", "voetbal", "leeuwinnen") else ".")])
     w = watch_info(e, b)
     if w:
         faq.append([f"Op welke zender is {name} te zien?", w["text"]])
@@ -650,7 +666,7 @@ MATCH = MACROS + r"""
 {% if e.tv %}<p><a class="btn" href="{{ tvlink }}" rel="nofollow sponsored noopener" target="_blank" data-event="zender">Kijk live op {{ e.tv }}</a></p>{% if aff %}<p class="aff">Via deze link verdienen we mogelijk een kleine vergoeding.</p>{% endif %}{% endif %}</div>
 <table class="facts">
 <tr><th>Datum</th><td>{{ e.day_label|capitalize }} {{ e.day.year }}</td></tr>
-<tr><th>Aanvang</th><td>{{ e.time }} (Nederlandse tijd)</td></tr>
+<tr><th>Aanvang</th><td>{{ e.time }} (Nederlandse tijd)</td></tr>{% if e.end_label %}<tr><th>Afgelopen rond</th><td>±{{ e.end_label }} (schatting, incl. rust)</td></tr>{% endif %}
 {% if e.round %}<tr><th>Ronde</th><td>{{ e.round }}</td></tr>{% endif %}
 {% if e.city %}<tr><th>Plaats</th><td>{{ e.venue ~ ', ' if e.venue and e.venue != e.city else '' }}{{ e.city }}</td></tr>{% endif %}
 {% if e.tv %}<tr><th>Op tv</th><td>{{ e.tv_detail }}</td></tr>{% endif %}
@@ -931,7 +947,10 @@ def main():
     lastmods = json.loads(lastmod_file.read_text(encoding="utf-8")) if lastmod_file.exists() else {}
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    index_rounds = set()
+
     def write(path, title, description, body, og="default", active=None, jsonld=(), priority="0.7", index=True):
+        index = index and not thin(path, body)
         if not (ROOT / "site" / "og" / f"{og}.png").exists():
             og = "default"
         title = overrides.get(path, {}).get("title", title)
@@ -950,6 +969,17 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
         pages.append((path, priority, index))
+
+    def thin(path, body):
+        """Kwaliteit boven aantal (4-12-2026): dunne of dubbele pagina's niet in de index (wel bruikbaar, follow)."""
+        if path in THIN_NOINDEX:
+            return True
+        if path in EMPTY_NOINDEX and 'class="ev' not in body:
+            return True  # geen enkel evenement gepland: pas indexeren als er iets te melden is
+        m = re.match(r"/eredivisie/speelronde-(\d+)/$", path)
+        if m and int(m.group(1)) not in index_rounds:
+            return True  # alleen de lopende en de eerstvolgende speelronde
+        return False
 
     def webpage(path, title):
         if path in ("/over/", "/privacy/", "/agenda/"):
@@ -1097,6 +1127,7 @@ def main():
     # --- Eredivisie per speelronde: /eredivisie/speelronde-N/ (lopende + komende rondes; oud: 301 naar /eredivisie/)
     rounds = eredivisie_rounds(events)
     live_rounds = [n for n, evs in rounds.items() if round_live(evs, now)]
+    index_rounds.update(sorted(live_rounds)[:2])
     for n, evs in rounds.items():
         path = f"/eredivisie/speelronde-{n}/"
         if n not in live_rounds:
