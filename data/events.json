@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T06:30:58Z",
+ "generated_at": "2026-12-04T06:18:58Z",
  "events": [
   {
    "sport": "f1",
@@ -14,7 +14,7 @@
    "round": "Race 1, kwalificatie",
    "start": "2026-03-07T05:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -32,7 +32,7 @@
    "round": "Race 1 van 23",
    "start": "2026-03-08T04:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -50,7 +50,7 @@
    "round": "Race 2, sprintrace",
    "start": "2026-03-14T03:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -68,7 +68,7 @@
    "round": "Race 2, kwalificatie",
    "start": "2026-03-14T07:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -86,7 +86,7 @@
    "round": "Race 2 van 23",
    "start": "2026-03-15T07:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -104,7 +104,7 @@
    "round": "Race 3, kwalificatie",
    "start": "2026-03-28T06:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -122,7 +122,7 @@
    "round": "Race 3 van 23",
    "start": "2026-03-29T05:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -140,7 +140,7 @@
    "round": "Race 4, sprintrace",
    "start": "2026-05-02T16:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -158,7 +158,7 @@
    "round": "Race 4, kwalificatie",
    "start": "2026-05-02T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -176,7 +176,7 @@
    "round": "Race 4 van 23",
    "start": "2026-05-03T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -194,7 +194,7 @@
    "round": "Race 5, sprintrace",
    "start": "2026-05-23T16:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -212,7 +212,7 @@
    "round": "Race 5, kwalificatie",
    "start": "2026-05-23T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -230,7 +230,7 @@
    "round": "Race 5 van 23",
    "start": "2026-05-24T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -248,7 +248,7 @@
    "round": "Race 6, kwalificatie",
    "start": "2026-06-06T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -266,7 +266,7 @@
    "round": "Race 6 van 23",
    "start": "2026-06-07T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -284,7 +284,7 @@
    "round": "Race 7, kwalificatie",
    "start": "2026-06-13T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -302,7 +302,7 @@
    "round": "Race 7 van 23",
    "start": "2026-06-14T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -320,7 +320,7 @@
    "round": "Race 8, kwalificatie",
    "start": "2026-06-27T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -338,7 +338,7 @@
    "round": "Race 8 van 23",
    "start": "2026-06-28T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -356,7 +356,7 @@
    "round": "Race 9, sprintrace",
    "start": "2026-07-04T11:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -374,7 +374,7 @@
    "round": "Race 9, kwalificatie",
    "start": "2026-07-04T15:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -392,7 +392,7 @@
    "round": "Race 9 van 23",
    "start": "2026-07-05T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -410,7 +410,7 @@
    "round": "Race 10, kwalificatie",
    "start": "2026-07-18T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -428,7 +428,7 @@
    "round": "Race 10 van 23",
    "start": "2026-07-19T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -446,7 +446,7 @@
    "round": "Race 11, kwalificatie",
    "start": "2026-07-25T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -464,7 +464,7 @@
    "round": "Race 11 van 23",
    "start": "2026-07-26T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -482,7 +482,7 @@
    "round": "Race 12, sprintrace",
    "start": "2026-08-22T10:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -500,7 +500,7 @@
    "round": "Race 12, kwalificatie",
    "start": "2026-08-22T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -518,7 +518,7 @@
    "round": "Race 12 van 23",
    "start": "2026-08-23T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -536,7 +536,7 @@
    "round": "Race 13, kwalificatie",
    "start": "2026-09-05T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -554,7 +554,7 @@
    "round": "Race 13 van 23",
    "start": "2026-09-06T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -572,7 +572,7 @@
    "round": "Race 14, kwalificatie",
    "start": "2026-09-12T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -590,7 +590,7 @@
    "round": "Race 14 van 23",
    "start": "2026-09-13T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -608,7 +608,7 @@
    "round": "Race 15, kwalificatie",
    "start": "2026-09-25T12:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -626,7 +626,7 @@
    "round": "Race 15 van 23",
    "start": "2026-09-26T11:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -644,7 +644,7 @@
    "round": "Race 16, kwalificatie",
    "start": "2026-10-03T08:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -662,7 +662,7 @@
    "round": "Race 16 van 23",
    "start": "2026-10-04T07:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -680,7 +680,7 @@
    "round": "Race 17, sprintrace",
    "start": "2026-10-10T09:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -698,7 +698,7 @@
    "round": "Race 17, kwalificatie",
    "start": "2026-10-10T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -716,7 +716,7 @@
    "round": "Race 17 van 23",
    "start": "2026-10-11T12:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -734,7 +734,7 @@
    "round": "Race 18, kwalificatie",
    "start": "2026-10-24T21:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -752,7 +752,7 @@
    "round": "Race 18 van 23",
    "start": "2026-10-25T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -770,7 +770,7 @@
    "round": "Race 19, kwalificatie",
    "start": "2026-10-31T21:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -788,7 +788,7 @@
    "round": "Race 19 van 23",
    "start": "2026-11-01T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -806,7 +806,7 @@
    "round": "Race 20, kwalificatie",
    "start": "2026-11-07T18:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -824,7 +824,7 @@
    "round": "Race 20 van 23",
    "start": "2026-11-08T17:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -842,7 +842,7 @@
    "round": "Race 21, kwalificatie",
    "start": "2026-11-21T04:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -860,7 +860,7 @@
    "round": "Race 21 van 23",
    "start": "2026-11-22T04:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -1156,7 +1156,7 @@
    "round": "Race 22, kwalificatie",
    "start": "2026-11-28T18:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -1389,7 +1389,7 @@
    "round": "Race 22 van 23",
    "start": "2026-11-29T16:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ],
@@ -1518,12 +1518,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.voetbalnieuws.nl/nieuws/2155113/speelschema-tweede-ronde-knvb-beker-programma-en-tijden-vn.html"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1534,7 +1533,10 @@
     "https://voetbal.headliner.nl/item/rkc-waalwijk-ontvangt-sc-cambuur-in-tweede-ronde-eurojackpot-knvb-beker-rkcwaalwijk-4958",
     "https://www.fifa.com/en/match-centre/match/1gwajyt0pk2jm5fx5mu36v114/25u7u2cp66kftzrrneazqp3x0/26fynsgmv2sjpdhm5ek9x3ims/ey4sm01kyg4iz8scjd0xk85jo?date=2025-07-09&searchOverlay=1"
    ],
-   "tv_detail": "ESPN 2"
+   "tv_detail": "ESPN 2",
+   "venue": "Mandemakers Stadion",
+   "result": "1-2",
+   "winner": "SC Cambuur"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-01-afc-purmersteijn",
@@ -1549,12 +1551,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.voetbalnieuws.nl/nieuws/2155113/speelschema-tweede-ronde-knvb-beker-programma-en-tijden-vn.html"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1565,7 +1566,9 @@
     "https://www.hetamsterdamschevoetbal.nl/bekerderby-tussen-afc-en-purmersteijn-op-dinsdagavond-1-december/"
    ],
    "broadcaster": "espn",
-   "tv_detail": "ESPN 1 (schakelprogramma)"
+   "tv_detail": "ESPN 1 (schakelprogramma)",
+   "result": "2-2",
+   "winner": "Purmersteijn"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-01-almere-city-vvsb",
@@ -1580,12 +1583,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.voetbalnieuws.nl/nieuws/2155113/speelschema-tweede-ronde-knvb-beker-programma-en-tijden-vn.html"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1596,7 +1598,9 @@
     "https://1almere.nl/nieuws/artikel/tot-acht-kaarten-per-supporter-voor-bekeravond-almere-city-tegen-vvsb"
    ],
    "broadcaster": "espn",
-   "tv_detail": "ESPN 1 (schakelprogramma)"
+   "tv_detail": "ESPN 1 (schakelprogramma)",
+   "result": "3-0",
+   "winner": "Almere City"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-01-nac-breda-sc-genemuiden",
@@ -1611,12 +1615,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.voetbalnieuws.nl/nieuws/2155113/speelschema-tweede-ronde-knvb-beker-programma-en-tijden-vn.html"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1628,7 +1631,9 @@
     "https://www.futbol24.com/team/Netherlands/SC-Genemuiden"
    ],
    "broadcaster": "espn",
-   "tv_detail": "ESPN 1 (schakelprogramma)"
+   "tv_detail": "ESPN 1 (schakelprogramma)",
+   "result": "5-1",
+   "winner": "NAC Breda"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-01-willem-ii-excelsior",
@@ -1644,12 +1649,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.voetbalnieuws.nl/nieuws/2155113/speelschema-tweede-ronde-knvb-beker-programma-en-tijden-vn.html"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1660,7 +1664,9 @@
     "https://www.voetbalzone.nl/wedstrijd/excelsior-rotterdam-vs-willem-ii/Ln0DNVaW2RDXPZDy8w8nX",
     "https://www.willem-ii.nl/artikel/bekeravond-tegen-excelsior-rotterdam"
    ],
-   "tv_detail": "ESPN 4"
+   "tv_detail": "ESPN 4",
+   "result": "1-1",
+   "winner": "Willem II"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-01-go-ahead-eagles-top-oss",
@@ -1676,12 +1682,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.voetbalnieuws.nl/nieuws/2155113/speelschema-tweede-ronde-knvb-beker-programma-en-tijden-vn.html"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1690,7 +1695,10 @@
    "preview_sources": [
     "https://www.hetdeventernieuws.nl/2026/11/30/vooruitblik-op-de-2e-ronde-knvb-wedstrijd-van-go-ahead-eagles/"
    ],
-   "tv_detail": "ESPN 3"
+   "tv_detail": "ESPN 3",
+   "venue": "De Adelaarshorst",
+   "result": "3-0",
+   "winner": "Go Ahead Eagles"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-02-sc-heerenveen-de-treffers",
@@ -1706,12 +1714,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.voetbalnieuws.nl/nieuws/2155113/speelschema-tweede-ronde-knvb-beker-programma-en-tijden-vn.html"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1721,7 +1728,9 @@
     "https://www.grootheerenveen.nl/nieuws/sport/146776/sc-heerenveen-loot-weer-een-amateurclub-in-beker-cambuur-treft-rkc",
     "https://m.dongqiudi.com/en/news/291651"
    ],
-   "tv_detail": "ESPN 2"
+   "tv_detail": "ESPN 2",
+   "result": "3-0",
+   "winner": "sc Heerenveen"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-02-fc-eindhoven-quick-boys",
@@ -1737,12 +1746,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.voetbalnieuws.nl/nieuws/2155113/speelschema-tweede-ronde-knvb-beker-programma-en-tijden-vn.html"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1753,7 +1761,9 @@
     "https://www.vi.nl/competities/eerste-divisie/2026-2027/stand",
     "https://voetbalindebollenstreek.nl/quick-boys-nipt-langs-jong-sparta/"
    ],
-   "tv_detail": "ESPN 3"
+   "tv_detail": "ESPN 3",
+   "result": "2-0",
+   "winner": "FC Eindhoven"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-02-fortuna-sittard-fc-twente",
@@ -1769,12 +1779,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.voetbalnieuws.nl/nieuws/2155113/speelschema-tweede-ronde-knvb-beker-programma-en-tijden-vn.html"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1785,7 +1794,10 @@
     "https://fctwente.nl/nieuws/2e-ronde-knvb-uit-tegen-fortuna-sittard",
     "https://www.twenteinsite.nl/fc-twente-nieuws/programma-tweede-ronde-knvb-beker-fc-twente-wel-psv-feyenoord-en-az-deze-week-niet-in-actie"
    ],
-   "tv_detail": "ESPN 1 / Star Channel"
+   "tv_detail": "ESPN 1 / Star Channel",
+   "venue": "Fortuna Sittard Stadion",
+   "result": "1-0",
+   "winner": "Fortuna Sittard"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-03-fc-emmen-fc-utrecht",
@@ -1801,12 +1813,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1817,7 +1828,9 @@
     "https://voetbal.headliner.nl/item/vak-p-eindelijk-weer-een-driepunter-voor-fc-utrecht-nieuws030-5665",
     "https://sportspoule.com/blog/knvb-beker-2026-2027-programma-voorspellen"
    ],
-   "tv_detail": "ESPN 2"
+   "tv_detail": "ESPN 2",
+   "result": "2-5",
+   "winner": "FC Utrecht"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-03-roda-jc-rkav-volendam",
@@ -1833,12 +1846,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1849,7 +1861,9 @@
     "https://www.nhnieuws.nl/nieuws/365687/samenvatting-rkav-volendam-zet-opmars-voort-en-is-ook-te-sterk-voor-afc",
     "https://drimble.nl/regio/overijssel/zwolle/108461487/rkav-volendam-treft-roda-jc-in-tweede-ronde-knvb-beker.html"
    ],
-   "tv_detail": "ESPN 3"
+   "tv_detail": "ESPN 3",
+   "result": "2-2",
+   "winner": "RKAV Volendam"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-03-ajax-fc-den-bosch",
@@ -1865,12 +1879,11 @@
    "nl": true,
    "sources": [
     "https://www.eurojackpotknvbbeker.nl/",
-    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma",
-    "https://www.vi.nl/nieuws/knvb-beker-op-tv-op-deze-zender-komt-jouw-favoriete-club-deze-week"
+    "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/programma"
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -1883,7 +1896,10 @@
     "https://www.livesoccertv.com/teams/netherlands/den-bosch/",
     "https://www.voetbalnieuws.nl/nieuws/2164934/waar-en-hoe-laat-kun-je-ajax-fc-den-bosch-kijken-vn.html"
    ],
-   "tv_detail": "ESPN 1 / Star Channel"
+   "tv_detail": "ESPN 1 / Star Channel",
+   "venue": "Johan Cruijff ArenA",
+   "result": "5-2",
+   "winner": "Ajax"
   },
   {
    "id": "wb3-heerenveen-dag1",
@@ -1897,17 +1913,21 @@
    "broadcaster": "nos",
    "nl": true,
    "sources": [
-    "https://thialf.nl/evenementen/kalender?news_id=1228897",
-    "https://schaatsgekkies.nl/2026/11/25/programma-schaatsen-wereldbeker-world-cup-3-heerenveen-thialf/",
+    "https://schaatsgekkies.nl/2026/12/03/programma-schaatsen-wereldbeker-world-cup-3-heerenveen-thialf/",
+    "https://www.meemetoranje.nl/schaatsen/nieuws/world-cup-schaatsen-thialf-heerenveen-2026-programma-deelnemers/",
     "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/"
    ],
-   "source": "https://thialf.nl/evenementen/kalender?news_id=1228897",
+   "source": "https://schaatsgekkies.nl/2026/12/03/programma-schaatsen-wereldbeker-world-cup-3-heerenveen-thialf/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
-   "preview": ""
+   "preview": "",
+   "participants": [
+    "Joy Beune",
+    "Angel Daleman"
+   ]
   },
   {
    "id": "fd-558812",
@@ -1923,7 +1943,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-04T19:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -1943,17 +1963,17 @@
    "broadcaster": "ziggo",
    "tv_detail": "Ziggo Sport 1 en Ziggo Sport 4",
    "page": "nederland-tsjechie-handbal-2026-12-04",
-   "source": "https://www.eurohandball.com/en/club/fvy58zk8YYNg2yyR02lWhw/Netherlands/",
+   "source": "https://ehfeuro.eurohandball.com/news/en/womens-ehf-euro-2026-when-and-where-are-the-games/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "participants": [
     "Nederland"
    ],
    "sources": [
-    "https://www.eurohandball.com/en/club/fvy58zk8YYNg2yyR02lWhw/Netherlands/",
+    "https://ehfeuro.eurohandball.com/news/en/womens-ehf-euro-2026-when-and-where-are-the-games/",
     "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/",
-    "https://ehfeuro.eurohandball.com/news/en/womens-ehf-euro-2026-when-and-where-are-the-games/"
+    "https://www.ziggosport.nl/ekhandbal2026/"
    ],
    "confirmed_by": [
     "ai"
@@ -1977,17 +1997,20 @@
    "broadcaster": "nos",
    "nl": true,
    "sources": [
-    "https://thialf.nl/evenementen/kalender?news_id=1228897",
-    "https://schaatsgekkies.nl/2026/11/25/programma-schaatsen-wereldbeker-world-cup-3-heerenveen-thialf/",
+    "https://schaatsgekkies.nl/2026/12/03/programma-schaatsen-wereldbeker-world-cup-3-heerenveen-thialf/",
+    "https://www.meemetoranje.nl/schaatsen/nieuws/world-cup-schaatsen-thialf-heerenveen-2026-programma-deelnemers/",
     "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/"
    ],
-   "source": "https://thialf.nl/evenementen/kalender?news_id=1228897",
+   "source": "https://schaatsgekkies.nl/2026/12/03/programma-schaatsen-wereldbeker-world-cup-3-heerenveen-thialf/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
-   "preview": ""
+   "preview": "",
+   "participants": [
+    "Joy Beune"
+   ]
   },
   {
    "sport": "f1",
@@ -2002,7 +2025,7 @@
    "round": "Race 23, kwalificatie",
    "start": "2026-12-05T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -2024,7 +2047,7 @@
    "page": "willem-ii-feyenoord-2026-12-05",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -2053,12 +2076,12 @@
    "broadcaster": "nos",
    "nl": true,
    "sources": [
-    "https://www.onsoranje.nl/nieuws/nederlands-elftal-vrouwen/82808/oranje-v-treft-duitsland-zweden-en-schotland-nations-league",
-    "https://nos.nl/artikel/2640784-oranjevrouwen-bereiden-zich-voor-op-laatste-horde-voor-wk-tweeluik-tegen-slovenie"
+    "https://www.onsoranje.nl/teams/207834/overzicht",
+    "https://nos.nl/artikel/2641855-oranje-zet-reuzenstap-naar-wk-2027-met-ruime-zege-in-slovenie-1-4-zaterdag-return"
    ],
-   "source": "https://www.onsoranje.nl/nieuws/nederlands-elftal-vrouwen/82808/oranje-v-treft-duitsland-zweden-en-schotland-nations-league",
+   "source": "https://www.onsoranje.nl/teams/207834/overzicht",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -2084,7 +2107,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-05T17:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2103,15 +2126,16 @@
    "tv_detail": "HBO Max (Sport add-on)",
    "nl": false,
    "sources": [
-    "https://www.ziggo.nl/entertainment/sport/ufc",
-    "https://www.tapology.com/fightcenter/promotions/1-ultimate-fighting-championship-ufc"
+    "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
+    "https://www.ufc.com/news/updates-ufc-saudi-arabia",
+    "https://www.ziggo.nl/entertainment/sport/ufc"
    ],
    "status": "gepland",
-   "checked_at": "2026-11-30T21:50:52Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
-   "source": "https://www.ziggo.nl/entertainment/sport/ufc"
+   "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026"
   },
   {
    "id": "ere-2026-12-05-az-psv",
@@ -2130,7 +2154,7 @@
    "page": "az-psv-2026-12-05",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -2157,7 +2181,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-05T20:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2177,7 +2201,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-06T11:15:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2198,7 +2222,7 @@
    "page": "gp-abu-dhabi-2026",
    "source": "https://en.wikipedia.org/wiki/2026_Abu_Dhabi_Grand_Prix",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "confirmed_by": [
     "jolpica"
@@ -2227,7 +2251,7 @@
    "page": "ajax-fc-utrecht-2026-12-06",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -2254,7 +2278,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-06T13:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2272,13 +2296,13 @@
    "broadcaster": "nos",
    "nl": true,
    "sources": [
-    "https://thialf.nl/evenementen/kalender?news_id=1228897",
     "https://nos.nl/livestream/2630061-schaatsen-wereldbeker-heerenveen",
+    "https://schaatsgekkies.nl/2026/12/03/programma-schaatsen-wereldbeker-world-cup-3-heerenveen-thialf/",
     "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/"
    ],
-   "source": "https://thialf.nl/evenementen/kalender?news_id=1228897",
+   "source": "https://nos.nl/livestream/2630061-schaatsen-wereldbeker-heerenveen",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -2287,6 +2311,14 @@
     "https://schaatsgekkies.nl/2026/12/02/programma-schaatsen-wereldbeker-world-cup-3-heerenveen-thialf/",
     "https://www.meemetoranje.nl/schaatsen/nieuws/world-cup-schaatsen-thialf-heerenveen-2026-programma-deelnemers/",
     "https://en.wikipedia.org/wiki/Thialf"
+   ],
+   "participants": [
+    "Femke Kok",
+    "Angel Daleman",
+    "Suzanne Schulting",
+    "Johan Talsma",
+    "Stefan Westenbroek",
+    "Kayo Vos"
    ]
   },
   {
@@ -2303,7 +2335,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-06T15:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2321,21 +2353,27 @@
    "note": "Oranje zit in pot 1. Bij de loting worden alle UEFA-landen (behalve Rusland) verdeeld over twaalf groepen van vier of vijf landen.",
    "source": "https://www.uefa.com/euro2028/news/02ab-220f53285777-d06eb4905ec1-1000--uefa-euro-2028-qualifying-draw/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "participants": [
     "Nederland"
    ],
    "sources": [
     "https://www.uefa.com/euro2028/news/02ab-220f53285777-d06eb4905ec1-1000--uefa-euro-2028-qualifying-draw/",
-    "https://www.ek2028voetbal.com/ek-2028-kwalificatie-loting",
-    "https://www.ek2028-voetbal.nl/loting-ek-2028-kwalificatie/"
+    "https://www.voetbalnieuws.nl/nieuws/2165445/waar-en-hoe-laat-is-de-loting-voor-de-ek-kwalificatie-2028.html",
+    "https://www.ek2028voetbal.com/ek-2028-kwalificatie-loting"
    ],
    "confirmed_by": [
     "ai"
    ],
    "page": "loting-ek-2028-kwalificatie",
-   "h1": "Hoe laat is de loting voor de EK-kwalificatie?"
+   "h1": "Hoe laat is de loting voor de EK-kwalificatie?",
+   "preview": "Nederland zit bij de loting in Belfast in pot 1 en ontloopt daardoor onder meer Spanje, Engeland, Portugal, Frankrijk en Duitsland. Oranje eindigde in de top drie van zijn Nations League-poule en speelt in maart 2027 nog een kwartfinale, waardoor de groepsgrootte vier of vijf kan zijn. De groepswinnaars en de acht beste nummers twee gaan rechtstreeks naar het EK.",
+   "preview_sources": [
+    "https://www.vi.nl/nieuws/loting-ek-kwalificatie-komt-eraan-dit-is-de-potindeling",
+    "https://www.voetbalprimeur.nl/nieuws/2160216/nederland-ontloopt-meerdere-toplanden-bij-loting-voor-kwalificatie-ek-2028.html",
+    "https://www.uefa.com/euro2028/news/02ab-222391e639b1-eada623fd7a9-1000--uefa-euro-2028-qualifying-group-stage-draw-all-you-need-to/"
+   ]
   },
   {
    "id": "ekh-nl-oostenrijk",
@@ -2351,20 +2389,26 @@
    "broadcaster": "ziggo",
    "tv_detail": "Ziggo Sport 4",
    "page": "nederland-oostenrijk-handbal-2026-12-06",
-   "source": "https://www.eurohandball.com/en/club/fvy58zk8YYNg2yyR02lWhw/Netherlands/",
+   "source": "https://ehfeuro.eurohandball.com/news/en/womens-ehf-euro-2026-when-and-where-are-the-games/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "participants": [
     "Nederland"
    ],
    "sources": [
-    "https://www.eurohandball.com/en/club/fvy58zk8YYNg2yyR02lWhw/Netherlands/",
+    "https://ehfeuro.eurohandball.com/news/en/womens-ehf-euro-2026-when-and-where-are-the-games/",
     "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/",
-    "https://www.ziggo.nl/entertainment/sport/handbal/ek-handbal/kijken"
+    "https://www.ziggosport.nl/ekhandbal2026/"
    ],
    "confirmed_by": [
     "ai"
+   ],
+   "preview": "Nederland plaatste zich ongeslagen voor het EK, terwijl Oostenrijk bij het WK eind 2025 achttiende werd. In de groepsfase van dat WK won Nederland met 34-22 van Oostenrijk. In poule D gaan alleen de nummers een en twee door naar de hoofdronde in Katowice.",
+   "preview_sources": [
+    "https://handbal.nl/loting-ek-handbal-teamnl-handbaldames-bekend/",
+    "https://www.handbalstartpunt.nl/nieuws/ek-vrouwen-2026-nederland-speelt-in-brno/",
+    "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/"
    ]
   },
   {
@@ -2384,8 +2428,9 @@
    "page": "viking-feyenoord-2026-12-08",
    "source": "https://www.football-data.org",
    "start": "2026-12-08T17:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
+    "ai",
     "football-data"
    ],
    "matchday": 6
@@ -2404,17 +2449,17 @@
    "broadcaster": "ziggo",
    "tv_detail": "Ziggo Sport (kanaal volgt)",
    "page": "nederland-kroatie-handbal-2026-12-08",
-   "source": "https://www.eurohandball.com/en/club/fvy58zk8YYNg2yyR02lWhw/Netherlands/",
+   "source": "https://www.eurohandball.com/en/team/fvy58zk8YYNg2yyR02lWhw/Netherlands/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "participants": [
     "Nederland"
    ],
    "sources": [
-    "https://www.eurohandball.com/en/club/fvy58zk8YYNg2yyR02lWhw/Netherlands/",
+    "https://www.eurohandball.com/en/team/fvy58zk8YYNg2yyR02lWhw/Netherlands/",
     "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/",
-    "https://www.ziggo.nl/entertainment/sport/handbal/ek-handbal/kijken"
+    "https://www.ziggosport.nl/ekhandbal2026/"
    ],
    "confirmed_by": [
     "ai"
@@ -2437,8 +2482,9 @@
    "page": "psv-atletico-madrid-2026-12-09",
    "source": "https://www.football-data.org",
    "start": "2026-12-09T20:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
+    "ai",
     "football-data"
    ],
    "venue": "Philips Stadion",
@@ -2449,6 +2495,60 @@
     "https://www.uefa.com/uefachampionsleague/"
    ],
    "matchday": 6
+  },
+  {
+   "id": "voetbal-europa-league-2026-12-10-ararat-armenia-nec",
+   "sport": "clubs",
+   "tournament": "clubs",
+   "title": "Ararat-Armenia – NEC",
+   "start": "2026-12-10T17:45:00Z",
+   "round": "Europa League, competitiefase speelronde 6",
+   "city": "Jerevan",
+   "venue": "Vazgen Sargsyan Republican Stadium",
+   "participants": [
+    "NEC"
+   ],
+   "home": "Ararat-Armenia",
+   "away": "NEC",
+   "broadcaster": "ziggo",
+   "nl": true,
+   "sources": [
+    "https://www.ziggo.nl/entertainment/sport/voetbal/europa-league/programma",
+    "https://www.ziggosport.nl/ararat-armenia-n-e-c-kijken/"
+   ],
+   "source": "https://www.ziggo.nl/entertainment/sport/voetbal/europa-league/programma",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ]
+  },
+  {
+   "id": "voetbal-europa-league-2026-12-10-az-sturm-graz",
+   "sport": "clubs",
+   "tournament": "clubs",
+   "title": "AZ – Sturm Graz",
+   "start": "2026-12-10T17:45:00Z",
+   "round": "Europa League, competitiefase speelronde 6",
+   "city": "Alkmaar",
+   "venue": "AFAS Stadion",
+   "participants": [
+    "AZ"
+   ],
+   "home": "AZ",
+   "away": "Sturm Graz",
+   "broadcaster": "ziggo",
+   "nl": true,
+   "sources": [
+    "https://www.ziggo.nl/entertainment/sport/voetbal/europa-league/programma",
+    "https://www.ziggosport.nl/uefa-europa-league/hoe-kijk-ik-az/"
+   ],
+   "source": "https://www.ziggo.nl/entertainment/sport/voetbal/europa-league/programma",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ]
   },
   {
    "id": "voetbal-conference-league-2026-12-10-sint-truiden-ajax",
@@ -2467,12 +2567,12 @@
    "broadcaster": "ziggo",
    "nl": true,
    "sources": [
-    "https://www.uefa.com/uefaconferenceleague/",
-    "https://www.espn.nl/"
+    "https://www.ziggo.nl/entertainment/sport/voetbal/conference-league/sint-truidense-vv-ajax-10-12-2026",
+    "https://www.ajaxclub.nl/wedstrijd/sint-truidense-ajax-10-12-2026/"
    ],
-   "source": "https://www.uefa.com/uefaconferenceleague/",
+   "source": "https://www.ziggo.nl/entertainment/sport/voetbal/conference-league/sint-truidense-vv-ajax-10-12-2026",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ]
@@ -2491,7 +2591,7 @@
    "broadcaster": "ziggo",
    "source": "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "venue": "Spodek Arena",
    "participants": [
@@ -2499,7 +2599,6 @@
    ],
    "sources": [
     "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/",
-    "https://ehfeuro.eurohandball.com/news/en/womens-ehf-euro-2026-in-katowice-schedule-teams-and-tickets/",
     "https://ehfeuro.eurohandball.com/news/en/womens-ehf-euro-2026-when-and-where-are-the-games/"
    ],
    "confirmed_by": [
@@ -2524,7 +2623,7 @@
    ],
    "source": "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ]
@@ -2592,7 +2691,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-12T15:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2615,11 +2714,17 @@
     "https://glorykickboxing.com/watch"
    ],
    "status": "gepland",
-   "checked_at": "2026-11-30T21:50:52Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
-   "source": "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
+   "source": "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica",
+   "participants": [
+    "Donovan Wisse",
+    "Tarik Khbabez",
+    "Mory Kromah",
+    "Mohamed Touchassie"
+   ]
   },
   {
    "id": "fd-558809",
@@ -2635,7 +2740,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-12T17:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2655,16 +2760,22 @@
    "nl": true,
    "index": true,
    "sources": [
-    "https://glorykickboxing.com/watch",
-    "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
+    "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica",
+    "https://glorykickboxing.com/watch"
    ],
    "note": "De uitzending begint om 17:45 op KIJK met de voorrondes (vanaf 18:00 ook op Veronica). De main card start rond 20:00. Main event: Mory Kromah verdedigt de zwaargewichttitel tegen Antonio Plazibat. Ook op de kaart: Donovan Wisse, Tarik Khbabez en een welterweight grand prix.",
    "status": "gepland",
-   "checked_at": "2026-11-30T21:50:52Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
-   "source": "https://glorykickboxing.com/watch"
+   "source": "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica",
+   "participants": [
+    "Mory Kromah",
+    "Donovan Wisse",
+    "Tarik Khbabez",
+    "Mohamed Touchassie"
+   ]
   },
   {
    "id": "fd-558802",
@@ -2680,34 +2791,11 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-12T20:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
    "matchday": 16
-  },
-  {
-   "id": "cx-wb-2026-12-13",
-   "sport": "veldrijden",
-   "tournament": "veldrijden",
-   "title": "Wereldbeker veldrijden Glasgow",
-   "date": "2026-12-13",
-   "round": "Wereldbeker 2026-27 (manche 3)",
-   "city": "Glasgow (Schotland)",
-   "venue": "Kelvingrove Park",
-   "participants": [],
-   "broadcaster": "nos",
-   "nl": true,
-   "sources": [
-    "https://www.ucicyclocrossworldcup.com/en/news/uci-cyclo-cross-world-cup-returns-to-great-britain",
-    "https://sporza.be/nl/2026/03/04/glasgow-vult-het-laatste-gaatje-op-de-wb-veldritkalender-nieuw~1772612937875/"
-   ],
-   "source": "https://www.ucicyclocrossworldcup.com/en/news/uci-cyclo-cross-world-cup-returns-to-great-britain",
-   "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
-   "confirmed_by": [
-    "ai"
-   ]
   },
   {
    "id": "ufc-335",
@@ -2724,16 +2812,19 @@
    "index": true,
    "time_note": "nacht van zaterdag op zondag",
    "sources": [
-    "https://www.ziggo.nl/entertainment/sport/ufc",
-    "https://www.postwrestling.com/2026/08/25/ufc-335-ufc-336-dates-and-locations-confirmed-to-close-out-2026/"
+    "https://www.ufc.com/event/ufc-335",
+    "https://www.ziggo.nl/entertainment/sport/ufc"
    ],
    "status": "gepland",
-   "checked_at": "2026-11-30T21:50:52Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
-   "source": "https://www.ziggo.nl/entertainment/sport/ufc",
-   "note": "UFC 335 in de T-Mobile Arena in Las Vegas valt in de nacht van zaterdag 12 op zondag 13 december. De prelims beginnen ongeveer twee uur voor de main card. Main event: Charles Oliveira tegen Diego Lopes. Er staat geen Nederlander op de kaart."
+   "source": "https://www.ufc.com/event/ufc-335",
+   "note": "UFC 335 in de T-Mobile Arena in Las Vegas valt in de nacht van zaterdag 12 op zondag 13 december. De prelims beginnen ongeveer twee uur voor de main card. Main event: Charles Oliveira tegen Diego Lopes. Er staat geen Nederlander op de kaart.",
+   "participants": [
+    "Damian Pinas"
+   ]
   },
   {
    "id": "ere-2026-12-13-psv-telstar",
@@ -2752,12 +2843,35 @@
    "page": "psv-telstar-2026-12-13",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
    ],
    "matchday": 16
+  },
+  {
+   "id": "cx-wb-2026-12-13-vrouwen",
+   "sport": "veldrijden",
+   "tournament": "veldrijden",
+   "title": "Wereldbeker veldrijden Glasgow – elite vrouwen",
+   "start": "2026-12-13T12:40:00Z",
+   "round": "Wereldbeker 2026-27 (manche 3)",
+   "city": "Glasgow (Schotland)",
+   "venue": "Kelvingrove Park",
+   "participants": [],
+   "broadcaster": "nos",
+   "nl": true,
+   "sources": [
+    "https://www.britishcycling.org.uk/cyclocross/worldcup/spectator-information",
+    "https://www.ucicyclocrossworldcup.com/en/calendar/2026-2027/glasgow"
+   ],
+   "source": "https://www.britishcycling.org.uk/cyclocross/worldcup/spectator-information",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ]
   },
   {
    "id": "ere-2026-12-13-fc-groningen-feyenoord",
@@ -2776,7 +2890,7 @@
    "page": "fc-groningen-feyenoord-2026-12-13",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -2797,11 +2911,35 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-13T13:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
    "matchday": 16
+  },
+  {
+   "id": "cx-wb-2026-12-13",
+   "sport": "veldrijden",
+   "tournament": "veldrijden",
+   "title": "Wereldbeker veldrijden Glasgow",
+   "round": "Wereldbeker 2026-27 (manche 3)",
+   "city": "Glasgow (Schotland)",
+   "venue": "Kelvingrove Park",
+   "participants": [],
+   "broadcaster": "nos",
+   "nl": true,
+   "sources": [
+    "https://www.britishcycling.org.uk/cyclocross/worldcup/spectator-information",
+    "https://www.ucicyclocrossworldcup.com/en/calendar/2026-2027/glasgow",
+    "https://nos.nl/livestream/2629109-veldrijden-wereldbeker-glasgow-m"
+   ],
+   "source": "https://www.britishcycling.org.uk/cyclocross/worldcup/spectator-information",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "start": "2026-12-13T14:10:00Z"
   },
   {
    "id": "fd-558807",
@@ -2817,7 +2955,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-13T15:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2840,7 +2978,7 @@
    "page": "ajax-cambuur-2026-12-13",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -2881,13 +3019,14 @@
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
    "clubs": [
     "feyenoord"
-   ]
+   ],
+   "venue": "Sportpark Panhuis"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-16-hsv-hoek-az",
@@ -2907,11 +3046,12 @@
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "venue": "Sportpark Denoek"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-16-psv-vitesse",
@@ -2932,7 +3072,7 @@
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
@@ -2958,11 +3098,12 @@
    ],
    "source": "https://www.eurojackpotknvbbeker.nl/",
    "status": "gepland",
-   "checked_at": "2026-11-30T08:18:27Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
-   "clubs": []
+   "clubs": [],
+   "venue": "Sportpark De Koerbelt"
   },
   {
    "id": "ecl-2026-12-17-ajax-getafe",
@@ -2976,11 +3117,23 @@
    "away": "Getafe",
    "round": "Conference League, competitiefase",
    "broadcaster": "ziggo",
-   "source": "https://www.ziggo.nl/entertainment/sport/voetbal/ajax-kijken/ajax-wedstrijden",
+   "source": "https://www.ajaxclub.nl/programma/",
    "status": "gepland",
    "nl": true,
-   "checked_at": "2026-11-25T18:40:00Z",
-   "start": "2026-12-17T20:00:00Z"
+   "checked_at": "2026-12-04T06:18:58Z",
+   "start": "2026-12-17T20:00:00Z",
+   "city": "Amsterdam",
+   "venue": "Johan Cruijff ArenA",
+   "participants": [
+    "Ajax"
+   ],
+   "sources": [
+    "https://www.ajaxclub.nl/programma/",
+    "https://www.vi.nl/nieuws/dit-is-het-speelschema-van-ajax-in-de-conference-league"
+   ],
+   "confirmed_by": [
+    "ai"
+   ]
   },
   {
    "id": "ekh-hf",
@@ -2995,7 +3148,7 @@
    "source": "https://ehfeuro.eurohandball.com/news/en/ehf-confirms-throw-off-times-for-women-s-ehf-euro-2026/",
    "nl": false,
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "venue": "Spodek Arena",
    "sources": [
     "https://ehfeuro.eurohandball.com/news/en/ehf-confirms-throw-off-times-for-women-s-ehf-euro-2026/",
@@ -3019,7 +3172,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-18T19:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3035,13 +3188,13 @@
    "round": "Wereldbeker 2026-27 (manche 4)",
    "city": "Antwerpen",
    "time_note": "Starttijden volgen in de week van de wedstrijd",
-   "source": "https://www.cyclingnews.com/pro-cycling/racing/great-britain-captures-calendar-spot-for-2026-27-uci-cyclo-cross-world-cup-with-glasgow-confirmed-as-host/",
+   "source": "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "broadcaster": "nos",
    "sources": [
-    "https://www.cyclingnews.com/pro-cycling/racing/great-britain-captures-calendar-spot-for-2026-27-uci-cyclo-cross-world-cup-with-glasgow-confirmed-as-host/",
+    "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
     "https://sporza.be/nl/2026/01/30/met-tsjechische-opener-bij-kunstlicht-op-oude-mijnsite-ontdek-de-wereldbeker-kalender-veldrijden-van-volgend-seizoen~1769798773077/"
    ],
    "confirmed_by": [
@@ -3062,7 +3215,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-19T15:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3082,7 +3235,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-19T17:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3102,7 +3255,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-19T20:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3118,13 +3271,13 @@
    "round": "Wereldbeker 2026-27 (manche 5)",
    "city": "Koksijde",
    "time_note": "Starttijden volgen in de week van de wedstrijd",
-   "source": "https://www.cyclingnews.com/pro-cycling/racing/great-britain-captures-calendar-spot-for-2026-27-uci-cyclo-cross-world-cup-with-glasgow-confirmed-as-host/",
+   "source": "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "broadcaster": "nos",
    "sources": [
-    "https://www.cyclingnews.com/pro-cycling/racing/great-britain-captures-calendar-spot-for-2026-27-uci-cyclo-cross-world-cup-with-glasgow-confirmed-as-host/",
+    "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
     "https://sporza.be/nl/2026/01/30/met-tsjechische-opener-bij-kunstlicht-op-oude-mijnsite-ontdek-de-wereldbeker-kalender-veldrijden-van-volgend-seizoen~1769798773077/"
    ],
    "confirmed_by": [
@@ -3171,7 +3324,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-20T11:15:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3194,7 +3347,7 @@
    "page": "feyenoord-fc-twente-2026-12-20",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -3215,7 +3368,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-20T13:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3238,7 +3391,7 @@
    "page": "go-ahead-eagles-ajax-2026-12-20",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -3258,7 +3411,7 @@
    "source": "https://ehfeuro.eurohandball.com/news/en/ehf-confirms-throw-off-times-for-women-s-ehf-euro-2026/",
    "nl": false,
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "venue": "Spodek Arena",
    "sources": [
     "https://ehfeuro.eurohandball.com/news/en/ehf-confirms-throw-off-times-for-women-s-ehf-euro-2026/",
@@ -3285,7 +3438,7 @@
    "page": "psv-pec-zwolle-2026-12-20",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -3346,39 +3499,14 @@
    "round": "Wereldbeker 2026-27 (manche 7)",
    "city": "Namen",
    "time_note": "Starttijden volgen in de week van de wedstrijd",
-   "source": "https://www.cyclingnews.com/pro-cycling/racing/great-britain-captures-calendar-spot-for-2026-27-uci-cyclo-cross-world-cup-with-glasgow-confirmed-as-host/",
+   "source": "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "broadcaster": "nos",
    "sources": [
-    "https://www.cyclingnews.com/pro-cycling/racing/great-britain-captures-calendar-spot-for-2026-27-uci-cyclo-cross-world-cup-with-glasgow-confirmed-as-host/",
+    "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
     "https://sporza.be/nl/2026/01/30/met-tsjechische-opener-bij-kunstlicht-op-oude-mijnsite-ontdek-de-wereldbeker-kalender-veldrijden-van-volgend-seizoen~1769798773077/"
-   ],
-   "confirmed_by": [
-    "ai"
-   ]
-  },
-  {
-   "id": "nk-allround-sprint",
-   "sport": "schaatsen",
-   "tournament": "schaatsen",
-   "title": "NK allround & sprint",
-   "date": "2026-12-27",
-   "end_date": "2026-12-28",
-   "time_known": false,
-   "round": "NK",
-   "city": "Heerenveen",
-   "source": "https://www.schaatsen.nl/schaatsfan/tickets/langebaanschaatstickets/",
-   "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
-   "nl": true,
-   "venue": "Thialf",
-   "broadcaster": "nos",
-   "sources": [
-    "https://www.schaatsen.nl/schaatsfan/tickets/langebaanschaatstickets/",
-    "https://www.schaatsen.nl/langebaan/uitslagen-langebaan-2026-2027/programma-en-uitslagen-nk-allround-sprint/",
-    "https://thialf.nl/evenementen"
    ],
    "confirmed_by": [
     "ai"
@@ -3411,6 +3539,51 @@
    ]
   },
   {
+   "id": "nk-allround-sprint",
+   "sport": "schaatsen",
+   "tournament": "schaatsen",
+   "title": "NK allround & sprint",
+   "end_date": "2026-12-28",
+   "round": "NK",
+   "city": "Heerenveen",
+   "source": "https://thialf.nl/evenementen/kalender?news_id=1228899",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "nl": true,
+   "venue": "Thialf",
+   "broadcaster": "nos",
+   "sources": [
+    "https://thialf.nl/evenementen/kalender?news_id=1228899",
+    "https://www.schaatsen.nl/schaatsfan/evenementen/"
+   ],
+   "confirmed_by": [
+    "ai"
+   ],
+   "start": "2026-12-27T09:50:00Z"
+  },
+  {
+   "id": "nk-allround-sprint-dag2",
+   "sport": "schaatsen",
+   "tournament": "schaatsen",
+   "title": "NK allround & sprint – dag 2",
+   "start": "2026-12-28T09:25:00Z",
+   "round": "NK",
+   "city": "Heerenveen",
+   "venue": "Thialf",
+   "broadcaster": "nos",
+   "nl": true,
+   "sources": [
+    "https://thialf.nl/evenementen/kalender?news_id=1228899",
+    "https://www.schaatsen.nl/schaatsfan/evenementen/"
+   ],
+   "source": "https://thialf.nl/evenementen/kalender?news_id=1228899",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ]
+  },
+  {
    "id": "cx-wb-2026-12-29",
    "sport": "veldrijden",
    "tournament": "veldrijden",
@@ -3420,13 +3593,13 @@
    "round": "Wereldbeker 2026-27 (manche 8)",
    "city": "Besançon (Frankrijk)",
    "time_note": "Starttijden volgen in de week van de wedstrijd",
-   "source": "https://www.cyclingnews.com/pro-cycling/racing/great-britain-captures-calendar-spot-for-2026-27-uci-cyclo-cross-world-cup-with-glasgow-confirmed-as-host/",
+   "source": "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "broadcaster": "nos",
    "sources": [
-    "https://www.cyclingnews.com/pro-cycling/racing/great-britain-captures-calendar-spot-for-2026-27-uci-cyclo-cross-world-cup-with-glasgow-confirmed-as-host/",
+    "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
     "https://sporza.be/nl/2026/01/30/met-tsjechische-opener-bij-kunstlicht-op-oude-mijnsite-ontdek-de-wereldbeker-kalender-veldrijden-van-volgend-seizoen~1769798773077/"
    ],
    "confirmed_by": [
@@ -3516,13 +3689,13 @@
    "round": "Wereldbeker 2026-27 (manche 9)",
    "city": "Zonhoven",
    "time_note": "Starttijden volgen in de week van de wedstrijd",
-   "source": "https://www.flobikes.com/articles/16379651-how-to-watch-the-2026-2027-uci-cyclo-cross-world-cup-season",
+   "source": "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "broadcaster": "nos",
    "sources": [
-    "https://www.flobikes.com/articles/16379651-how-to-watch-the-2026-2027-uci-cyclo-cross-world-cup-season",
+    "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
     "https://sporza.be/nl/2026/01/30/met-tsjechische-opener-bij-kunstlicht-op-oude-mijnsite-ontdek-de-wereldbeker-kalender-veldrijden-van-volgend-seizoen~1769798773077/"
    ],
    "confirmed_by": [
@@ -3563,13 +3736,13 @@
    "city": "Heerenveen",
    "source": "https://www.schaatsen.nl/kalender/isu-ek-allround-sprint-2027/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "start": "2027-01-08T17:55:00Z",
    "broadcaster": "nos",
    "sources": [
     "https://www.schaatsen.nl/kalender/isu-ek-allround-sprint-2027/",
-    "https://thialf.nl/evenementen/kalender?news_id=1228902",
+    "https://www.teamnl.org/toernooien/ek-allround-en-sprint-schaatsen-2027",
     "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/"
    ],
    "confirmed_by": [
@@ -3590,7 +3763,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-08T19:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3609,12 +3782,12 @@
    "nl": true,
    "sources": [
     "https://www.schaatsen.nl/kalender/isu-ek-allround-sprint-2027/",
-    "https://thialf.nl/evenementen/kalender?news_id=1228902",
+    "https://www.teamnl.org/toernooien/ek-allround-en-sprint-schaatsen-2027",
     "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/"
    ],
    "source": "https://www.schaatsen.nl/kalender/isu-ek-allround-sprint-2027/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ]
@@ -3633,7 +3806,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T15:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3653,7 +3826,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T17:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3676,7 +3849,7 @@
    "page": "willem-ii-ajax-2027-01-09",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T19:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3696,7 +3869,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T20:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3716,7 +3889,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T11:15:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3735,12 +3908,12 @@
    "nl": true,
    "sources": [
     "https://www.schaatsen.nl/kalender/isu-ek-allround-sprint-2027/",
-    "https://thialf.nl/evenementen/kalender?news_id=1228902",
+    "https://www.teamnl.org/toernooien/ek-allround-en-sprint-schaatsen-2027",
     "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/"
    ],
    "source": "https://www.schaatsen.nl/kalender/isu-ek-allround-sprint-2027/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ]
@@ -3763,7 +3936,7 @@
    "page": "feyenoord-psv-2027-01-10",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T13:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3783,7 +3956,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T13:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3803,7 +3976,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T15:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3840,7 +4013,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-15T19:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -3860,7 +4033,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T15:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -3903,7 +4076,7 @@
    "page": "excelsior-feyenoord-2027-01-16",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T17:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3924,7 +4097,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T19:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -3946,7 +4119,7 @@
    "page": "fortuna-sittard-psv-2027-01-16",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T20:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3962,18 +4135,44 @@
    "round": "Wereldbeker 2026-27 (manche 10)",
    "city": "Benidorm (Spanje)",
    "time_note": "Starttijden volgen in de week van de wedstrijd",
-   "source": "https://www.flobikes.com/articles/16379651-how-to-watch-the-2026-2027-uci-cyclo-cross-world-cup-season",
+   "source": "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "broadcaster": "nos",
    "sources": [
-    "https://www.flobikes.com/articles/16379651-how-to-watch-the-2026-2027-uci-cyclo-cross-world-cup-season",
+    "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
     "https://sporza.be/nl/2026/01/30/met-tsjechische-opener-bij-kunstlicht-op-oude-mijnsite-ontdek-de-wereldbeker-kalender-veldrijden-van-volgend-seizoen~1769798773077/"
    ],
    "confirmed_by": [
     "ai"
    ]
+  },
+  {
+   "id": "ufc-fight-night-dallas-2027-01-16",
+   "sport": "ufc",
+   "tournament": "ufc",
+   "title": "UFC Fight Night: Rodriguez – Garcia",
+   "start": "2027-01-17T01:00:00Z",
+   "round": "Fight Night",
+   "city": "Dallas",
+   "venue": "American Airlines Center",
+   "broadcaster": "hbo",
+   "tv_detail": "HBO Max (Sport add-on)",
+   "nl": false,
+   "time_note": "nacht van zaterdag op zondag",
+   "sources": [
+    "https://www.paramountplus.com/sneak-peak/ufc-schedule-fights-events-2027/",
+    "https://www.ufcschedule.org/2027",
+    "https://www.ziggo.nl/entertainment/sport/ufc"
+   ],
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ],
+   "source": "https://www.paramountplus.com/sneak-peak/ufc-schedule-fights-events-2027/",
+   "note": "UFC Dallas valt in de nacht van zaterdag 16 op zondag 17 januari. De main card begint om 02:00 Nederlandse tijd (20:00 ET). Main event: Yair Rodriguez tegen Steve Garcia. Er is geen Nederlander op de kaart gevonden, en de kaart kan nog veranderen."
   },
   {
    "id": "fd-558782",
@@ -3990,7 +4189,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T11:15:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4010,7 +4209,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T13:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4032,7 +4231,7 @@
    "page": "ajax-fc-groningen-2027-01-17",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T13:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4053,7 +4252,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T15:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4075,7 +4274,7 @@
    "page": "galatasaray-feyenoord-2027-01-19",
    "source": "https://www.football-data.org",
    "start": "2027-01-19T17:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4098,7 +4297,7 @@
    "page": "viking-psv-2027-01-20",
    "source": "https://www.football-data.org",
    "start": "2027-01-20T20:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4117,12 +4316,12 @@
    "broadcaster": "nos",
    "nl": true,
    "sources": [
-    "https://www.schaatsen.nl/schaatsfan/tickets/langebaanschaatstickets/",
-    "https://schaatsgekkies.nl/kalender-schaatsen-langebaan-allround-sprint-wedstrijden-wk-ek-world-cup-nk-olympische-spelen/"
+    "https://www.schaatsen.nl/schaatsfan/evenementen/",
+    "https://thialf.nl/evenementen"
    ],
-   "source": "https://www.schaatsen.nl/schaatsfan/tickets/langebaanschaatstickets/",
+   "source": "https://www.schaatsen.nl/schaatsfan/evenementen/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ]
@@ -4137,13 +4336,13 @@
    "round": "Wereldbeker 2026-27 (manche 11)",
    "city": "Hamme",
    "time_note": "Starttijden volgen in de week van de wedstrijd",
-   "source": "https://www.flobikes.com/articles/16379651-how-to-watch-the-2026-2027-uci-cyclo-cross-world-cup-season",
+   "source": "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "nl": true,
    "broadcaster": "nos",
    "sources": [
-    "https://www.flobikes.com/articles/16379651-how-to-watch-the-2026-2027-uci-cyclo-cross-world-cup-season",
+    "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
     "https://sporza.be/nl/2026/01/30/met-tsjechische-opener-bij-kunstlicht-op-oude-mijnsite-ontdek-de-wereldbeker-kalender-veldrijden-van-volgend-seizoen~1769798773077/"
    ],
    "confirmed_by": [
@@ -4167,7 +4366,7 @@
    "page": "ajax-telstar-2027-01-23",
    "source": "https://www.football-data.org",
    "start": "2027-01-23T15:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4190,7 +4389,7 @@
    "page": "feyenoord-pec-zwolle-2027-01-23",
    "source": "https://www.football-data.org",
    "start": "2027-01-23T17:45:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4213,7 +4412,7 @@
    "page": "psv-ado-den-haag-2027-01-23",
    "source": "https://www.football-data.org",
    "start": "2027-01-23T20:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4231,12 +4430,12 @@
    "broadcaster": "nos",
    "nl": true,
    "sources": [
-    "https://www.flobikes.com/articles/16379651-how-to-watch-the-2026-2027-uci-cyclo-cross-world-cup-season",
+    "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
     "https://www.teamnl.org/toernooien/wereldbeker-veldrijden-20262027"
    ],
-   "source": "https://www.flobikes.com/articles/16379651-how-to-watch-the-2026-2027-uci-cyclo-cross-world-cup-season",
+   "source": "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ]
@@ -4259,7 +4458,7 @@
    "page": "psv-stuttgart-2027-01-27",
    "source": "https://www.football-data.org",
    "start": "2027-01-27T20:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4282,7 +4481,7 @@
    "page": "feyenoord-rb-leipzig-2027-01-27",
    "source": "https://www.football-data.org",
    "start": "2027-01-27T20:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4305,7 +4504,7 @@
    ],
    "source": "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ]
@@ -4328,7 +4527,7 @@
    "page": "willem-ii-psv-2027-01-30",
    "source": "https://www.football-data.org",
    "start": "2027-01-30T19:00:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4351,7 +4550,7 @@
    "page": "sc-heerenveen-ajax-2027-01-31",
    "source": "https://www.football-data.org",
    "start": "2027-01-31T11:15:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4374,7 +4573,7 @@
    "page": "az-feyenoord-2027-01-31",
    "source": "https://www.football-data.org",
    "start": "2027-01-31T13:30:00Z",
-   "checked_at": "2026-12-03T06:30:58Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4397,7 +4596,7 @@
    ],
    "source": "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/",
    "status": "gepland",
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ]
@@ -4413,15 +4612,19 @@
    "venue": "RTM Stage",
    "nl": true,
    "sources": [
-    "https://glorykickboxing.com/watch",
+    "https://www.ahoy.nl/agenda/sport/glory-111",
     "https://glorykickboxing.com/news/glory-launches-the-2027-glory-invitational"
    ],
    "status": "gepland",
-   "checked_at": "2026-11-30T21:50:52Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "confirmed_by": [
     "ai"
    ],
-   "source": "https://glorykickboxing.com/watch"
+   "source": "https://www.ahoy.nl/agenda/sport/glory-111",
+   "participants": [
+    "Jan Kaffa",
+    "Tariq Osaro"
+   ]
   },
   {
    "id": "hockey-pl-goldcoast",
@@ -4438,6 +4641,30 @@
    "status": "gepland",
    "checked_at": "2026-11-25T15:30:00Z",
    "nl": true
+  },
+  {
+   "id": "oranje-v-nations-league-2027-03-02-schotland-nederland",
+   "sport": "voetbal",
+   "tournament": "oranje-leeuwinnen",
+   "title": "Schotland – Nederland",
+   "date": "2027-03-02",
+   "round": "Nations League, groep A4",
+   "participants": [
+    "Nederland"
+   ],
+   "home": "Schotland",
+   "away": "Nederland",
+   "nl": true,
+   "sources": [
+    "https://www.onsoranje.nl/teams/207834/programma",
+    "https://www.onsoranje.nl/nieuws/nederlands-elftal-vrouwen/82808/oranje-v-treft-duitsland-zweden-en-schotland-nations-league"
+   ],
+   "source": "https://www.onsoranje.nl/teams/207834/programma",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ]
   },
   {
    "id": "fd-558721",
@@ -4510,6 +4737,30 @@
    "date": "2027-03-06",
    "time_known": false,
    "time_note": "Aanvangstijd volgt"
+  },
+  {
+   "id": "oranje-v-nations-league-2027-03-06-nederland-zweden",
+   "sport": "voetbal",
+   "tournament": "oranje-leeuwinnen",
+   "title": "Nederland – Zweden",
+   "date": "2027-03-06",
+   "round": "Nations League, groep A4",
+   "participants": [
+    "Nederland"
+   ],
+   "home": "Nederland",
+   "away": "Zweden",
+   "nl": true,
+   "sources": [
+    "https://www.onsoranje.nl/teams/207834/programma",
+    "https://www.onsoranje.nl/nieuws/nederlands-elftal-vrouwen/82808/oranje-v-treft-duitsland-zweden-en-schotland-nations-league"
+   ],
+   "source": "https://www.onsoranje.nl/teams/207834/programma",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ]
   },
   {
    "id": "fd-558711",
@@ -4701,16 +4952,17 @@
    "broadcaster": "nos",
    "page": "nederland-portugal-2027-03-27",
    "note": "Heenduel van de kwartfinale. De winnaar van het tweeluik speelt in juni de Final Four tegen Spanje of Frankrijk.",
-   "source": "https://www.uefa.com/uefanationsleague/news/02a2-1fea18abbcbc-456e846509e7-1000--2026-27-uefa-nations-league-all-the-league-phase-fixtures-a/",
+   "source": "https://www.onsoranje.nl/teams/185184/programma",
    "status": "gepland",
    "nl": true,
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "participants": [
     "Nederland"
    ],
    "sources": [
-    "https://www.uefa.com/uefanationsleague/news/02a2-1fea18abbcbc-456e846509e7-1000--2026-27-uefa-nations-league-all-the-league-phase-fixtures-a/",
-    "https://nieuws.nl/voetbal/oranje-ontvangt-portugal-op-27-maart-en-speelt-30-maart-uit"
+    "https://www.onsoranje.nl/teams/185184/programma",
+    "https://www.uefa.com/uefanationsleague/match/2050899--portugal-vs-netherlands/",
+    "https://www.voetbalnieuws.nl/nieuws/2161851/wanneer-speelt-nederland-weer-programma-oranje-2027.html"
    ],
    "confirmed_by": [
     "ai"
@@ -4729,14 +4981,15 @@
    "source": "https://www.uefa.com/uefanationsleague/match/2050899--portugal-vs-netherlands/",
    "status": "gepland",
    "nl": true,
-   "checked_at": "2026-11-25T18:47:12Z",
+   "checked_at": "2026-12-04T06:18:58Z",
    "start": "2027-03-30T18:45:00Z",
    "participants": [
     "Nederland"
    ],
    "sources": [
     "https://www.uefa.com/uefanationsleague/match/2050899--portugal-vs-netherlands/",
-    "https://www.uefa.com/uefanationsleague/news/02ab-2219b45e1aa6-7834fde41ea1-1000--2026-27-nations-league-quarter-finals-get-to-know-the-eight-/"
+    "https://www.onsoranje.nl/teams/185184/programma",
+    "https://www.voetbalnieuws.nl/nieuws/2161851/wanneer-speelt-nederland-weer-programma-oranje-2027.html"
    ],
    "confirmed_by": [
     "ai"
@@ -4938,6 +5191,30 @@
    "nl": true
   },
   {
+   "id": "oranje-v-nations-league-2027-04-20-duitsland-nederland",
+   "sport": "voetbal",
+   "tournament": "oranje-leeuwinnen",
+   "title": "Duitsland – Nederland",
+   "date": "2027-04-20",
+   "round": "Nations League, groep A4",
+   "participants": [
+    "Nederland"
+   ],
+   "home": "Duitsland",
+   "away": "Nederland",
+   "nl": true,
+   "sources": [
+    "https://www.onsoranje.nl/teams/207834/programma",
+    "https://www.onsoranje.nl/nieuws/nederlands-elftal-vrouwen/82808/oranje-v-treft-duitsland-zweden-en-schotland-nations-league"
+   ],
+   "source": "https://www.onsoranje.nl/teams/207834/programma",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ]
+  },
+  {
    "id": "fd-558682",
    "sport": "clubs",
    "tournament": "feyenoord",
@@ -4985,6 +5262,30 @@
    "date": "2027-04-24",
    "time_known": false,
    "time_note": "Aanvangstijd volgt"
+  },
+  {
+   "id": "oranje-v-nations-league-2027-04-24-nederland-duitsland",
+   "sport": "voetbal",
+   "tournament": "oranje-leeuwinnen",
+   "title": "Nederland – Duitsland",
+   "date": "2027-04-24",
+   "round": "Nations League, groep A4",
+   "participants": [
+    "Nederland"
+   ],
+   "home": "Nederland",
+   "away": "Duitsland",
+   "nl": true,
+   "sources": [
+    "https://www.onsoranje.nl/teams/207834/programma",
+    "https://www.onsoranje.nl/nieuws/nederlands-elftal-vrouwen/82808/oranje-v-treft-duitsland-zweden-en-schotland-nations-league"
+   ],
+   "source": "https://www.onsoranje.nl/teams/207834/programma",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ]
   },
   {
    "id": "fd-558666",
@@ -5314,6 +5615,30 @@
    "nl": true
   },
   {
+   "id": "oranje-v-nations-league-2027-06-11-zweden-nederland",
+   "sport": "voetbal",
+   "tournament": "oranje-leeuwinnen",
+   "title": "Zweden – Nederland",
+   "date": "2027-06-11",
+   "round": "Nations League, groep A4",
+   "participants": [
+    "Nederland"
+   ],
+   "home": "Zweden",
+   "away": "Nederland",
+   "nl": true,
+   "sources": [
+    "https://www.onsoranje.nl/teams/207834/programma",
+    "https://www.onsoranje.nl/nieuws/nederlands-elftal-vrouwen/82808/oranje-v-treft-duitsland-zweden-en-schotland-nations-league"
+   ],
+   "source": "https://www.onsoranje.nl/teams/207834/programma",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ]
+  },
+  {
    "id": "hockey-pl-thuis",
    "sport": "hockey",
    "tournament": "hockey",
@@ -5328,6 +5653,30 @@
    "status": "gepland",
    "checked_at": "2026-11-25T15:30:00Z",
    "nl": true
+  },
+  {
+   "id": "oranje-v-nations-league-2027-06-15-nederland-schotland",
+   "sport": "voetbal",
+   "tournament": "oranje-leeuwinnen",
+   "title": "Nederland – Schotland",
+   "date": "2027-06-15",
+   "round": "Nations League, groep A4",
+   "participants": [
+    "Nederland"
+   ],
+   "home": "Nederland",
+   "away": "Schotland",
+   "nl": true,
+   "sources": [
+    "https://www.onsoranje.nl/teams/207834/programma",
+    "https://www.onsoranje.nl/nieuws/nederlands-elftal-vrouwen/82808/oranje-v-treft-duitsland-zweden-en-schotland-nations-league"
+   ],
+   "source": "https://www.onsoranje.nl/teams/207834/programma",
+   "status": "gepland",
+   "checked_at": "2026-12-04T06:18:58Z",
+   "confirmed_by": [
+    "ai"
+   ]
   },
   {
    "id": "f1-2027-09",
