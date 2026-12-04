@@ -1,0 +1,19 @@
+name: Diagnose (wat ziet Googlebot)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Headers en robots per URL (als Googlebot en als browser)
+        run: |
+          for u in https://hoelaatbegint.nl/ https://hoelaatbegint.nl/ek-handbal-vrouwen/ https://hoelaatbegint.nl/wk-darts/ https://hoelaatbegint.nl/veldrijden/op-tv/ https://hoelaatbegint.nl/robots.txt https://hoelaatbegint.nl/sitemap.xml https://www.hoelaatbegint.nl/ http://hoelaatbegint.nl/; do
+            for ua in "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36"; do
+              echo "=== $u  [${ua:0:40}]"
+              curl -s -o /tmp/b -D - -A "$ua" --max-time 20 "$u" | grep -iE "^HTTP|x-robots|location|cf-mitigated|server|content-type|cf-cache" || true
+              grep -oiE '<meta name="robots"[^>]*>|<link rel="canonical"[^>]*>|<title>[^<]*' /tmp/b | head -3
+              echo "bytes: $(wc -c < /tmp/b)"; grep -qi "challenge\|cf-chl\|Just a moment" /tmp/b && echo "!!! CLOUDFLARE-CHALLENGE"
+            done
+          done
