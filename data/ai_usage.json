@@ -32,5 +32,21 @@
    "searches": 40,
    "usd": 3.0485
   }
+ },
+ "2026-12-06": {
+  "controle": {
+   "calls": 10,
+   "in": 612116,
+   "out": 46011,
+   "searches": 37,
+   "usd": 2.8965
+  },
+  "voorbeschouwing": {
+   "calls": 2,
+   "in": 38549,
+   "out": 2260,
+   "searches": 3,
+   "usd": 0.1795
+  }
  }
 }
