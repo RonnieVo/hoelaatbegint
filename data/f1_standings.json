@@ -1,12 +1,12 @@
 {
- "fetched_at": "2026-12-06T15:35:47+00:00",
+ "fetched_at": "2026-12-06T22:55:57+00:00",
  "source": "https://api.jolpi.ca/ergast/f1/current/",
  "season": 2026,
  "round": 23,
  "drivers": [
   {
    "pos": 1,
-   "points": 427.0,
+   "points": 442.0,
    "wins": 10,
    "name": "Andrea Kimi Antonelli",
    "nationality": "Italian",
@@ -14,15 +14,15 @@
   },
   {
    "pos": 2,
-   "points": 316.0,
-   "wins": 4,
+   "points": 341.0,
+   "wins": 5,
    "name": "Max Verstappen",
    "nationality": "Dutch",
    "team": "Red Bull"
   },
   {
    "pos": 3,
-   "points": 282.0,
+   "points": 292.0,
    "wins": 3,
    "name": "George Russell",
    "nationality": "British",
@@ -30,23 +30,23 @@
   },
   {
    "pos": 4,
-   "points": 275.0,
-   "wins": 1,
-   "name": "Lewis Hamilton",
-   "nationality": "British",
-   "team": "Ferrari"
-  },
-  {
-   "pos": 5,
-   "points": 274.0,
+   "points": 286.0,
    "wins": 3,
    "name": "Lando Norris",
    "nationality": "British",
    "team": "McLaren"
   },
   {
+   "pos": 5,
+   "points": 283.0,
+   "wins": 1,
+   "name": "Lewis Hamilton",
+   "nationality": "British",
+   "team": "Ferrari"
+  },
+  {
    "pos": 6,
-   "points": 256.0,
+   "points": 262.0,
    "wins": 1,
    "name": "Charles Leclerc",
    "nationality": "Monegasque",
@@ -54,7 +54,7 @@
   },
   {
    "pos": 7,
-   "points": 182.0,
+   "points": 200.0,
    "wins": 0,
    "name": "Oscar Piastri",
    "nationality": "Australian",
@@ -62,7 +62,7 @@
   },
   {
    "pos": 8,
-   "points": 126.0,
+   "points": 130.0,
    "wins": 0,
    "name": "Isack Hadjar",
    "nationality": "French",
@@ -78,7 +78,7 @@
   },
   {
    "pos": 10,
-   "points": 52.0,
+   "points": 54.0,
    "wins": 0,
    "name": "Pierre Gasly",
    "nationality": "French",
@@ -102,7 +102,7 @@
   },
   {
    "pos": 13,
-   "points": 23.0,
+   "points": 24.0,
    "wins": 0,
    "name": "Oliver Bearman",
    "nationality": "British",
@@ -208,31 +208,31 @@
  "constructors": [
   {
    "pos": 1,
-   "points": 709.0,
+   "points": 734.0,
    "wins": 13,
    "name": "Mercedes",
    "nationality": "German"
   },
   {
    "pos": 2,
-   "points": 531.0,
+   "points": 545.0,
    "wins": 2,
    "name": "Ferrari",
    "nationality": "Italian"
   },
   {
    "pos": 3,
-   "points": 456.0,
-   "wins": 4,
-   "name": "Red Bull",
-   "nationality": "Austrian"
-  },
-  {
-   "pos": 4,
-   "points": 456.0,
+   "points": 486.0,
    "wins": 3,
    "name": "McLaren",
    "nationality": "British"
+  },
+  {
+   "pos": 4,
+   "points": 485.0,
+   "wins": 5,
+   "name": "Red Bull",
+   "nationality": "Austrian"
   },
   {
    "pos": 5,
@@ -243,14 +243,14 @@
   },
   {
    "pos": 6,
-   "points": 87.0,
+   "points": 89.0,
    "wins": 0,
    "name": "Alpine F1 Team",
    "nationality": "French"
   },
   {
    "pos": 7,
-   "points": 31.0,
+   "points": 32.0,
    "wins": 0,
    "name": "Haas F1 Team",
    "nationality": "American"
