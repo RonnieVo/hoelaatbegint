@@ -33,4 +33,4 @@ jobs:
         if: env.WEEKLY_TEST != '1'
       - run: |
           git config user.name "hoelaatbegint-bot"; git config user.email "bot@hoelaatbegint.nl"
-          git add data/title_overrides.json data/broadcasters.json data/rights_check.json 2>/dev/null; git diff --cached --quiet || (git commit -m "Titeltests bijgewerkt" && git push)
+          git add data/title_overrides.json data/broadcasters.json data/rights_check.json 2>/dev/null || true; git diff --cached --quiet || (git commit -m "Titeltests bijgewerkt" && git push)
