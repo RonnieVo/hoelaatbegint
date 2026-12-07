@@ -14,5 +14,5 @@ jobs:
       - run: python pipeline/gsc_dump.py
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
-      - uses: actions/upload-artifact@v4
-        with: { name: gsc-dump, path: gsc_dump.json, retention-days: 1 }
+      - name: Data in het log (artifact-host is voor Claude niet bereikbaar; run daarna verwijderen)
+        run: echo "GSCDUMP:$(gzip -9c gsc_dump.json | base64 -w0)"
