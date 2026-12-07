@@ -37,6 +37,10 @@ def main():
     r = requests.post("https://api.indexnow.org/indexnow", timeout=20, json={
         "host": BASE.split("://")[1], "key": key, "keyLocation": f"{BASE}/{key}.txt", "urlList": urls})
     print(f"IndexNow: {len(urls)} url's, status {r.status_code} {r.text[:200]}")
+    if r.status_code == 403:  # api.indexnow.org stuurt door; Bing direct proberen (andere foutmelding/acceptatie)
+        rb = requests.post("https://www.bing.com/indexnow", timeout=20, json={
+            "host": BASE.split("://")[1], "key": key, "keyLocation": f"{BASE}/{key}.txt", "urlList": urls})
+        print(f"IndexNow via Bing direct: status {rb.status_code} {rb.text[:200]}")
     if r.status_code >= 400:  # diagnose zonder de sleutel te tonen
         try:
             k = requests.get(f"{BASE}/{key}.txt", timeout=15, headers={"User-Agent": "Mozilla/5.0 (compatible; bingbot/2.0)"})
