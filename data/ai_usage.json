@@ -58,11 +58,11 @@
    "usd": 0.1129
   },
   "controle": {
-   "calls": 1,
-   "in": 65090,
-   "out": 3785,
-   "searches": 4,
-   "usd": 0.292
+   "calls": 2,
+   "in": 93259,
+   "out": 7271,
+   "searches": 6,
+   "usd": 0.4488
   }
  }
 }
