@@ -2,6 +2,7 @@
 
 Eigenaar: Ronald Voorbergen (GitHub RonnieVo). Hij wil dat Claude alles onderhoudt; hij doet zelf zo min mogelijk.
 
+- RESERVESTARTER (sinds 7-12-2026, akkoord Ronald 6-12): Cloudflare Worker `hoelaatbegint-cron` (cron-worker/, uitrollen via Actions › 'Reservestarter (Cloudflare Worker) uitrollen' = cron-worker.yml) start elke 15 min (:04/:19/:34/:49) update.yml en tussen 07:00-07:50 NL daily-post.yml via de GitHub-API. Secrets: DISPATCH_TOKEN (fine-grained PAT, alleen Actions r/w op deze repo, ±1 jaar geldig -> eind 2027 vernieuwen) wordt als GH_TOKEN in de Worker gezet; CLOUDFLARE_API_TOKEN heeft sinds 7-12 ook Workers Scripts: Edit. Eerste geslaagde start 7-12 16:04 UTC. Aanleiding: GitHub-crons vielen 2-7 dec urenlang uit of liepen uren achter (toen met de hand + send_later-vangnet opgevangen).
 - GitHub-crons zijn onbetrouwbaar (1-2 dec: update.yml draaide maar ~2x per dag, dagpost viel 2x uit). Daarom crons op scheve minuten (7,22,37,52 / 3,19,43), dagpost post alleen tussen 07:00-09:59 NL en nooit dubbel, en update.yml start daily-post.yml zelf als er om 07:15 NL nog geen daily-<datum> is.
 - Alles is automatisch: `.github/workflows/update.yml` (elke 15 min), `daily-post.yml` (Instagram 07:00 NL), `weekly.yml` (maandag).
 - Data: `data/events.json` wordt door `pipeline/run.py` bijgehouden. Startdata stond in `data/seed.py` (stand 25-11-2026); draai seed.py NIET opnieuw zonder reden, het overschrijft de bijgehouden data.
