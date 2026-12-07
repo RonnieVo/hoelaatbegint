@@ -3,7 +3,9 @@ name: Weekrapport en titeltests (maandag)
 on:
   schedule:
     - cron: "30 6 * * 1"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test: { description: "1 = alleen Search Console-koppeling testen (geen mail, geen wijzigingen)", default: "0" }
 
 jobs:
   weekly:
@@ -19,6 +21,7 @@ jobs:
       SMTP_USER: ${{ secrets.SMTP_USER }}
       SMTP_PASS: ${{ secrets.SMTP_PASS }}
       MAIL_TO: ${{ secrets.MAIL_TO }}
+      WEEKLY_TEST: ${{ github.event.inputs.test }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +30,7 @@ jobs:
       - run: python site/build.py && python pipeline/weekly.py
       # Eerste maandag van de maand: zenderinformatie controleren (een paar cent)
       - run: python pipeline/rights_check.py || true
+        if: env.WEEKLY_TEST != '1'
       - run: |
           git config user.name "hoelaatbegint-bot"; git config user.email "bot@hoelaatbegint.nl"
           git add data/title_overrides.json data/broadcasters.json data/rights_check.json 2>/dev/null; git diff --cached --quiet || (git commit -m "Titeltests bijgewerkt" && git push)

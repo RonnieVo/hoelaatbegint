@@ -68,6 +68,11 @@ def new_title(path, old):
     return t if 15 < len(t) <= 80 else None
 
 
+# Rust na de GSC-daling van 1-12 (zie CLAUDE.md 'Kwaliteit boven aantal'): tot deze datum alleen rapporteren, geen titels wijzigen
+TITLE_TESTS_FROM = date(2026, 12, 28)
+TEST = os.environ.get("WEEKLY_TEST") == "1"  # alleen tonen, geen mail en geen titelwijzigingen
+
+
 def main():
     lines = ["Goedemorgen,", "", "Zo ging het afgelopen week met hoelaatbegint.nl:", ""]
     p = plausible()
@@ -84,7 +89,7 @@ def main():
     tested = 0
     for r in sorted(rows, key=lambda r: -r["impressions"]):
         path = r["keys"][0].replace(SITE, "")
-        if r["impressions"] < 500 or r["ctr"] > 0.03 or tested >= 3:
+        if TEST or date.today() < TITLE_TESTS_FROM or r["impressions"] < 500 or r["ctr"] > 0.03 or tested >= 3:
             continue
         cur = overrides.get(path)
         if cur and (date.today() - date.fromisoformat(cur["since"])).days < 14:
@@ -100,6 +105,10 @@ def main():
             overrides[path] = {"title": t, "since": str(date.today()), "ctr_before": r["ctr"]}
             lines.append(f"Nieuwe titeltest op {path}: '{t}' (CTR was {r['ctr']:.1%})")
             tested += 1
+    if TEST:
+        print("\n".join(lines))
+        print(f"(test: {len(rows)} pagina-rijen uit Search Console)")
+        return
     OVR.write_text(json.dumps(overrides, ensure_ascii=False, indent=1))
     lines += ["", "Je hoeft niets te doen. Fouten of conflicten had je al per mail gekregen.", "", "Groet, de pipeline"]
     send_mail("hoelaatbegint.nl: weekrapport", "\n".join(lines))
