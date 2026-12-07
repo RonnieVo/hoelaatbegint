@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-06T22:55:57+00:00",
+ "fetched_at": "2026-12-07T04:13:41+00:00",
  "source": "https://api.jolpi.ca/ergast/f1/current/",
  "season": 2026,
  "round": 23,
@@ -22,7 +22,7 @@
   },
   {
    "pos": 3,
-   "points": 292.0,
+   "points": 294.0,
    "wins": 3,
    "name": "George Russell",
    "nationality": "British",
@@ -30,7 +30,7 @@
   },
   {
    "pos": 4,
-   "points": 286.0,
+   "points": 284.0,
    "wins": 3,
    "name": "Lando Norris",
    "nationality": "British",
@@ -208,7 +208,7 @@
  "constructors": [
   {
    "pos": 1,
-   "points": 734.0,
+   "points": 736.0,
    "wins": 13,
    "name": "Mercedes",
    "nationality": "German"
@@ -222,17 +222,17 @@
   },
   {
    "pos": 3,
-   "points": 486.0,
-   "wins": 3,
-   "name": "McLaren",
-   "nationality": "British"
-  },
-  {
-   "pos": 4,
    "points": 485.0,
    "wins": 5,
    "name": "Red Bull",
    "nationality": "Austrian"
+  },
+  {
+   "pos": 4,
+   "points": 484.0,
+   "wins": 3,
+   "name": "McLaren",
+   "nationality": "British"
   },
   {
    "pos": 5,
