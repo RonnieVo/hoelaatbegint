@@ -52,7 +52,7 @@
    "https://www.ziggo.nl/entertainment/sport/voetbal/champions-league",
    "https://www.ziggosport.nl/nieuws/266202-champions-league-finale-psg-arsenal-gratis-te-zien-voor-heel-nederland-bij-ziggo-sport/"
   ],
-  "checked": "2026-11-30"
+  "checked": "2026-12-07"
  },
  "nos": {
   "name": "NOS",
@@ -73,7 +73,7 @@
   "sources": [
    "https://nos.nl/sport"
   ],
-  "checked": "2026-11-30"
+  "checked": "2026-12-07"
  },
  "espn": {
   "name": "ESPN",
@@ -100,7 +100,7 @@
    "https://www.pricewise.nl/internet/tv/eredivsie-kijken/",
    "https://www.dualband.nl/espn-bij-welke-provider/"
   ],
-  "checked": "2026-11-30"
+  "checked": "2026-12-07"
  },
  "hbo": {
   "name": "HBO Max",
@@ -119,7 +119,7 @@
   "sources": [
    "https://www.ziggo.nl/entertainment/sport/ufc"
   ],
-  "checked": "2026-11-30"
+  "checked": "2026-12-07"
  },
  "kijk": {
   "name": "KIJK",
@@ -138,6 +138,6 @@
   "sources": [
    "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
   ],
-  "checked": "2026-11-30"
+  "checked": "2026-12-07"
  }
 }
