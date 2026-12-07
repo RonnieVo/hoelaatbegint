@@ -51,11 +51,11 @@
  },
  "2026-12-07": {
   "voorbeschouwing": {
-   "calls": 3,
-   "in": 100380,
-   "out": 4046,
-   "searches": 7,
-   "usd": 0.4319
+   "calls": 5,
+   "in": 145029,
+   "out": 6333,
+   "searches": 11,
+   "usd": 0.6402
   },
   "controle": {
    "calls": 2,
