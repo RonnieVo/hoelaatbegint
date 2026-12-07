@@ -2510,7 +2510,13 @@
     "https://www.ziggo.nl/entertainment/sport/voetbal/champions-league/programma",
     "https://www.uefa.com/uefachampionsleague/"
    ],
-   "matchday": 6
+   "matchday": 6,
+   "preview": "PSV staat na vijf speelronden met 4 punten op plek 30 in de competitiefase van de Champions League. Atlético Madrid heeft 7 punten. PSV won in de competitie vijf keer op rij. Vorig seizoen won Atlético in Eindhoven met 3-2. De nummers 1 tot en met 8 gaan direct naar de achtste finales en de nummers 9 tot en met 24 spelen een tussenronde.",
+   "preview_sources": [
+    "https://www.squawka.com/us/news/champions-league/match-preview-psv-vs-atletico-madrid-09-12-26-champions-league/",
+    "https://vi.nl/nieuws/psv-steelt-diep-in-blessuretijd-zege-bij-az",
+    "https://es.uefa.com/uefachampionsleague/news/02ac-223a63f64801-1e744d109b4d-1000--los-datos-y-estadisticas-del-psv-atleti-en-la-jornada-6-de/"
+   ]
   },
   {
    "id": "ekh-hoofdronde",
