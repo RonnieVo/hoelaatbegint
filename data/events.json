@@ -2460,7 +2460,7 @@
    "venue": "T-Arena",
    "city": "Brno (Tsjechië)",
    "broadcaster": "ziggo",
-   "tv_detail": "Ziggo Sport (kanaal volgt)",
+   "tv_detail": "het YouTube-kanaal van Ziggo Sport (niet op tv)",
    "page": "nederland-kroatie-handbal-2026-12-08",
    "source": "https://ehfeuro.eurohandball.com/women/2026/matches/",
    "status": "gepland",
@@ -2470,10 +2470,10 @@
     "Nederland"
    ],
    "sources": [
+    "https://www.ziggosport.nl/ekhandbal2026/",
     "https://ehfeuro.eurohandball.com/women/2026/matches/",
     "https://www.eurohandball.com/en/news/en/womens-ehf-euro-2026-when-and-where-are-the-games/",
-    "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/",
-    "https://www.ziggosport.nl/ekhandbal2026/"
+    "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/"
    ],
    "confirmed_by": [
     "ai"

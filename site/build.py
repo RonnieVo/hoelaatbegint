@@ -331,6 +331,10 @@ def watch_info(e, b):
         free, label = True, "Gratis"
         text = (f"Deze Europese wedstrijd van een Nederlandse club is voor iedereen gratis te zien via Ziggo Sport Free in de Ziggo GO-app, ook zonder Ziggo. "
                 f"Ziggo-klanten kijken ook op tv via Ziggo Sport (kanaal 14).")
+    elif key == "ziggo" and "youtube" in det:
+        free, label = True, "Gratis"
+        text = (f"{e['title']} is niet op tv te zien, maar wel gratis live via het YouTube-kanaal van Ziggo Sport. "
+                f"Je hebt daarvoor geen Ziggo-abonnement nodig.")
     elif key == "ziggo":
         free, label = False, "Ziggo of Ziggo Sport Totaal"
         text = (f"Live op {e['tv_detail']}. Ziggo-klanten kijken Ziggo Sport op kanaal 14 en in de Ziggo GO-app; voor alle Ziggo Sport-zenders heb je "
