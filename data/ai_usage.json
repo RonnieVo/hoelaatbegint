@@ -72,6 +72,13 @@
    "out": 7708,
    "searches": 7,
    "usd": 0.548
+  },
+  "voorbeschouwing": {
+   "calls": 1,
+   "in": 23880,
+   "out": 790,
+   "searches": 2,
+   "usd": 0.1035
   }
  }
 }
