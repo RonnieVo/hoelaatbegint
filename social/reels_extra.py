@@ -32,8 +32,12 @@ def free_line(e):
     b, tv = e.get("broadcaster"), (e.get("tv_detail") or "")
     if b == "espn":
         return "ESPN 1: in het basispakket" if tv.startswith("ESPN 1") else "Met ESPN Compleet"
+    if b == "ziggo" and "youtube" in tv.lower():
+        return "Gratis op YouTube, geen abonnement nodig"
     if b == "ziggo" and e.get("sport") == "clubs":
         return "Gratis via Ziggo Sport Free"
+    if b == "ziggo":
+        return "Met Ziggo of Ziggo Sport Totaal"
     return FREE.get(b, "")
 
 
@@ -163,7 +167,7 @@ def wedstrijd(e, ref, out):
     music_style = "oranje" if e["sport"] in ("voetbal", "leeuwinnen") else ("stadion" if e["sport"] in ("clubs", "handbal") else "spanning")
     render(page(body, dur, secs), dur, out, music_style, secs)
     cap = (f"{captions.emoji(e)} {when.upper()}: {e['title']} ⏱️\n\n"
-           f"🕒 Aftrap {e['dt']:%H:%M} (Nederlandse tijd)\n📺 {tv}" + (f"\n💸 {fl}" if fl else "") +
+           f"🕒 {'Aftrap' if e['sport'] in ('clubs', 'voetbal', 'leeuwinnen') else 'Begin'} {e['dt']:%H:%M} (Nederlandse tijd)\n📺 {tv}" + (f"\n💸 {fl}" if fl else "") +
            "\n\nWie wint er? Zeg het in de comments 👇\nTag iemand met wie je kijkt.\n\n"
            + tags(*([] if e["sport"] in ("voetbal", "leeuwinnen", "handbal") else ["#" + home.replace(" ", "").replace("FC", "").lower(), "#" + away.replace(" ", "").replace("FC", "").lower()]),
                   captions.tagline([e])))
