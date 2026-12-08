@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T00:04:28Z",
+ "generated_at": "2026-12-08T16:04:43Z",
  "events": [
   {
    "sport": "f1",
@@ -14,7 +14,7 @@
    "round": "Race 1, kwalificatie",
    "start": "2026-03-07T05:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -32,7 +32,7 @@
    "round": "Race 1 van 23",
    "start": "2026-03-08T04:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -50,7 +50,7 @@
    "round": "Race 2, sprintrace",
    "start": "2026-03-14T03:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -68,7 +68,7 @@
    "round": "Race 2, kwalificatie",
    "start": "2026-03-14T07:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -86,7 +86,7 @@
    "round": "Race 2 van 23",
    "start": "2026-03-15T07:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -104,7 +104,7 @@
    "round": "Race 3, kwalificatie",
    "start": "2026-03-28T06:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -122,7 +122,7 @@
    "round": "Race 3 van 23",
    "start": "2026-03-29T05:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -140,7 +140,7 @@
    "round": "Race 4, sprintrace",
    "start": "2026-05-02T16:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -158,7 +158,7 @@
    "round": "Race 4, kwalificatie",
    "start": "2026-05-02T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -176,7 +176,7 @@
    "round": "Race 4 van 23",
    "start": "2026-05-03T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -194,7 +194,7 @@
    "round": "Race 5, sprintrace",
    "start": "2026-05-23T16:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -212,7 +212,7 @@
    "round": "Race 5, kwalificatie",
    "start": "2026-05-23T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -230,7 +230,7 @@
    "round": "Race 5 van 23",
    "start": "2026-05-24T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -248,7 +248,7 @@
    "round": "Race 6, kwalificatie",
    "start": "2026-06-06T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -266,7 +266,7 @@
    "round": "Race 6 van 23",
    "start": "2026-06-07T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -284,7 +284,7 @@
    "round": "Race 7, kwalificatie",
    "start": "2026-06-13T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -302,7 +302,7 @@
    "round": "Race 7 van 23",
    "start": "2026-06-14T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -320,7 +320,7 @@
    "round": "Race 8, kwalificatie",
    "start": "2026-06-27T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -338,7 +338,7 @@
    "round": "Race 8 van 23",
    "start": "2026-06-28T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -356,7 +356,7 @@
    "round": "Race 9, sprintrace",
    "start": "2026-07-04T11:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -374,7 +374,7 @@
    "round": "Race 9, kwalificatie",
    "start": "2026-07-04T15:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -392,7 +392,7 @@
    "round": "Race 9 van 23",
    "start": "2026-07-05T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -410,7 +410,7 @@
    "round": "Race 10, kwalificatie",
    "start": "2026-07-18T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -428,7 +428,7 @@
    "round": "Race 10 van 23",
    "start": "2026-07-19T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -446,7 +446,7 @@
    "round": "Race 11, kwalificatie",
    "start": "2026-07-25T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -464,7 +464,7 @@
    "round": "Race 11 van 23",
    "start": "2026-07-26T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -482,7 +482,7 @@
    "round": "Race 12, sprintrace",
    "start": "2026-08-22T10:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -500,7 +500,7 @@
    "round": "Race 12, kwalificatie",
    "start": "2026-08-22T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -518,7 +518,7 @@
    "round": "Race 12 van 23",
    "start": "2026-08-23T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -536,7 +536,7 @@
    "round": "Race 13, kwalificatie",
    "start": "2026-09-05T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -554,7 +554,7 @@
    "round": "Race 13 van 23",
    "start": "2026-09-06T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -572,7 +572,7 @@
    "round": "Race 14, kwalificatie",
    "start": "2026-09-12T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -590,7 +590,7 @@
    "round": "Race 14 van 23",
    "start": "2026-09-13T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -608,7 +608,7 @@
    "round": "Race 15, kwalificatie",
    "start": "2026-09-25T12:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -626,7 +626,7 @@
    "round": "Race 15 van 23",
    "start": "2026-09-26T11:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -644,7 +644,7 @@
    "round": "Race 16, kwalificatie",
    "start": "2026-10-03T08:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -662,7 +662,7 @@
    "round": "Race 16 van 23",
    "start": "2026-10-04T07:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -680,7 +680,7 @@
    "round": "Race 17, sprintrace",
    "start": "2026-10-10T09:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -698,7 +698,7 @@
    "round": "Race 17, kwalificatie",
    "start": "2026-10-10T13:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -716,7 +716,7 @@
    "round": "Race 17 van 23",
    "start": "2026-10-11T12:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -734,7 +734,7 @@
    "round": "Race 18, kwalificatie",
    "start": "2026-10-24T21:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -752,7 +752,7 @@
    "round": "Race 18 van 23",
    "start": "2026-10-25T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -770,7 +770,7 @@
    "round": "Race 19, kwalificatie",
    "start": "2026-10-31T21:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -788,7 +788,7 @@
    "round": "Race 19 van 23",
    "start": "2026-11-01T20:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -806,7 +806,7 @@
    "round": "Race 20, kwalificatie",
    "start": "2026-11-07T18:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -824,7 +824,7 @@
    "round": "Race 20 van 23",
    "start": "2026-11-08T17:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -842,7 +842,7 @@
    "round": "Race 21, kwalificatie",
    "start": "2026-11-21T04:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -860,7 +860,7 @@
    "round": "Race 21 van 23",
    "start": "2026-11-22T04:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -1156,7 +1156,7 @@
    "round": "Race 22, kwalificatie",
    "start": "2026-11-28T18:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -1389,7 +1389,7 @@
    "round": "Race 22 van 23",
    "start": "2026-11-29T16:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ],
@@ -1969,7 +1969,7 @@
    "page": "nederland-tsjechie-handbal-2026-12-04",
    "source": "https://ehfeuro.eurohandball.com/women/2026/matches/",
    "status": "gepland",
-   "checked_at": "2026-12-07T16:07:25Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "nl": true,
    "participants": [
     "Nederland"
@@ -1977,7 +1977,7 @@
    "sources": [
     "https://ehfeuro.eurohandball.com/women/2026/matches/",
     "https://www.teamnl.org/toernooien/ek-handbal-v",
-    "https://en.wikipedia.org/wiki/2026_European_Women's_Handball_Championship"
+    "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/"
    ],
    "confirmed_by": [
     "ai"
@@ -2031,7 +2031,7 @@
    "round": "Race 23, kwalificatie",
    "start": "2026-12-05T14:00:00Z",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "jolpica"
    ]
@@ -2248,7 +2248,7 @@
    "page": "gp-abu-dhabi-2026",
    "source": "https://en.wikipedia.org/wiki/2026_Abu_Dhabi_Grand_Prix",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "nl": true,
    "confirmed_by": [
     "jolpica"
@@ -2398,7 +2398,7 @@
    "page": "nederland-oostenrijk-handbal-2026-12-06",
    "source": "https://ehfeuro.eurohandball.com/women/2026/matches/",
    "status": "gepland",
-   "checked_at": "2026-12-07T16:07:25Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "nl": true,
    "participants": [
     "Nederland"
@@ -2406,7 +2406,7 @@
    "sources": [
     "https://ehfeuro.eurohandball.com/women/2026/matches/",
     "https://www.teamnl.org/toernooien/ek-handbal-v",
-    "https://en.wikipedia.org/wiki/2026_European_Women's_Handball_Championship"
+    "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/"
    ],
    "confirmed_by": [
     "ai"
@@ -2437,7 +2437,7 @@
    "page": "viking-feyenoord-2026-12-08",
    "source": "https://www.football-data.org",
    "start": "2026-12-08T17:45:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2464,7 +2464,7 @@
    "page": "nederland-kroatie-handbal-2026-12-08",
    "source": "https://ehfeuro.eurohandball.com/women/2026/matches/details/202612010101023/Croatia-Netherlands/",
    "status": "gepland",
-   "checked_at": "2026-12-07T16:07:25Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "nl": true,
    "participants": [
     "Nederland"
@@ -2472,7 +2472,8 @@
    "sources": [
     "https://ehfeuro.eurohandball.com/women/2026/matches/details/202612010101023/Croatia-Netherlands/",
     "https://ehfeuro.eurohandball.com/women/2026/matches/",
-    "https://www.teamnl.org/toernooien/ek-handbal-v"
+    "https://www.teamnl.org/toernooien/ek-handbal-v",
+    "https://www.ziggo.nl/entertainment/sport/handbal/ek-handbal/kijken"
    ],
    "confirmed_by": [
     "ai"
@@ -2501,7 +2502,7 @@
    "page": "psv-atletico-madrid-2026-12-09",
    "source": "https://www.football-data.org",
    "start": "2026-12-09T20:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2664,18 +2665,18 @@
    "city": "Katowice (Polen)",
    "note": "De beste twee van poule D gaan door naar de hoofdronde in Katowice.",
    "broadcaster": "ziggo",
-   "source": "https://ehfeuro.eurohandball.com/news/en/womens-ehf-euro-2026-when-and-where-are-the-games/",
+   "source": "https://www.teamnl.org/toernooien/ek-handbal-v",
    "status": "gepland",
-   "checked_at": "2026-12-07T16:07:25Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "nl": true,
    "venue": "Spodek Arena",
    "participants": [
     "Nederland"
    ],
    "sources": [
-    "https://ehfeuro.eurohandball.com/news/en/womens-ehf-euro-2026-when-and-where-are-the-games/",
     "https://www.teamnl.org/toernooien/ek-handbal-v",
-    "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/"
+    "https://handbal.nl/evenementen/ek-2026-teamnl-handbaldames/",
+    "https://www.ziggo.nl/entertainment/sport/handbal/ek-handbal/kijken"
    ],
    "confirmed_by": [
     "ai"
@@ -2822,7 +2823,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-12T15:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2871,7 +2872,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-12T17:45:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -2976,7 +2977,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-12T20:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3028,7 +3029,7 @@
    "page": "psv-telstar-2026-12-13",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -3076,7 +3077,7 @@
    "page": "fc-groningen-feyenoord-2026-12-13",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -3097,7 +3098,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-13T13:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3141,7 +3142,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-13T15:45:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3164,7 +3165,7 @@
    "page": "ajax-cambuur-2026-12-13",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -3550,11 +3551,11 @@
    "source": "https://ehfeuro.eurohandball.com/women/2026/news/en/ehf-confirms-throw-off-times-for-women-s-ehf-euro-2026/",
    "nl": false,
    "status": "gepland",
-   "checked_at": "2026-12-07T16:07:25Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "venue": "Spodek Arena",
    "sources": [
     "https://ehfeuro.eurohandball.com/women/2026/news/en/ehf-confirms-throw-off-times-for-women-s-ehf-euro-2026/",
-    "https://nl.wikipedia.org/wiki/Europees_kampioenschap_handbal_vrouwen_2026"
+    "https://ehfec.eurohandball.com/women/2026-27/news/en/womens-ehf-euro-2026-in-katowice-schedule-teams-and-tickets/"
    ],
    "confirmed_by": [
     "ai"
@@ -3574,7 +3575,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-18T19:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3722,7 +3723,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-19T15:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3742,7 +3743,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-19T17:45:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3789,7 +3790,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-19T20:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3858,7 +3859,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-20T11:15:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3881,7 +3882,7 @@
    "page": "feyenoord-fc-twente-2026-12-20",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -3902,7 +3903,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2026-12-20T13:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -3925,7 +3926,7 @@
    "page": "go-ahead-eagles-ajax-2026-12-20",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -3945,11 +3946,11 @@
    "source": "https://ehfeuro.eurohandball.com/women/2026/news/en/ehf-confirms-throw-off-times-for-women-s-ehf-euro-2026/",
    "nl": false,
    "status": "gepland",
-   "checked_at": "2026-12-07T16:07:25Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "venue": "Spodek Arena",
    "sources": [
     "https://ehfeuro.eurohandball.com/women/2026/news/en/ehf-confirms-throw-off-times-for-women-s-ehf-euro-2026/",
-    "https://ehfec.eurohandball.com/men/2024-25/news/en/womens-ehf-euro-2026-in-katowice-schedule-teams-and-tickets/"
+    "https://ehfec.eurohandball.com/women/2026-27/news/en/womens-ehf-euro-2026-in-katowice-schedule-teams-and-tickets/"
    ],
    "confirmed_by": [
     "ai"
@@ -3972,7 +3973,7 @@
    "page": "psv-pec-zwolle-2026-12-20",
    "source": "https://www.football-data.org",
    "status": "gepland",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "nl": true,
    "confirmed_by": [
     "football-data"
@@ -4299,7 +4300,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-08T19:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4342,7 +4343,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T15:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4362,7 +4363,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T17:45:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4385,7 +4386,7 @@
    "page": "willem-ii-ajax-2027-01-09",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T19:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4405,7 +4406,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T20:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4425,7 +4426,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T11:15:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4472,7 +4473,7 @@
    "page": "feyenoord-psv-2027-01-10",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T13:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4492,7 +4493,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T13:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4512,7 +4513,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T15:45:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4549,7 +4550,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-15T19:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4569,7 +4570,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T15:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4612,7 +4613,7 @@
    "page": "excelsior-feyenoord-2027-01-16",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T17:45:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4633,7 +4634,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T19:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4655,7 +4656,7 @@
    "page": "fortuna-sittard-psv-2027-01-16",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T20:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4724,7 +4725,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T11:15:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4744,7 +4745,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T13:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4766,7 +4767,7 @@
    "page": "ajax-fc-groningen-2027-01-17",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T13:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4787,7 +4788,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T15:45:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4809,7 +4810,7 @@
    "page": "galatasaray-feyenoord-2027-01-19",
    "source": "https://www.football-data.org",
    "start": "2027-01-19T17:45:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4832,7 +4833,7 @@
    "page": "viking-psv-2027-01-20",
    "source": "https://www.football-data.org",
    "start": "2027-01-20T20:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4876,7 +4877,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-22T19:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -4921,7 +4922,7 @@
    "page": "ajax-telstar-2027-01-23",
    "source": "https://www.football-data.org",
    "start": "2027-01-23T15:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4944,7 +4945,7 @@
    "page": "feyenoord-pec-zwolle-2027-01-23",
    "source": "https://www.football-data.org",
    "start": "2027-01-23T17:45:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -4967,7 +4968,7 @@
    "page": "psv-ado-den-haag-2027-01-23",
    "source": "https://www.football-data.org",
    "start": "2027-01-23T20:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -5013,7 +5014,7 @@
    "page": "psv-stuttgart-2027-01-27",
    "source": "https://www.football-data.org",
    "start": "2027-01-27T20:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -5036,7 +5037,7 @@
    "page": "feyenoord-rb-leipzig-2027-01-27",
    "source": "https://www.football-data.org",
    "start": "2027-01-27T20:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -5082,7 +5083,7 @@
    "page": "willem-ii-psv-2027-01-30",
    "source": "https://www.football-data.org",
    "start": "2027-01-30T19:00:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -5105,7 +5106,7 @@
    "page": "sc-heerenveen-ajax-2027-01-31",
    "source": "https://www.football-data.org",
    "start": "2027-01-31T11:15:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -5128,7 +5129,7 @@
    "page": "az-feyenoord-2027-01-31",
    "source": "https://www.football-data.org",
    "start": "2027-01-31T13:30:00Z",
-   "checked_at": "2026-12-08T00:04:28Z",
+   "checked_at": "2026-12-08T16:04:43Z",
    "confirmed_by": [
     "football-data"
    ]
