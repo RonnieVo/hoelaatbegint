@@ -164,7 +164,7 @@ def wedstrijd(e, ref, out):
 {f'<div data-in=1.5 style="margin-top:20px;font:500 42px I;color:#C9D1DD">{escape(fl)}</div>' if fl else ''}</div>
 {endcard('Countdown en agenda-knop<br>voor elke wedstrijd')}"""
     secs = int((e["dt"] - ref).total_seconds())
-    music_style = "oranje" if e["sport"] in ("voetbal", "leeuwinnen") else ("stadion" if e["sport"] in ("clubs", "handbal") else "spanning")
+    music_style = "oranje" if e["sport"] in ("voetbal", "leeuwinnen") else ("dancepop" if e["sport"] in ("clubs", "handbal") else "nacht")
     render(page(body, dur, secs), dur, out, music_style, secs)
     cap = (f"{captions.emoji(e)} {when.upper()}: {e['title']} ⏱️\n\n"
            f"🕒 {'Aftrap' if e['sport'] in ('clubs', 'voetbal', 'leeuwinnen') else 'Begin'} {e['dt']:%H:%M} (Nederlandse tijd)\n📺 {tv}" + (f"\n💸 {fl}" if fl else "") +
@@ -222,7 +222,7 @@ def kijk(slug, out):
     body = f"""<div class=hook><div class=kick>Bewaar deze 📌</div><div class=h1 style="font-size:132px">{escape(title)}</div><div class=sub>Zo kijk je het in Nederland</div></div>
 <div class=rows style="top:820px">{items}</div>
 {endcard('Waar kijk je welke sport?<br>Alles op één plek')}"""
-    render(page(body, dur, extra_css=".hook .kick{font-family:I;letter-spacing:2px}"), dur, out, "hiphop")
+    render(page(body, dur, extra_css=".hook .kick{font-family:I;letter-spacing:2px}"), dur, out, "chill")
     cap = (f"📺 {g['h1']}\n\n" + "\n".join(f"• {n}: {l.lower()}" for n, d, l in g["options"][:3]) +
            "\n\nBewaar deze reel 📌 en stuur hem naar wie altijd vraagt waar het op is.\nVolledige uitleg: link in bio\n\n"
            + tags({"darts": "#wkdarts #darts #viaplay", "f1": "#formule1 #f1 #viaplay", "clubs": "#championsleague #ziggosport"}.get(g["sport"], ""), "#sportoptv #hoelaatbegint"))
@@ -258,7 +258,7 @@ def week(monday, evs, out):
     body = f"""<div class=hook><div class=kick>{monday.day} t/m {sun.day} {MONTHS[sun.month - 1]}</div><div class=h1>De sportweek</div></div>
 <div class=rows style="top:700px">{items}</div>
 {endcard('De hele week, met zender<br>en countdown')}"""
-    render(page(body, dur, extra_css=".row{padding:18px 26px;margin-bottom:14px}.row b{font-size:62px;min-width:150px}.n{font-size:36px}"), dur, out, "stadion")
+    render(page(body, dur, extra_css=".row{padding:18px 26px;margin-bottom:14px}.row b{font-size:62px;min-width:150px}.n{font-size:36px}"), dur, out, "nacht")
     cap = ("📅 De sportweek met Nederlanders (" + f"{monday.day}–{sun.day} {MONTHS[sun.month - 1]})\n\n" +
            "\n".join(f"{captions.emoji(e)} {DAG[e['dt'].weekday()]} {e['dt']:%H:%M} · {e['title']}" for e in evs[:10]) +
            "\n\nWaar kijk jij het meest naar uit? 👇\nBewaar deze voor de hele week 📌\n\n" + captions.tagline(evs, "#sportweek #sportoptv #hoelaatbegint"))

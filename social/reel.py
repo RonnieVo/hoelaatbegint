@@ -66,7 +66,7 @@ def style_for(day):
     """Dagreel: elke dag een ander muziekje (de andere soorten reels hebben hun eigen vaste stijl)."""
     if (day.month, day.day) in ((12, 24), (12, 25), (12, 26), (12, 31), (1, 1)):
         return "kerst"
-    return ["hiphop", "vice", "zomer", "spanning"][day.toordinal() % 4]
+    return ["dancepop", "hiphop", "nacht", "chill", "vice", "zomer"][day.toordinal() % 6]
 
 
 def caption(day, rows):

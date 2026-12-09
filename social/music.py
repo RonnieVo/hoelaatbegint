@@ -319,7 +319,132 @@ def darts(seconds, seed):
     return mix[:n]
 
 
-SPECIAL = {"kerst": kerst, "feest": feest, "vice": vice, "oranje": oranje, "darts": darts}
+def piano_tone(freq, n):
+    """Piano-achtig: grondtoon + boventonen die sneller uitsterven, zachte aanslag."""
+    t = np.arange(n) / SR
+    x = (np.sin(2 * np.pi * freq * t) + 0.45 * np.sin(2 * np.pi * freq * 2 * t) * np.exp(-t * 3)
+         + 0.2 * np.sin(2 * np.pi * freq * 3.01 * t) * np.exp(-t * 6))
+    return x * _env(n, 0.003, 1.1)
+
+
+def epiano(freq, n):
+    """Elektrische piano (FM): warm met een klein belletje in de aanslag."""
+    t = np.arange(n) / SR
+    mod = np.sin(2 * np.pi * freq * t) * 1.6 * np.exp(-t * 4)
+    return np.sin(2 * np.pi * freq * t + mod) * _env(n, 0.004, 1.4)
+
+
+def pluck(freq, n):
+    t = np.arange(n) / SR
+    return lowpass(saw(freq, n, 0.006), 0.35) * np.exp(-t * 9)
+
+
+def nacht(seconds, seed):
+    """Donker en groots: langzame pianoakkoorden, zware 808 en spaarzame claps, 86 bpm. Eigen compositie."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    beat = int(60 / 86 * SR)
+    six = beat // 4
+    bar = beat * 4
+    mix = np.zeros(n + 2 * bar)
+    chords = [(56, "M"), (51, "M"), (53, "m"), (48, "m")]  # Ab Eb Fm Cm
+    motif = [(0, 12), (6, 7), (8, 10), (12, 15)]  # eigen motiefje (stap, interval boven grondtoon)
+    for k in range(int(n / bar) + 1):
+        s = k * bar
+        root, q = chords[k % 4]
+        third = 3 if q == "m" else 4
+        m = bar
+        ch = sum(piano_tone(NOTE(root + iv), m) for iv in (0, third, 7)) / 3
+        mix[s:s + m] += ch * 0.45
+        for st, iv in motif:
+            p = s + st * six
+            mix[p:p + bar // 2] += piano_tone(NOTE(root + iv + 12), bar // 2) * 0.2
+        if k >= 1:  # beat valt in na de eerste maat: spanning
+            for st in (0, 3, 10):
+                p = s + st * six
+                mix[p:p + 9000] += kick(9000)
+                mix[p:p + beat * 2] += sub808(NOTE(root - 24), beat * 2) * 0.45
+            for st in (4, 12):
+                p = s + st * six
+                mix[p:p + 9000] += clap(9000, rng) * 1.4
+            for st in range(0, 16, 2):
+                p = s + st * six
+                mix[p:p + 2500] += hat(2500, rng) * 0.5
+    return mix[:n]
+
+
+def chill(seconds, seed):
+    """Chillout/lounge: zachte elektrische piano in maj7-akkoorden, rimshot en ronde bas, 98 bpm. Eigen compositie."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    beat = int(60 / 98 * SR)
+    six = beat // 4
+    bar = beat * 4
+    mix = np.zeros(n + 2 * bar)
+    chords = [(53, [0, 4, 7, 11]), (57, [0, 3, 7, 10]), (50, [0, 3, 7, 10]), (55, [0, 4, 7, 10])]  # Fmaj7 Am7 Dm7 G7
+    for k in range(int(n / bar) + 1):
+        s = k * bar
+        root, ivs = chords[k % 4]
+        for st in (0, 6, 10):  # gesyncopeerde akkoorden
+            p = s + st * six
+            m = beat * 2
+            mix[p:p + m] += sum(epiano(NOTE(root + iv), m) for iv in ivs) / 4 * 0.38
+        for st, l in ((0, 6), (6, 4), (10, 6)):
+            p = s + st * six
+            m = six * l
+            t = np.arange(m) / SR
+            mix[p:p + m] += np.sin(2 * np.pi * NOTE(root - 24) * t) * _env(m, 0.01, 0.5) * 0.5
+        for st in (0, 10):
+            p = s + st * six
+            mix[p:p + 9000] += kick(9000) * 0.6
+        for st in (4, 12):
+            p = s + st * six
+            rim = rng.standard_normal(3000) * _env(3000, 0.0005, 0.012)
+            mix[p:p + 3000] += lowpass(rim, 0.5) * 0.9
+        for st in range(16):
+            p = s + st * six + (six // 3 if st % 2 else 0)
+            mix[p:p + 2000] += hat(2000, rng) * (0.45 if st % 2 else 0.25)
+    return mix[:n]
+
+
+def dancepop(seconds, seed):
+    """Vrolijke dance-pop: four-on-the-floor, off-beat bas, plucks en een eigen hook, 126 bpm."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    beat = int(60 / 126 * SR)
+    six = beat // 4
+    bar = beat * 4
+    mix = np.zeros(n + 2 * bar)
+    chords = [(57, "m"), (53, "M"), (48, "M"), (55, "M")]  # Am F C G
+    hook = [(76, 2), (79, 1), (76, 1), (74, 2), (72, 2), (74, 2), (76, 4), (None, 2),
+            (72, 2), (74, 1), (72, 1), (71, 2), (69, 2), (71, 2), (72, 4), (None, 2)]
+    for b in range(int(n / beat) + 1):
+        s = b * beat
+        mix[s:s + 9000] += kick(9000) * 0.95
+        if b % 2:
+            mix[s:s + 7000] += clap(7000, rng) * 1.1
+        o = s + beat // 2
+        mix[o:o + 3500] += hat(3500, rng) * 1.1
+    for k in range(int(n / bar) + 1):
+        s = k * bar
+        root, q = chords[k % 4]
+        third = 3 if q == "m" else 4
+        for st in range(4):  # off-beat bas
+            p = s + st * beat + beat // 2
+            m = beat // 2
+            mix[p:p + m] += lowpass(saw(NOTE(root - 12), m), 0.06) * _env(m, 0.003, 0.15) * 0.6
+        for st in (0, 3, 6, 8, 11, 14):  # pluck-akkoorden
+            p = s + st * six
+            m = six * 2
+            mix[p:p + m] += sum(pluck(NOTE(root + 12 + iv), m) for iv in (0, third, 7)) / 3 * 0.4
+    p = bar * 2  # hook na twee maten
+    while p < n:
+        p = melody_line(mix, hook, p, six * 2, "square", 0.17, 0.2, 0.3)
+    return mix[:n]
+
+
+SPECIAL = {"kerst": kerst, "feest": feest, "vice": vice, "oranje": oranje, "darts": darts,
+           "nacht": nacht, "chill": chill, "dancepop": dancepop}
 
 
 def track(style="stadion", seconds=12.0, seed=7):
