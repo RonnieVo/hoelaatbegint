@@ -1377,7 +1377,7 @@ def main():
                ["Is er in 2027 een Grand Prix in Zandvoort?", "Nee. 2026 was voorlopig de laatste Grand Prix van Nederland. Het F1-seizoen 2027 begint op 14 maart in Bahrein en eindigt op 12 december in Abu Dhabi."],
                ["Wanneer begint de Tour de France 2027?", "Op vrijdag 2 juli 2027 in Edinburgh. De Tour eindigt op zondag 25 juli in Parijs."]]
         ld_items = [{"@type": "ListItem", "position": n + 1, "item": {"@type": "SportsEvent", "name": i["title"], "startDate": i["start"], "endDate": i["end"],
-                     "eventStatus": "https://schema.org/EventScheduled", "image": BASE + "/og/default.png",
+                     "eventStatus": "https://schema.org/EventScheduled", "image": BASE + "/assets/og/default.png",
                      "description": f"{i['title']}, {i['when']}, {i['where']}.",
                      "location": {"@type": "Place", "name": i["where"], "address": i["where"]}}} for n, i in enumerate(items)]
         _c = date.fromisoformat("2026-12-01")
