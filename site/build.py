@@ -152,7 +152,8 @@ def prep(e, broadcasters, now):
         e["h1"] = f"Hoe laat begint de Klassieker {e['title']}?"
     e["tv"] = broadcasters.get(e.get("broadcaster", ""), {}).get("name")
     e["tv_detail"] = e.get("tv_detail") or e["tv"]
-    e["url"] = f"/wedstrijd/{e['page']}/" if e.get("page") else f"/{SPORTS[e['sport']]['page']}/"
+    # Alleen linken naar een wedstrijdpagina die ook gebouwd wordt (vaste tijd); anders naar de sportpagina
+    e["url"] = f"/wedstrijd/{e['page']}/" if e.get("page") and e.get("start") else f"/{SPORTS[e['sport']]['page']}/"
     e["sport_name"] = SPORTS[e["sport"]]["name"]
     e["upcoming"] = e["end_dt"] >= now - timedelta(hours=3)
     e["meta"] = " · ".join(x for x in [e.get("round"), e.get("city"), e["tv_detail"]] if x)
@@ -463,7 +464,7 @@ BASE_TPL = r"""<!doctype html>
 <meta property="og:description" content="{{ description }}"><meta property="og:url" content="{{ base }}{{ path }}">
 <meta property="og:image" content="{{ base }}/assets/og/{{ og }}.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1A2B">
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/favicon-192.png">
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={{ version }}">
@@ -941,6 +942,7 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "site" / "assets", DIST / "assets")
+    shutil.copy(ROOT / "site" / "assets" / "favicon.ico", DIST / "favicon.ico")  # Google vraagt /favicon.ico op (gaf 404)
     (DIST / "agenda").mkdir(parents=True)
     pages = []
 
@@ -1097,8 +1099,13 @@ def main():
                   jsonld=[crumbs(("Home", "/"), ("WK darts", "/wk-darts/"), (p, f"/darts/{slugify(p)}/")), faq_ld(faq)], priority="0.6")
 
     # --- wedstrijdpagina's (kleine duels: noindex; 3 dagen na afloop: 301 naar de sport-/clubpagina)
-    redirects = []
+    redirects = [
+        # oude URL van de Glory-avond (voor de naam van het hoofdgevecht erbij kwam); Google crawlde hem nog
+        "/wedstrijd/glory-collision-10/ /wedstrijd/glory-collision-10-kromah-plazibat-2026-12-12/ 301",
+    ]
     for e in events:
+        if e.get("page") and not e.get("start") and e.get("tournament") in tournaments:
+            redirects.append(f"/wedstrijd/{e['page']}/ /{tournaments[e['tournament']]['slug']}/ 302")  # tijdelijk: pagina komt zodra de tijd bekend is
         if not (e.get("page") and e.get("start")):
             continue
         t = tournaments[e["tournament"]]
