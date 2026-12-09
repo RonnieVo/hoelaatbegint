@@ -234,6 +234,7 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
 .preview p{margin:0;font-size:17px;line-height:1.6}
 .preview .preview-src{margin-top:10px;font-size:13px;color:#5E6A7A}
 .preview .preview-src a{color:#5E6A7A}
+.take{background:#FFF7ED}
 
 /* Instagram-pop-up (na 5 s, 14 dagen weg na sluiten) */
 .igp{position:fixed;z-index:60;right:20px;bottom:20px;width:370px;background:var(--paper);color:var(--night);border-radius:var(--radius);box-shadow:0 14px 44px rgba(14,26,43,.28);padding:16px;overflow:hidden;animation:igp-in .35s ease-out both}

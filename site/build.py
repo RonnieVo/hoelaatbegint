@@ -559,6 +559,11 @@ MACROS = r"""
 <p>{{ e.preview }}</p>
 <p class="preview-src">Samengesteld met AI uit: {% for u in e.preview_sources %}<a href="{{ u }}" rel="noopener nofollow" target="_blank">{{ u.split('/')[2].replace('www.', '') }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
 </aside>{% endif %}
+{% if e.take %}<aside class="preview take" aria-label="De kijk van Ronald">
+<div class="preview-k">De kijk van Ronald</div>
+<p>{{ e.take }}</p>
+<p class="preview-src">Ingesproken door <a href="/over/">Ronald Voorbergen</a>, maker van hoelaatbegint.nl{% if e.take_date %}, {{ e.take_date }}{% endif %}. Een eigen mening, geen voorspelling met garantie.</p>
+</aside>{% endif %}
 {%- endmacro %}
 {% macro faqblock(faq) -%}
 <section id="faq"><div class="wrap"><h2>Veelgestelde vragen</h2>
