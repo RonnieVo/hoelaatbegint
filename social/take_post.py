@@ -1,10 +1,10 @@
-"""Instagram-post 'De kijk van Ronald' (ontwerp A met logo, gekozen door Ronald 9-12).
+"""Reel (standaard) of foto-post 'De kijk van Ronald' (ontwerp A met logo, gekozen door Ronald 9-12; reel op zijn verzoek).
 
 Voor elk event met een `take` (Ronalds eigen woorden) een 1080x1350 .jpg + .txt + .ts in social/posts/.
 - Plaatje: korte quote = `take_short` als die er is, anders de laatste zin(nen) van de take (max ±190 tekens).
 - Caption: de hele take + wedstrijd, tijd, zender + vraag 'Eens of oneens?'.
 - Tijdstip (.ts): 3 uur voor de start, nooit eerder dan 45 min na nu; max 2 kijk-posts per dag (grootste eerst).
-- Alleen Instagram (Zapier leest feed.xml); TikTok krijgt alleen video's.
+- Reel gaat via feed.xml naar Instagram (Zapier) en via buffer.py naar TikTok. Foto-variant: --foto.
 
 Gebruik:  python social/take_post.py auto [YYYY-MM-DD]   (alle events met take op die dag en de dag erna, zonder post)
           python social/take_post.py <event-id>          (één event, voorbeeld/handmatig)
@@ -60,6 +60,42 @@ def html(e):
 {BRAND}"""
 
 
+def reel_body(e):
+    home, _, away = e["title"].partition(" – ")
+    title = f"{home} – {away}" if away else e["title"]
+    comp = (e.get("round") or "").split(",")[0] or {"voetbal": "Oranje", "leeuwinnen": "Leeuwinnen"}.get(e["sport"], "")
+    tv = e.get("tv_detail") or rx.TV.get(e.get("broadcaster"), "")
+    fl = rx.free_line(e)
+    q = short_quote(e)
+    size = 70 if len(q) < 130 else 62 if len(q) < 170 else 56
+    day = f"{rx.DAYS[e['dt'].weekday()].capitalize()} {e['dt'].day} {rx.MONTHS[e['dt'].month - 1]}"
+    av = ('<div style="width:120px;height:120px;border-radius:50%;background:#FF6A13;display:grid;place-items:center;flex:none">'
+          + rx.LOGO.replace("<svg", "<svg style='width:74px;height:74px'", 1) + '</div>')
+    return f"""<div class=hook style="top:290px;text-align:left">
+<div style="display:flex;align-items:center;gap:28px">{av}<div><div class=kick style="letter-spacing:5px">De kijk van Ronald</div>
+<div style="font:500 34px I;color:#C9D1DD;margin-top:6px">maker van hoelaatbegint.nl</div></div></div>
+<div style="font:800 {112 if len(title) < 22 else 92}px/.95 B;text-transform:uppercase;margin-top:44px">{escape(title)}</div></div>
+<div data-in=0.7 style="position:absolute;left:70px;right:70px;top:760px">
+<div style="font:800 300px/.6 B;color:#FF6A13">“</div>
+<div style="font:700 {size}px/1.22 I;margin-top:6px">{escape(q)}</div></div>
+<div data-in=2.4 style="position:absolute;left:70px;right:70px;top:1440px;display:flex;justify-content:space-between;align-items:center;gap:30px;
+ background:#ffffff10;border:2px solid #ffffff22;border-radius:32px;padding:30px 36px">
+<div style="min-width:0"><div class=kick style="font-size:38px;letter-spacing:4px">{escape(comp)}</div>
+<div style="font:700 40px I;margin-top:8px">{escape(day)}</div><div style="font:500 34px I;color:#C9D1DD;margin-top:6px">📺 {escape(tv)}{(' · ' + escape(fl)) if fl and 'gratis' in fl.lower() else ''}</div></div>
+<span class=pill style="background:#FF6A13;color:#0F1A2B;border:none;font-size:96px;flex:none">{e['dt']:%H:%M}</span></div>
+{rx.endcard('Eens of oneens?<br>Alle tijden en zenders op de site')}"""
+
+
+def make_reel(e, ts):
+    name = f"reel-ronald-{e['id']}"
+    dur = 12.0
+    style = "darts" if e["sport"] == "darts" and e["dt"].month in (12, 1) else "oranje" if e["sport"] in ("voetbal", "leeuwinnen") else "nacht"
+    rx.render(rx.page(reel_body(e), dur), dur, POSTS / f"{name}.mp4", style)
+    (POSTS / f"{name}.txt").write_text(caption(e), encoding="utf-8")
+    (POSTS / f"{name}.ts").write_text(str(int(ts.timestamp())))
+    print("gemaakt:", name, ts.isoformat())
+
+
 def caption(e):
     tv = e.get("tv_detail") or rx.TV.get(e.get("broadcaster"), "")
     return (f"🗣️ De kijk van Ronald: {e['title']}\n\n{e['take']}\n\n"
@@ -89,9 +125,9 @@ def make(e, ts):
 def auto(day):
     now = datetime.now(rx.NL)
     evs = [e for e in rx.load_events() if e.get("take") and e["dt"].date() in (day, day + timedelta(days=1)) and e["dt"] > now
-           and not (POSTS / f"kijk-{e['id']}.jpg").exists()]
+           and not (POSTS / f"reel-ronald-{e['id']}.mp4").exists() and not (POSTS / f"kijk-{e['id']}.jpg").exists()]
     per_day = {}
-    for f in POSTS.glob("kijk-*.ts"):
+    for f in list(POSTS.glob("kijk-*.ts")) + list(POSTS.glob("reel-ronald-*.ts")):
         d = datetime.fromtimestamp(int(f.read_text()), rx.NL).date()
         per_day[d] = per_day.get(d, 0) + 1
     evs.sort(key=lambda e: (-max([w for b, w in BIG.items() if b in e["title"]] or [0]), e["dt"]))
@@ -99,7 +135,7 @@ def auto(day):
         ts = max(e["dt"] - timedelta(hours=3), now + timedelta(minutes=45))
         if ts >= e["dt"] - timedelta(minutes=30) or per_day.get(ts.date(), 0) >= MAX_PER_DAY:
             continue
-        make(e, ts)
+        make_reel(e, ts)
         per_day[ts.date()] = per_day.get(ts.date(), 0) + 1
 
 
@@ -109,4 +145,4 @@ if __name__ == "__main__":
         auto(datetime.fromisoformat(sys.argv[2]).date() if len(sys.argv) > 2 else datetime.now(rx.NL).date())
     else:
         e = next(e for e in rx.load_events() if e["id"] == arg)
-        make(e, max(e["dt"] - timedelta(hours=3), datetime.now(rx.NL) + timedelta(minutes=45)))
+        (make if "--foto" in sys.argv else make_reel)(e, max(e["dt"] - timedelta(hours=3), datetime.now(rx.NL) + timedelta(minutes=45)))
