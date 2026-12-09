@@ -64,12 +64,27 @@ C = BASE + f"""<div style="position:absolute;left:72px;top:80px" class=k>{M['whe
 <div style="position:absolute;left:72px;top:1050px">{ME}</div>
 {BRAND}"""
 
+# Varianten van A zonder foto (wens Ronald 9-12: liever niet met zijn gezicht)
+def me_variant(kind):
+    if kind == "logo":
+        av = f'<div style="width:104px;height:104px;border-radius:50%;background:#FF6A13;display:grid;place-items:center">{LOGO.replace("<svg", "<svg style=\'width:64px;height:64px\'", 1)}</div>'
+    elif kind == "R":
+        av = '<div style="width:104px;height:104px;border-radius:50%;background:#FF6A13;color:#0E1A2B;display:grid;place-items:center;font:800 72px/1 B">R</div>'
+    else:
+        av = ('<div style="width:104px;height:104px;border-radius:50%;border:5px solid #FF6A13;display:grid;place-items:center">'
+              '<svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="#FF6A13" stroke-width="2.2" stroke-linecap="round">'
+              '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg></div>')
+    return f'<div class=me>{av}<div><b>DE KIJK VAN RONALD</b><span>maker van hoelaatbegint.nl</span></div></div>'
+
+
+VARIANTS = {f"A-{k}": A.replace(ME, me_variant(k)) for k in ("logo", "R", "mic")}
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
-        for name, html in (("A", A), ("B", B), ("C", C)):
+        for name, html in (("A", A), ("B", B), ("C", C), *VARIANTS.items()):
             tmp = OUT / f"_kijk-{name}.html"
             tmp.write_text(html, encoding="utf-8")
             pg.goto(tmp.as_uri())  # file:// zodat de lettertypes laden
