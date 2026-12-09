@@ -1,0 +1,27 @@
+name: Verkeer per herkomst (Cloudflare)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  traffic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Zone-analytics opvragen
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          Z=$(curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/zones?name=hoelaatbegint.nl" | jq -r '.result[0].id // empty')
+          echo "zone gevonden: ${Z:+ja}"
+          [ -z "$Z" ] && { curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/zones?name=hoelaatbegint.nl" | jq -c '.errors'; exit 0; }
+          SINCE=$(date -u -d '-1 day' +%Y-%m-%dT%H:%M:%SZ); UNTIL=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          for dim in clientRefererHost clientRequestPath; do
+            Q=$(jq -n --arg z "$Z" --arg s "$SINCE" --arg u "$UNTIL" --arg d "$dim" '{query: ("{viewer{zones(filter:{zoneTag:\"" + $z + "\"}){httpRequestsAdaptiveGroups(limit:40, orderBy:[count_DESC], filter:{datetime_geq:\"" + $s + "\", datetime_lt:\"" + $u + "\", requestSource:\"eyeball\", edgeResponseContentTypeName:\"html\"}){count dimensions{" + $d + "}}}}}")}')
+            echo "=== per $dim (24 uur, alleen html-pagina's)"
+            curl -s -H "Authorization: Bearer $T" -H "Content-Type: application/json" https://api.cloudflare.com/client/v4/graphql -d "$Q" | jq -c '.errors // .data.viewer.zones[0].httpRequestsAdaptiveGroups[] | [.count, .dimensions[]]'
+          done
+          for d in 1 2 3 4 5 6 7; do
+            S=$(date -u -d "-$d day" +%Y-%m-%d)
+            Q=$(jq -n --arg z "$Z" --arg s "$S" '{query: ("{viewer{zones(filter:{zoneTag:\"" + $z + "\"}){httpRequests1dGroups(limit:1, filter:{date:\"" + $s + "\"}){sum{pageViews requests} uniq{uniques}}}}}")}')
+            echo -n "$S "; curl -s -H "Authorization: Bearer $T" -H "Content-Type: application/json" https://api.cloudflare.com/client/v4/graphql -d "$Q" | jq -c '.errors // .data.viewer.zones[0].httpRequests1dGroups'
+          done
