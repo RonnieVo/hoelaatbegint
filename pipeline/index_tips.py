@@ -79,6 +79,39 @@ def inspect(session, path):
     return r.json().get("inspectionResult", {}).get("indexStatusResult", {})
 
 
+BIG = {"Nederland": 3, "Ajax": 2, "Feyenoord": 2, "PSV": 2, "AZ": 1, "Twente": 1}
+
+
+def print_kijk_gezocht(now):
+    """Wedstrijden van vandaag (nog niet begonnen) en morgen zonder 'De kijk van Ronald', grootste eerst, max 4."""
+    ev = json.loads((ROOT / "data" / "events.json").read_text())
+    ev = ev if isinstance(ev, list) else ev.get("events", [])
+    tours = json.loads((ROOT / "data" / "tournaments.json").read_text())
+    nl_darts = list(tours.get("wk-darts", {}).get("draw", {})) + ["WK darts"]
+    out = []
+    for e in ev:
+        if not e.get("start") or not e.get("nl", True) or e.get("take"):
+            continue
+        dt = datetime.fromisoformat(e["start"].replace("Z", "+00:00")).astimezone(NL)
+        if dt < now + timedelta(hours=4) or (dt.date() - now.date()).days > 1:
+            continue
+        w = max([v for k, v in BIG.items() if k in e["title"]] or [0]) + (2 if e.get("sport") in ("voetbal", "leeuwinnen") else 0) \
+            + (1 if e.get("tournament") == "wk-darts" and any(n in e["title"] for n in nl_darts) else 0)
+        if w == 0 and e.get("sport") not in ("handbal", "f1"):
+            continue
+        out.append((-w, dt, e))
+    out.sort(key=lambda x: (x[0], x[1]))
+    print("\nKIJK-GEZOCHT:")
+    if not out:
+        print("(geen)")
+    for _, dt, e in out[:4]:
+        dag = "vandaag" if dt.date() == now.date() else "morgen"
+        feit = " ".join(re.split(r"(?<=[.!?])\s+", e.get("preview") or "")[:2]).strip()
+        if feit and not any(w in feit for w in e["title"].replace(" – ", " ").split() if len(w) > 3):
+            feit = ""
+        print(f"- {e['title']} ({dag} {dt:%H:%M}) | id={e['id']} | {feit or 'geen voorbeschouwing'}")
+
+
 def main():
     now = datetime.now(NL)
     today = now.date()
@@ -119,6 +152,7 @@ def main():
             continue
         picks.append((path, why, status))
 
+    print_kijk_gezocht(now)
     state["last_sent"] = str(today)
     if picks:
         lines = [f"Goedemorgen Ronald,\n\nLaat vandaag deze {len(picks)} pagina('s) indexeren in Search Console. "
