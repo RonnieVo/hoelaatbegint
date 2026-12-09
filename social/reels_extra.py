@@ -168,7 +168,8 @@ def wedstrijd(e, ref, out):
     render(page(body, dur, secs), dur, out, music_style, secs)
     cap = (f"{captions.emoji(e)} {when.upper()}: {e['title']} ⏱️\n\n"
            f"🕒 {'Aftrap' if e['sport'] in ('clubs', 'voetbal', 'leeuwinnen') else 'Begin'} {e['dt']:%H:%M} (Nederlandse tijd)\n📺 {tv}" + (f"\n💸 {fl}" if fl else "") +
-           "\n\nWie wint er? Zeg het in de comments 👇\nTag iemand met wie je kijkt.\n\n"
+           (f"\n\n🗣️ De kijk van Ronald (maker van hoelaatbegint.nl):\n{e['take']}\n\nBen jij het met hem eens? Zeg het in de comments 👇\n\n"
+              if e.get("take") else "\n\nWie wint er? Zeg het in de comments 👇\nTag iemand met wie je kijkt.\n\n")
            + tags(*([] if e["sport"] in ("voetbal", "leeuwinnen", "handbal") else ["#" + home.replace(" ", "").replace("FC", "").lower(), "#" + away.replace(" ", "").replace("FC", "").lower()]),
                   captions.tagline([e])))
     return out, cap
