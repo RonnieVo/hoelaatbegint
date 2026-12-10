@@ -3149,6 +3149,12 @@
    "checked_at": "2026-12-09T06:09:29Z",
    "confirmed_by": [
     "ai"
+   ],
+   "preview": "Marie Schreiber leidt de Wereldbeker bij de vrouwen, maar start niet; Sara Casasola (55 punten) en Zoe Bäckstedt (47) volgen. Bij de mannen ontbreekt leider Thibau Nys, terwijl Cameron Mason binnen zes punten van Michael Vanthourenhout staat. Het parcours in Kelvingrove Park bestaat uit gras, modder en aangelegde obstakels, zonder asfalt.",
+   "preview_sources": [
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_UCI_Cyclo-cross_World_Cup",
+    "https://procyclinguk.com/world-cup-glasgow-2026-women-preview-course-contenders/",
+    "https://procyclinguk.com/world-cup-glasgow-2026-men-preview-course-contenders/"
    ]
   },
   {
@@ -3217,7 +3223,13 @@
    "confirmed_by": [
     "ai"
    ],
-   "start": "2026-12-13T14:10:00Z"
+   "start": "2026-12-13T14:10:00Z",
+   "preview": "Marie Schreiber leidt de Wereldbeker bij de vrouwen, maar start niet; Sara Casasola (55 punten) en Zoe Bäckstedt (47) volgen. Bij de mannen ontbreekt leider Thibau Nys, terwijl Cameron Mason binnen zes punten van Michael Vanthourenhout staat. Het parcours in Kelvingrove Park bestaat uit gras, modder en aangelegde obstakels, zonder asfalt.",
+   "preview_sources": [
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_UCI_Cyclo-cross_World_Cup",
+    "https://procyclinguk.com/world-cup-glasgow-2026-women-preview-course-contenders/",
+    "https://procyclinguk.com/world-cup-glasgow-2026-men-preview-course-contenders/"
+   ]
   },
   {
    "id": "fd-558807",
