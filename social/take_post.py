@@ -89,7 +89,7 @@ def reel_body(e):
 def make_reel(e, ts):
     name = f"reel-ronald-{e['id']}"
     dur = 12.0
-    style = "darts" if e["sport"] == "darts" and e["dt"].month in (12, 1) else "oranje" if e["sport"] in ("voetbal", "leeuwinnen") else "nacht"
+    style = "darts" if e["sport"] == "darts" and e["dt"].month in (12, 1) else "oranje" if e["sport"] in ("voetbal", "leeuwinnen") else "house" if e["sport"] in ("boksen", "glory", "ufc") else "nacht"
     rx.render(rx.page(reel_body(e), dur), dur, POSTS / f"{name}.mp4", style)
     (POSTS / f"{name}.txt").write_text(caption(e), encoding="utf-8")
     (POSTS / f"{name}.ts").write_text(str(int(ts.timestamp())))
