@@ -923,8 +923,12 @@ def main():
     # Sporten zonder iets binnen 21 dagen (bv. F1 buiten het seizoen, Oranje tussen interlands) naar 'Meer' (wens Ronald 10-12: menu niet te vol)
     _active = {NAV_KEY.get(e["sport"], e["sport"]) for e in events
                if e.get("start") and now <= e["end_dt"] and e["dt"] <= now + timedelta(days=21) and (e["nl"] or e["sport"] in ("ufc", "glory", "boksen"))}
-    _nav = [n for n in NAV if n[0] in _active or n[0] == "clubs"]
-    _more = MORE_NAV + [(k, label, subs[0][1]) for k, label, subs in NAV if k not in _active and k != "clubs"]
+    # Voetbal en Oranje blijven vast staan; alleen als er vechtsport 'binnenkort' in het menu komt, wijkt een Oranje zonder interland naar 'Meer'
+    _fight_soon = {e["sport"] for e in events if e.get("start") and e["sport"] in ("glory", "ufc", "boksen") and indexable(e)
+                   and now <= e["end_dt"] and e["dt"] <= now + timedelta(days=3)}
+    _fixed = {"clubs"} | ({"voetbal"} if len(_fight_soon) < 3 else set())  # 3 vechtsporten tegelijk = te vol: dan wijkt Oranje (wens Ronald 10-12)
+    _nav = [n for n in NAV if n[0] in _active or n[0] in _fixed]
+    _more = MORE_NAV + [(k, label, subs[0][1]) for k, label, subs in NAV if not (k in _active or k in _fixed)]
     # Vechtsport uit 'Meer' staat 3 dagen vooraf al in het hoofdmenu (zonder stip), zodat bezoekers Glory/UFC/boksen vinden
     _soon = {}
     for e in sorted((e for e in events if e.get("start") and e["sport"] in ("glory", "ufc", "boksen") and indexable(e)
