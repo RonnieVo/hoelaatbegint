@@ -8,7 +8,7 @@ EMOJI = {"clubs": "⚽", "voetbal": "⚽", "leeuwinnen": "🦁", "f1": "🏎️"
 
 SPORT_TAGS = {"darts": "#darts #pdc", "voetbal": "#oranje #nederlandselftal", "leeuwinnen": "#oranjeleeuwinnen #leeuwinnen",
               "handbal": "#handbal", "f1": "#f1 #formule1", "hockey": "#hockey #proleague", "schaatsen": "#schaatsen",
-              "veldrijden": "#veldrijden #cyclocross", "glory": "#glory #kickboksen", "ufc": "#ufc #mma", "boksen": "#boksen #ricoverhoeven"}
+              "veldrijden": "#veldrijden #cyclocross", "glory": "#glory #kickboksen", "ufc": "#ufc #mma", "boksen": "#boksen #heavyweight"}
 
 
 def emoji(e):

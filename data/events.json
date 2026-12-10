@@ -6848,6 +6848,37 @@
    "status": "gepland",
    "checked_at": "2026-11-25T15:30:00Z",
    "nl": true
+  },
+  {
+   "id": "boksen-fury-joshua-2026",
+   "sport": "boksen",
+   "tournament": "boksen",
+   "title": "Fury – Joshua",
+   "start": "2026-12-12T01:00:00Z",
+   "round": "Hoofdgevecht (opkomst)",
+   "city": "Cardiff",
+   "venue": "Principality Stadium",
+   "broadcaster": "netflix",
+   "tv_detail": "Netflix (in elk abonnement, geen extra kosten)",
+   "nl": true,
+   "index": true,
+   "page": "fury-joshua",
+   "participants": [
+    "Tyson Fury",
+    "Anthony Joshua"
+   ],
+   "sources": [
+    "https://www.boxingscene.com/articles/how-to-watch-tyson-fury-vs-anthony-joshua",
+    "https://www.expressandstar.com/uk-sports/cardiff-council-asked-to-approve-1am-tyson-fury-anthony-joshua-ring-walk-9273706",
+    "https://www.netflix.com/tudum/features/tyson-fury-anthony-joshua-live-on-netflix"
+   ],
+   "source": "https://www.boxingscene.com/articles/how-to-watch-tyson-fury-vs-anthony-joshua",
+   "status": "gepland",
+   "checked_at": "2026-12-10T07:45:00Z",
+   "confirmed_by": [
+    "claude"
+   ],
+   "time_note": "opkomst rond 02:00, eerste bel rond 02:30 (kan schuiven)"
   }
  ]
 }

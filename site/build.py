@@ -366,6 +366,7 @@ def watch_info(e, b):
 THIN_NOINDEX = {"/ado-den-haag/", "/sc-cambuur/", "/excelsior/", "/fortuna-sittard/", "/pec-zwolle/", "/sparta-rotterdam/",
                 "/telstar/", "/willem-ii/", "/hockey/vandaag/", "/veldrijden/vandaag/", "/voetbal/vandaag/", "/agenda/", "/privacy/"}
 EMPTY_NOINDEX = {"/pdc-toernooien/", "/reinier-de-ridder/"}  # Rico bewust wel: groot zoekvolume, feiten over laatste gevecht
+THIN_NOINDEX = THIN_NOINDEX | {"/boksen/"}  # 10-12: alleen thuis voor losse boksgevechten (Fury – Joshua); de wedstrijdpagina zelf is wel indexeerbaar
 
 # Sporten met een voorspelbare duur: alleen daar tonen we 'afgelopen rond ±HH:MM' (darts/schaatsen/vechtsport niet: te wisselend)
 END_SPORTS = {"clubs", "voetbal", "leeuwinnen", "handbal", "hockey", "f1"}
@@ -482,14 +483,14 @@ BASE_TPL = r"""<!doctype html>
 <a class="today" href="/vandaag/">Vandaag</a>
 {% for kind, key, label, x in nav_items %}{% if kind == "dd" %}{% set here = active_path in x|map(attribute=1)|list %}<details class="more dd{% if key in hot_keys %} hot{% endif %}"><summary{% if here %} aria-current="page"{% endif %}>{% if key in hot_keys %}<span class="promo-dot" aria-hidden="true"></span>{% endif %}{{ label }}</summary>
 <div class="more-panel">{% for n, u in x %}<a href="{{ u }}"{% if u == active_path %} aria-current="page"{% endif %}>{% if loop.first %}<span class="mi">{{ icons[key]|safe }}</span>{% endif %}{{ n }}</a>{% endfor %}</div></details>
-{% else %}<a class="promo" href="{{ x }}" title="{{ label }}: vandaag"{% if x == active_path %} aria-current="page"{% endif %}><span class="promo-dot" aria-hidden="true"></span>{{ label }}</a>
-{% endif %}{% endfor %}<details class="more dd plain"><summary{% if active_path in more_nav|map(attribute=2)|list %} aria-current="page"{% endif %}>Meer</summary>
-<div class="more-panel">{% for key, n, u in more_nav if key not in hot_keys %}<a href="{{ u }}"{% if u == active_path %} aria-current="page"{% endif %}><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div></details>
+{% else %}<a class="promo" href="{{ x }}" title="{{ label }}: {{ 'vandaag' if key in hot_keys else 'binnenkort' }}"{% if x == active_path %} aria-current="page"{% endif %}>{% if key in hot_keys %}<span class="promo-dot" aria-hidden="true"></span>{% endif %}{{ label }}</a>
+{% endif %}{% endfor %}<details class="more dd plain"><summary{% if active_path in more_items|map(attribute=2)|list %} aria-current="page"{% endif %}>Meer</summary>
+<div class="more-panel">{% for key, n, u in more_items if key not in shown_keys %}<a href="{{ u }}"{% if u == active_path %} aria-current="page"{% endif %}><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div></details>
 </nav><button class="nav-next" type="button" aria-label="Meer sporten"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>{% if cfg.instagram_url %}<a class="ig" href="{{ cfg.instagram_url }}" rel="noopener" target="_blank" aria-label="Volg ons op Instagram">{{ ig|safe }}</a>{% endif %}
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><svg class="b-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="b-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sheet" id="sheet" hidden><div class="wrap">
 <p class="sheet-h">Sporten</p>
-<div class="tiles">{% for kind, key, label, x in nav_items %}<a class="tile{% if key in hot_keys %} hot{% endif %}" href="{{ x[0][1] if kind == 'dd' else x }}"><span class="mi">{{ icons[key]|safe }}</span>{{ label }}{% if key in hot_keys %}<span class="tile-k">vandaag</span>{% endif %}</a>{% endfor %}{% for key, n, u in more_nav if key not in hot_keys %}<a class="tile" href="{{ u }}"><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div>
+<div class="tiles">{% for kind, key, label, x in nav_items %}<a class="tile{% if key in hot_keys %} hot{% endif %}" href="{{ x[0][1] if kind == 'dd' else x }}"><span class="mi">{{ icons[key]|safe }}</span>{{ label }}{% if key in hot_keys %}<span class="tile-k">vandaag</span>{% endif %}</a>{% endfor %}{% for key, n, u in more_items if key not in shown_keys %}<a class="tile" href="{{ u }}"><span class="mi">{{ icons[key]|safe }}</span>{{ n }}</a>{% endfor %}</div>
 <p class="sheet-h">Handig</p>
 <div class="quick">{% for n, u in fighter_links[:1] %}<a class="hot" href="{{ u }}"><span class="promo-dot" aria-hidden="true"></span>{{ n }}</a>{% endfor %}{% for n, u in handig %}<a href="{{ u }}">{{ n }}</a>{% endfor %}</div>
 </div></div></header>
@@ -919,15 +920,28 @@ def main():
                 and (e["nl"] or e["sport"] in ("ufc", "glory", "boksen")):
             k = NAV_KEY.get(e["sport"], e["sport"])
             _score[k] = max(_score.get(k, 0), _w(e))
-    _items = [("dd", k, label, subs) for k, label, subs in NAV] + [("link", k, n, u) for k, n, u in MORE_NAV if k in _score]
-    if "boksen" in _score:  # boksen heeft geen eigen menu-item; op de dag van een gevecht van Rico wel vooraan
-        _items.append(("link", "boksen", "Rico Verhoeven", "/rico-verhoeven/"))
+    # F1 buiten het seizoen (geen F1 binnen 21 dagen) naar 'Meer' (wens Ronald 10-12)
+    _f1_on = any(e["sport"] == "f1" and e.get("start") and now <= e["end_dt"] and e["dt"] <= now + timedelta(days=21) for e in events)
+    _nav = NAV if _f1_on else [n for n in NAV if n[0] != "f1"]
+    _more = MORE_NAV if _f1_on else MORE_NAV + [("f1", "Formule 1", "/formule-1/")]
+    # Vechtsport uit 'Meer' staat 3 dagen vooraf al in het hoofdmenu (zonder stip), zodat bezoekers Glory/UFC/boksen vinden
+    _soon = {}
+    for e in sorted((e for e in events if e.get("start") and e["sport"] in ("glory", "ufc", "boksen") and indexable(e)
+                     and now <= e["end_dt"] and e["dt"] <= now + timedelta(days=3)), key=lambda e: e["dt"]):
+        _soon.setdefault(e["sport"], e)
+    _items = [("dd", k, label, subs) for k, label, subs in _nav] + [("link", k, n, u) for k, n, u in _more if k in _score or k in _soon]
+    if "boksen" in _score or "boksen" in _soon:  # boksen heeft geen eigen menu-item: link naar het gevecht zelf (of Rico)
+        _bx = _soon.get("boksen")
+        _items.append(("link", "boksen", "Rico Verhoeven", "/rico-verhoeven/") if not _bx or "rico-verhoeven" in _bx.get("clubs", [])
+                      else ("link", "boksen", _bx["title"], _bx["url"]))
     _base = {it[1]: i for i, it in enumerate(_items)}
     _items.sort(key=lambda it: (-_score.get(it[1], -1), _base[it[1]]))
     env.globals["sport_emoji"] = SPORT_EMOJI
     env.filters["inronde"] = lambda r: (f"in {r.lower()}" if (r or "").lower().startswith("ronde") else f"in de {(r or '').lower()}") if r else ""
     env.globals["nav_items"] = _items
     env.globals["hot_keys"] = [k for k in _score]
+    env.globals["shown_keys"] = [k for k in _score] + [k for k in _soon]
+    env.globals["more_items"] = _more
     # Vechterspagina's staan pas bij 'Handig' als er binnen 3 dagen een gevecht is (geen namen tussen de sporten)
     env.globals["fighter_links"] = [(n, f"/{f}/") for f, n in FIGHTERS.items()
                                     if any(f in e.get("clubs", []) and e["end_dt"] >= now and e["dt"] <= now + timedelta(days=3) for e in events)]

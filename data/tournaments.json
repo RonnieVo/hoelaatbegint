@@ -2720,5 +2720,35 @@
     "/voetbal/op-tv/"
    ]
   ]
+ },
+ "boksen": {
+  "sport": "boksen",
+  "slug": "boksen",
+  "name": "Boksen",
+  "h1": "Boksen op tv: hoe laat begint het?",
+  "title": "Boksen op tv: grote gevechten, aanvang en zender",
+  "description": "Grote bokswedstrijden met de verwachte opkomsttijd in Nederlandse tijd en waar je kijkt. Nu: Tyson Fury tegen Anthony Joshua.",
+  "answer": "Het volgende grote boksgevecht is <strong>Tyson Fury – Anthony Joshua</strong> in Cardiff. De opkomst staat gepland rond <strong>02:00 Nederlandse tijd</strong> in de nacht van vrijdag 11 op zaterdag 12 december, live op <strong>Netflix</strong>.",
+  "facts": [
+   [
+    "Volgende gevecht",
+    "Fury – Joshua, Principality Stadium Cardiff"
+   ],
+   [
+    "Zender",
+    "Netflix (in elk abonnement)"
+   ]
+  ],
+  "intro": "Bij grote boksavonden begint het hoofdgevecht vaak pas diep in de nacht, omdat de organisatie mikt op Amerikaanse kijkers. Hier staat de verwachte opkomsttijd omgerekend naar Nederlandse tijd.",
+  "faq": [
+   [
+    "Hoe laat begint Fury tegen Joshua?",
+    "De opkomst van Fury en Joshua is gepland rond 01:00 Britse tijd, dat is 02:00 Nederlandse tijd in de nacht van vrijdag op zaterdag. Het eerste gevecht van de avond begint veel eerder."
+   ],
+   [
+    "Waar kijk ik Fury tegen Joshua?",
+    "Live op Netflix. Het gevecht zit in elk Netflix-abonnement, zonder extra kosten."
+   ]
+  ]
  }
 }

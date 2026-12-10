@@ -139,5 +139,25 @@
    "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
   ],
   "checked": "2026-12-07"
+ },
+ "netflix": {
+  "name": "Netflix",
+  "url": "https://www.netflix.com/nl/",
+  "affiliate_url": "",
+  "paid": true,
+  "rights": [
+   [
+    "Fury – Joshua (boksen)",
+    "11/12 december 2026",
+    "nee"
+   ]
+  ],
+  "watch": "Fury – Joshua is live te zien op Netflix. Het gevecht zit gewoon in elk Netflix-abonnement; je betaalt niets extra.",
+  "official": "https://www.netflix.com/tudum/features/tyson-fury-anthony-joshua-live-on-netflix",
+  "sources": [
+   "https://www.netflix.com/tudum/features/tyson-fury-anthony-joshua-live-on-netflix",
+   "https://www.lowkickmma.com/tyson-fury-vs-anthony-joshua-booked-dec-cardiff/"
+  ],
+  "checked": "2026-12-10"
  }
 }
