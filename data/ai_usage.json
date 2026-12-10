@@ -99,11 +99,11 @@
  },
  "2026-12-10": {
   "voorbeschouwing": {
-   "calls": 1,
-   "in": 36815,
-   "out": 1261,
-   "searches": 2,
-   "usd": 0.1494
+   "calls": 2,
+   "in": 62482,
+   "out": 2375,
+   "searches": 4,
+   "usd": 0.2631
   }
  }
 }

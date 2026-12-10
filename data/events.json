@@ -3119,7 +3119,13 @@
    "confirmed_by": [
     "football-data"
    ],
-   "matchday": 16
+   "matchday": 16,
+   "preview": "Koploper PSV heeft met vijftig doelpunten de productiefste aanval van de Eredivisie. Telstar staat zestiende met elf punten uit vijftien duels en won twee competitiewedstrijden. Vorig seizoen won Telstar beide onderlinge competitieduels: met 0-2 in Eindhoven en met 3-1 in Velsen.",
+   "preview_sources": [
+    "https://hbpmedia.nl/nieuws/vooruitblik-vriendenloterij-eredivisie-feyenoord-onder-druk-psv-ontvangt-telstar-en-az-wacht-krachtmeting-met-nec",
+    "https://www.supver-psv.nl/cgi-bin/algemeen/wedstrijd.pl?nummer=1527",
+    "https://www.voetbalzone.nl/wedstrijd/telstar-psv-eindhoven/2LzpqmCAFfnY5FGAVJQnp"
+   ]
   },
   {
    "id": "cx-wb-2026-12-13-vrouwen",
