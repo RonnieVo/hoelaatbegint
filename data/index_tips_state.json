@@ -1,8 +1,10 @@
 {
- "last_sent": "2026-12-09",
+ "last_sent": "2026-12-10",
  "requested": {
   "/psv/": "2026-12-09",
   "/wedstrijd/psv-atletico-madrid-2026-12-09/": "2026-12-09",
-  "/schaatsen/": "2026-12-09"
+  "/schaatsen/": "2026-12-09",
+  "/veldrijden/": "2026-12-10",
+  "/ajax/": "2026-12-10"
  }
 }
