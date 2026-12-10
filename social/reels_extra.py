@@ -165,7 +165,7 @@ def wedstrijd(e, ref, out):
 {f'<div data-in=1.5 style="margin-top:20px;font:500 42px I;color:#C9D1DD">{escape(fl)}</div>' if fl else ''}</div>
 {endcard('Countdown en agenda-knop<br>voor elke wedstrijd')}"""
     secs = int((e["dt"] - ref).total_seconds())
-    music_style = "oranje" if e["sport"] in ("voetbal", "leeuwinnen") else ("dancepop" if e["sport"] in ("clubs", "handbal") else "nacht")
+    music_style = "oranje" if e["sport"] in ("voetbal", "leeuwinnen") else ("dancepop" if e["sport"] in ("clubs", "handbal") else "house" if e["sport"] in ("boksen", "glory", "ufc") else "nacht")
     render(page(body, dur, secs), dur, out, music_style, secs)
     cap = (f"{captions.emoji(e)} {when.upper()}: {e['title']} ⏱️\n\n"
            f"🕒 {'Aftrap' if e['sport'] in ('clubs', 'voetbal', 'leeuwinnen') else 'Opkomst' if e['sport'] == 'boksen' else 'Begin'} {e['dt']:%H:%M} (Nederlandse tijd)\n📺 {tv}" + (f"\n💸 {fl}" if fl else "") +

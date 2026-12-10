@@ -443,8 +443,42 @@ def dancepop(seconds, seed):
     return mix[:n]
 
 
+def house(seconds, seed):
+    """Stevige house: four-on-the-floor, open hats op de off-beat, pianostabs (M7/m7) en een rollende bas, 124 bpm. Eigen compositie."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    beat = int(60 / 124 * SR)
+    six = beat // 4
+    bar = beat * 4
+    mix = np.zeros(n + 2 * bar)
+    chords = [(57, [0, 3, 7, 10]), (53, [0, 4, 7, 11]), (55, [0, 4, 7, 10]), (52, [0, 3, 7, 10])]  # Am7 Fmaj7 G7 Em7
+    for b in range(int(n / beat) + 1):
+        s = b * beat
+        mix[s:s + 9000] += kick(9000) * 1.05
+        if b % 2:
+            mix[s:s + 7000] += clap(7000, rng) * 1.0
+        o = s + beat // 2
+        h = rng.standard_normal(6000) * _env(6000, 0.001, 0.09)
+        mix[o:o + 6000] += np.diff(np.concatenate([[0], h])) * 0.45  # open hat
+        for q in (1, 3):
+            p = s + q * six
+            mix[p:p + 1500] += hat(1500, rng) * 0.35
+    for k in range(int(n / bar) + 1):
+        s = k * bar
+        root, ivs = chords[k % 4]
+        for st in (0, 3, 6, 10, 12):  # gesyncopeerde pianostabs
+            p = s + st * six
+            m = six * 2
+            mix[p:p + m] += sum(piano_tone(NOTE(root + 12 + iv), m) for iv in ivs) / 4 * 0.55
+        for st in (2, 6, 10, 14):  # rollende bas tussen de kicks
+            p = s + st * six
+            m = six * 2
+            mix[p:p + m] += lowpass(saw(NOTE(root - 12), m), 0.05) * _env(m, 0.003, 0.12) * 0.7
+    return mix[:n]
+
+
 SPECIAL = {"kerst": kerst, "feest": feest, "vice": vice, "oranje": oranje, "darts": darts,
-           "nacht": nacht, "chill": chill, "dancepop": dancepop}
+           "nacht": nacht, "chill": chill, "dancepop": dancepop, "house": house}
 
 
 def track(style="stadion", seconds=12.0, seed=7):
