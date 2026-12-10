@@ -75,9 +75,14 @@ CREATE = """mutation($input: CreatePostInput!) { createPost(input: $input) {
   ... on MutationError { message } } }"""
 
 
+def thumb_offset(video_url):
+    """Dagreel (reel-JJJJ-MM-DD.mp4): frame 0 is de omslag met de volledige tijdlijn (10-12). Andere reels: 1,5 s."""
+    return 0 if re.search(r"/reel-\d{4}-\d{2}-\d{2}\.mp4$", video_url) else 1500
+
+
 def create(channel, video_url, text, due=None, draft=False):
     inp = {"text": text, "channelId": channel["id"], "schedulingType": "automatic",
-           "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": 1500}}}]}
+           "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": thumb_offset(video_url)}}}]}
     if draft:
         inp.update(mode="addToQueue", saveToDraft=True)
     else:

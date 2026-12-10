@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "site" / "assets" / "fonts"
 FPS = 30
 DUR = 12.0
+COVER_T = 6.0  # moment in de tijdlijn-reel dat als omslag (frame 0) dient
 NL = timezone(timedelta(hours=1))  # winter; zomertijd via zoneinfo hieronder
 try:
     from zoneinfo import ZoneInfo
@@ -283,6 +284,10 @@ def make(variant, day, rows, out, ref=None, style="stadion"):
         pg.wait_for_timeout(300)
         for i in range(int(DUR * FPS)):
             pg.evaluate(f"frame({i / FPS})")
+            if i == 0 and variant == "T":
+                # Omslag (10-12, akkoord Ronald): Instagram/TikTok nemen het eerste beeld als voorbeeld in het raster;
+                # bij de tijdlijn was dat leeg. Daarom is frame 0 de volledige tijdlijn (stand op 6 s), zonder voortgangsbalk.
+                pg.evaluate(f"frame({COVER_T}); document.querySelector('.bar').style.width='0'")
             pg.screenshot(path=str(tmp / f"f{i:04d}.jpg"), type="jpeg", quality=90)
         b.close()
     wav = music.write_wav(music.track(style, DUR), tmp / "music.wav")
