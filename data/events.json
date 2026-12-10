@@ -3179,7 +3179,13 @@
    "confirmed_by": [
     "football-data"
    ],
-   "matchday": 16
+   "matchday": 16,
+   "preview": "Feyenoord, na 14 duels zesde met 26 punten, wacht na de 1-0 nederlaag bij Willem II negen duels op winst. FC Groningen, na 14 duels elfde met 16 punten, speelde daarna 1-1 bij Telstar. In 20 thuisduels met Feyenoord in de Euroborg won Groningen zes keer, met acht gelijke spelen en zes nederlagen.",
+   "preview_sources": [
+    "https://www.ziggo.nl/entertainment/sport/voetbal/eredivisie/stand",
+    "https://nieuws.nl/voetbal/feyenoord-verliest-van-hekkensluiter-willem-ii",
+    "https://embed.hollandsevelden.nl/competities/2026-2027/landelijk/eredivisie/"
+   ]
   },
   {
    "id": "fd-558806",
