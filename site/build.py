@@ -920,10 +920,11 @@ def main():
                 and (e["nl"] or e["sport"] in ("ufc", "glory", "boksen")):
             k = NAV_KEY.get(e["sport"], e["sport"])
             _score[k] = max(_score.get(k, 0), _w(e))
-    # F1 buiten het seizoen (geen F1 binnen 21 dagen) naar 'Meer' (wens Ronald 10-12)
-    _f1_on = any(e["sport"] == "f1" and e.get("start") and now <= e["end_dt"] and e["dt"] <= now + timedelta(days=21) for e in events)
-    _nav = NAV if _f1_on else [n for n in NAV if n[0] != "f1"]
-    _more = MORE_NAV if _f1_on else MORE_NAV + [("f1", "Formule 1", "/formule-1/")]
+    # Sporten zonder iets binnen 21 dagen (bv. F1 buiten het seizoen, Oranje tussen interlands) naar 'Meer' (wens Ronald 10-12: menu niet te vol)
+    _active = {NAV_KEY.get(e["sport"], e["sport"]) for e in events
+               if e.get("start") and now <= e["end_dt"] and e["dt"] <= now + timedelta(days=21) and (e["nl"] or e["sport"] in ("ufc", "glory", "boksen"))}
+    _nav = [n for n in NAV if n[0] in _active or n[0] == "clubs"]
+    _more = MORE_NAV + [(k, label, subs[0][1]) for k, label, subs in NAV if k not in _active and k != "clubs"]
     # Vechtsport uit 'Meer' staat 3 dagen vooraf al in het hoofdmenu (zonder stip), zodat bezoekers Glory/UFC/boksen vinden
     _soon = {}
     for e in sorted((e for e in events if e.get("start") and e["sport"] in ("glory", "ufc", "boksen") and indexable(e)
@@ -933,7 +934,7 @@ def main():
     if "boksen" in _score or "boksen" in _soon:  # boksen heeft geen eigen menu-item: link naar het gevecht zelf (of Rico)
         _bx = _soon.get("boksen")
         _items.append(("link", "boksen", "Rico Verhoeven", "/rico-verhoeven/") if not _bx or "rico-verhoeven" in _bx.get("clubs", [])
-                      else ("link", "boksen", _bx["title"], _bx["url"]))
+                      else ("link", "boksen", "Boksen", _bx["url"]))
     _base = {it[1]: i for i, it in enumerate(_items)}
     _items.sort(key=lambda it: (-_score.get(it[1], -1), _base[it[1]]))
     env.globals["sport_emoji"] = SPORT_EMOJI
