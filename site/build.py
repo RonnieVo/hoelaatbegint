@@ -1463,7 +1463,10 @@ def main():
     now_ts = int(datetime.now(UTC).timestamp())
     # Alleen posts waarvan het geplande tijdstip voorbij is: zo spreidt Zapier ze over de dag (update.yml bouwt elke 15 min)
     _pp = ROOT / "social" / "posts"
-    posts = sorted((f for f in (list(_pp.glob("*.jpg")) + list(_pp.glob("*.mp4"))) if _when(f) <= now_ts), key=_when, reverse=True)[:10] \
+    # Sinds 11-12 alleen reels naar Instagram: foto-posts haalden 0-2 weergaven, reels 46-158 (screenshot Ronald). De .jpg's blijven
+    # gemaakt (pop-up op de site gebruikt de nieuwste daily-*.jpg), maar staan niet meer in de feed. Terug: FEED_PHOTOS = True.
+    FEED_PHOTOS = False
+    posts = sorted((f for f in ((list(_pp.glob("*.jpg")) if FEED_PHOTOS else []) + list(_pp.glob("*.mp4"))) if _when(f) <= now_ts), key=_when, reverse=True)[:10] \
         if (ROOT / "social" / "posts").exists() else []
     items = []
     for f in posts:

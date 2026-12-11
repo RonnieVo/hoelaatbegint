@@ -50,8 +50,10 @@ def today_rows(day):
         if not e.get("start") or not e.get("nl", True):
             continue
         dt = datetime.fromisoformat(e["start"].replace("Z", "+00:00")).astimezone(NL)
-        if dt.date() == day:
-            rows.append((dt, EMOJI.get(e["sport"], ""), e["title"], e.get("tv_detail") or TV.get(e.get("broadcaster"), "")))
+        if dt.date() == day and not (dt.hour < 6 and day == datetime.now(NL).date() and datetime.now(NL).hour >= 6):  # nachtelijk gevecht is al voorbij
+            # zender kort houden (tv_detail kan een hele zin zijn), anders verdwijnt de titel achter '…'
+            z = (e.get("tv_detail") or TV.get(e.get("broadcaster"), "")).split("(")[0].split(",")[0].strip()
+            rows.append((dt, EMOJI.get(e["sport"], ""), e["title"], z))
             SPORTS_OF_DAY.setdefault(day, []).append(e["sport"])
             EVENTS_OF_DAY.setdefault(day, []).append((dt, e))
     return sorted(rows)
@@ -252,14 +254,14 @@ h1{{font:800 120px/.95 B;text-transform:uppercase;margin-top:14px}} .date{{font:
 <script>
 const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
 window.frame=function(t){{
-  const h=document.querySelector('.head'); const a=ease(t/0.8); h.style.opacity=a; h.style.transform=`translateY(${{(1-a)*60}}px)`;
+  // Sinds 11-12: alles staat vanaf frame 0 in beeld (Instagram gebruikt frame 0 als cover; leeg begin = slechte cover in het grid)
+  const h=document.querySelector('.head'); h.style.opacity=1; h.style.transform='none';
   const hand=document.getElementById('hand'); if(hand) hand.style.transform=`rotate(${{t*360/2.5}}deg)`;
-  const ax=ease((t-0.6)/0.6); document.querySelectorAll('.axis,.tick').forEach(el=>el.style.opacity=ax);
-  document.querySelectorAll('.lane').forEach((l,i)=>{{const s=1.0+0.5*i; const b=ease((t-s)/0.5);
-    const lb=l.querySelector('.lbl'); lb.style.opacity=b; lb.style.transform=`translateX(${{(1-b)*120}}px)`;
-    const bk=l.querySelector('.blk'); bk.style.width=(ease((t-s-0.2)/0.7)*+bk.dataset.w)+'px';}});
-  const m=document.querySelector('.more'); if(m) m.style.opacity=ease((t-3.8)/0.5);
-  const n=document.querySelector('.now'); const q=Math.min(Math.max((t-3.6)/5.0,0),1); n.style.left=(q*{W})+'px'; n.style.opacity=t>3.6&&t<{DUR - 2.8}?1:0;
+  document.querySelectorAll('.axis,.tick').forEach(el=>el.style.opacity=1);
+  document.querySelectorAll('.lane').forEach((l,i)=>{{const lb=l.querySelector('.lbl'); lb.style.opacity=1; lb.style.transform='none';
+    const bk=l.querySelector('.blk'); const pulse=1+0.04*Math.sin(t*3+i); bk.style.width=(+bk.dataset.w)+'px'; bk.style.transform=`scaleY(${{pulse}})`;}});
+  const m=document.querySelector('.more'); if(m) m.style.opacity=1;
+  const n=document.querySelector('.now'); const q=Math.min(Math.max((t-0.3)/7.5,0),1); n.style.left=(q*{W})+'px'; n.style.opacity=t>0.3&&t<{DUR - 2.8}?1:0;
   const e=document.querySelector('.end'); const z=ease((t-{DUR - 2.8})/0.5);
   e.style.opacity=z; e.querySelector('.cta').style.transform=`scale(${{0.9+0.1*ease((t-{DUR - 2.3})/0.4)}})`;
   document.querySelector('.bar').style.width=(t/{DUR}*100)+'%';

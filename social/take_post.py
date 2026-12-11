@@ -75,10 +75,10 @@ def reel_body(e):
 <div style="display:flex;align-items:center;gap:28px">{av}<div><div class=kick style="letter-spacing:5px">De kijk van Ronald</div>
 <div style="font:500 34px I;color:#C9D1DD;margin-top:6px">maker van hoelaatbegint.nl</div></div></div>
 <div style="font:800 {112 if len(title) < 22 else 92}px/.95 B;text-transform:uppercase;margin-top:44px">{escape(title)}</div></div>
-<div data-in=0.7 style="position:absolute;left:70px;right:70px;top:760px">
+<div style="position:absolute;left:70px;right:70px;top:760px">
 <div style="font:800 300px/.6 B;color:#FF6A13">“</div>
 <div style="font:700 {size}px/1.22 I;margin-top:6px">{escape(q)}</div></div>
-<div data-in=2.4 style="position:absolute;left:70px;right:70px;top:1440px;display:flex;justify-content:space-between;align-items:center;gap:30px;
+<div style="position:absolute;left:70px;right:70px;top:1440px;display:flex;justify-content:space-between;align-items:center;gap:30px;
  background:#ffffff10;border:2px solid #ffffff22;border-radius:32px;padding:30px 36px">
 <div style="min-width:0"><div class=kick style="font-size:38px;letter-spacing:4px">{escape(comp)}</div>
 <div style="font:700 40px I;margin-top:8px">{escape(day)}</div><div style="font:500 34px I;color:#C9D1DD;margin-top:6px">📺 {escape(tv)}{(' · ' + escape(fl)) if fl and 'gratis' in fl.lower() else ''}</div></div>
