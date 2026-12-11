@@ -6,11 +6,13 @@ Soorten:
   f1         – F1-weekend: alle sessies in Nederlandse tijd
   kijk       – "Zo kijk je ..." uitleg uit data/kijkgidsen.json (bewaar-reel)
   week       – maandag: de sportweek
+  kaart      – gevechtsavond met veld fightcard (Glory/UFC): de volledige kaart (wens Ronald 11-12)
 Alle soorten delen de huisstijl van ontwerp B (social/reel.py) en de eigen muziek (social/music.py).
 Retentie: tekst staat vanaf frame 0 in beeld (geen leeg begin), snelle wissels, voortgangsbalk,
 laatste beeld sluit aan op het eerste zodat de reel naadloos doorloopt.
 """
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -98,7 +100,8 @@ window.frame=function(t){{
   // hook staat vanaf frame 0 in beeld (geen leeg begin), schaalt licht in
   const h=document.querySelector('.hook'); if(h){{h.style.transform=`scale(${{1.06-0.06*ease(t/0.6)}})`;}}
   document.querySelectorAll('[data-in]').forEach(el=>{{const s=+el.dataset.in; const b=ease((t-s)/0.5);
-    el.style.opacity=b; el.style.transform=`translateX(${{(1-b)*140}}px)`;}});
+    const o=el.dataset.out?1-ease((t-(+el.dataset.out))/0.35):1;
+    el.style.opacity=b*o; el.style.transform=`translateX(${{(1-b)*140-(1-o)*140}}px)`;}});
   const cd=document.getElementById('cd'); if(cd&&T0!==null){{const l=Math.max(0,Math.round(T0-t));
     cd.textContent=(l>=86400?Math.floor(l/86400)+'d ':'')+pad(Math.floor(l%86400/3600))+':'+pad(Math.floor(l%3600/60))+':'+pad(l%60);}}
   const hd=document.getElementById('hand'); if(hd) hd.style.transform=`rotate(${{t*360/2.5}}deg)`;
@@ -231,6 +234,54 @@ def kijk(slug, out):
     return out, cap
 
 
+def _bout(a, b, l):
+    """(naam, onderschrift) voor een gevecht; 'Winnaar ... – Winnaar ...' wordt de ronde zelf."""
+    if a.startswith("Winnaar"):
+        main, _, rest = l.partition(", ")
+        if rest:
+            return main, rest[:1].upper() + rest[1:]
+        x, y = a.replace("Winnaar ", ""), b.replace("Winnaar ", "")
+        return main, f"Winnaars {x} en {y.split()[-1]}"
+    return f"{a} – {b}", l
+
+
+def kaart(e, out):
+    """Gevechtsavond: de volledige kaart. Eerst de main card, dan de voorrondes."""
+    dur = 14.0
+    name = e["title"].split(":")[0]
+    short = name.replace("Glory ", "").replace("UFC ", "UFC ") if len(name) > 12 else name
+    when = DAYS[e["dt"].weekday()].capitalize()
+    blocks = e["fightcard"]
+    css = (".fc{position:absolute;left:70px;right:70px;top:700px}.fc .hd{font:800 50px B;color:#FF6A13;text-transform:uppercase;letter-spacing:3px;margin-bottom:14px}"
+           ".fc .hd small{font:600 32px I;color:#C9D1DD;letter-spacing:0;text-transform:none;margin-left:10px}"
+           ".fr{border-bottom:2px solid #ffffff22;padding:15px 0}.fr .n{font-size:40px}.fr .z{font-size:28px;margin-top:4px}"
+           ".fr.top .n{font-size:46px;color:#fff}.fr.top{border:3px solid #FF6A13;border-radius:24px;padding:16px 24px;margin-bottom:6px}")
+    phases, t0 = [], 0.45
+    span = (dur - 2.8 - t0) / len(blocks)
+    for bi, blk in enumerate(blocks):
+        start, end = t0 + bi * span, t0 + (bi + 1) * span - 0.2
+        last = bi == len(blocks) - 1
+        tvs = re.sub(r" \([^)]*\)", "", blk["tv"])
+        rows = "".join(
+            f"<div class='fr{' top' if bi == 0 and i == 0 else ''}' data-in={-1 if bi == 0 and i == 0 else start + 0.25 + 0.22 * i:.2f}{'' if last else f' data-out={end:.2f}'}>"
+            f"<span class=n>{escape(n)}</span>{f'<span class=z>{escape(z)}</span>' if z else ''}</div>"
+            for i, (n, z) in enumerate(_bout(*x) for x in blk["bouts"]))
+        phases.append(f"<div class=fc><div class=hd data-in={-1 if bi == 0 else start:.2f}{'' if last else f' data-out={end:.2f}'}>{escape(blk['name'].split(' (')[0])}"
+                      f"<small>vanaf {escape(blk['time'])} · {escape(tvs)}</small></div>{rows}</div>")
+    body = (f"<div class=hook style='top:270px'><div class=kick>{escape(when)} · {escape(e.get('venue') or e.get('city') or '')}</div>"
+            f"<div class=h1 style='font-size:{120 if len(short) > 10 else 140}px'>{escape(short)}</div><div class=sub>De volledige kaart</div></div>"
+            + "".join(phases) + endcard("Alle tijden en de<br>volledige kaart"))
+    render(page(body, dur, extra_css=css), dur, out, "house")
+    lines = [f"🥊 {name}: de volledige kaart ({when.lower()} {e['dt'].day} {MONTHS[e['dt'].month - 1]}, {e.get('venue') or e.get('city')})", ""]
+    for blk in blocks:
+        lines.append(f"🕒 {blk['name']}, vanaf {blk['time']} · {blk['tv']}")
+        lines += [f"🥊 {n}" + (f" · {z[:1].lower() + z[1:]}" if z else "") for n, z in (_bout(*x) for x in blk["bouts"])]
+        lines.append("")
+    lines += ["Op welk gevecht verheug jij je het meest? 👇", "Bewaar deze, dan weet je wie er wanneer vecht 📌", "",
+              tags(captions.tagline([e]), "#hoelaatbegint")]
+    return out, "\n".join(lines)
+
+
 PRIO = {"voetbal": 0, "leeuwinnen": 0, "f1": 1, "handbal": 1, "darts": 2, "glory": 2, "boksen": 2, "ufc": 3, "schaatsen": 3, "clubs": 4}
 BIGCLUB = ("Ajax", "Feyenoord", "PSV", "AZ", "Twente")
 
@@ -276,7 +327,7 @@ if __name__ == "__main__" and sys.argv[1:2] != ["__auto__"]:
     out = ROOT / "social" / "reels"
     ev = load_events()
     ref = datetime(2026, 12, 5, 9, 0, tzinfo=NL)
-    sel = sys.argv[1:] or ["wedstrijd", "darts", "f1", "kijk", "week"]
+    sel = sys.argv[1:] or ["wedstrijd", "darts", "f1", "kijk", "week", "kaart"]
     caps = {}
     if "wedstrijd" in sel:
         e = next(x for x in ev if "Slovenië" in x["title"] and x["dt"].date() == date(2026, 12, 5))
@@ -293,6 +344,8 @@ if __name__ == "__main__" and sys.argv[1:2] != ["__auto__"]:
         m = date(2026, 11, 30)
         wk = sorted([x for x in ev if m <= x["dt"].date() <= m + timedelta(days=6) and x.get("nl", True)], key=lambda x: x["dt"])
         caps["week"] = week(m, wk, out / "voorbeeld-week.mp4")
+    if "kaart" in sel:
+        caps["kaart"] = kaart(next(x for x in ev if x.get("fightcard")), out / "voorbeeld-kaart.mp4")
     for k, (o, c) in caps.items():
         o.with_suffix(".txt").write_text(c, encoding="utf-8")
         print(o)
@@ -331,6 +384,9 @@ def plan(day, now):
     m = big_match(evs, day)
     if m:
         todo.append(("wedstrijd", lambda: wedstrijd(m, now, out / f"reel-wedstrijd-{day}.mp4"), m["dt"] - timedelta(hours=4)))
+    for fe in [e for e in evs if e.get("fightcard") and e["dt"].date() == day][:1]:
+        todo.append(("kaart", lambda fe=fe: kaart(fe, out / f"reel-kaart-{fe['id']}.mp4"),
+                     min(datetime.combine(day, datetime.min.time(), NL).replace(hour=13), fe["dt"] - timedelta(hours=4))))
     wk = [e for e in evs if e.get("tournament") == "wk-darts" and e["dt"].date() == day and e.get("participants")]
     if wk:
         t = json.loads((ROOT / "data" / "tournaments.json").read_text(encoding="utf-8"))["wk-darts"]

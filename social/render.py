@@ -273,6 +273,11 @@ def toernooien(day):
                     foot_left=build.range_label(block[0]["day"], block[-1]["day"]) if block[0]["day"] != block[-1]["day"] else build.d_label(day))
         lines = [f"{name_t}: het programma{' van het weekend' if block[-1]['day'] != day else ''}.", ""]
         lines += [f"{cap_.emoji(e)} {e['day_label']} {e['time']} · {label(e)}" + (f" ({e['tv']})" if e.get("tv") else "") for e in block]
+        fc = next((e for e in block if e.get("fightcard")), None)
+        if fc:  # gevechtsavond met volledige kaart (wens Ronald 11-12)
+            lines += ["", "De volledige kaart:"]
+            for blk in fc["fightcard"]:
+                lines += ["", f"{blk['name']}:"] + [f"🥊 {l.split(', ')[0] if a.startswith('Winnaar') else a + ' – ' + b}" for a, b, l in blk["bouts"]]
         lines += ["", "Alle tijden in Nederlandse tijd. Countdown en agenda-knop via de link in bio.", "", cap_.tagline(block, "#hoelaatbegint")]
         out.append((f"toernooi-{slug}-{day.isoformat()}", html, "\n".join(lines), block[0]["sport"], block[0]["dt"]))
     return out
@@ -293,7 +298,8 @@ def extra(day):
         first = build.eredivisie_rounds(load())[int(n.rsplit("-", 1)[1])][0]["dt"]
         cand.append((PRIO.index("eredivisie"), first, n, h, c))
     posts = ROOT / "social" / "posts"
-    cand = [x for x in sorted(cand, key=lambda x: (x[0], x[1])) if not (posts / f"{x[2]}.jpg").exists()][:MAX_EXTRA]
+    early = datetime(day.year, day.month, day.day, 9, 0, tzinfo=NL)  # begint vóór 09:00 (bv. boksgala om 02:00): post zou te laat komen
+    cand = [x for x in sorted(cand, key=lambda x: (x[0], x[1])) if not (posts / f"{x[2]}.jpg").exists() and x[1] > early][:MAX_EXTRA]
     cand.sort(key=lambda x: x[1])  # wat het eerst begint, komt het eerst
     out = []
     for (hh, mm), (_p, first, name, html, cap) in zip(SLOTS, cand):
