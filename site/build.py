@@ -589,7 +589,7 @@ HOME = MACROS + r"""
 <div class="wrap">{{ answer(next, "Eerstvolgende met Nederlanders") }}{{ opinion(next) }}</div>
 <section><div class="wrap"><h2>Sporten</h2>
 <div class="grid sports">
-{% for c in cards %}<a class="card sport-card{% if c.today %} today{% endif %}" href="/{{ c.page }}/"{% if c.evs %} data-evs="{{ c.evs }}"{% endif %}><div class="ico">{{ icons[c.key]|safe }}</div>{% if c.today %}<span class="sc-badge">Vandaag</span>{% endif %}<h3>{{ c.name }}</h3>{% if c.today %}<p class="next"><b>{{ c.time }}</b> <span class="sc-what">{{ c.what }}</span>{% if c.more %}<span class="sc-more">+{{ c.more }} meer vandaag</span>{% endif %}</p>{% else %}<p class="next">{{ c.next }}</p>{% endif %}</a>{% endfor %}
+{% for c in cards %}<a class="card sport-card{% if c.today %} today{% endif %}" href="{{ c.href }}"{% if c.evs %} data-evs="{{ c.evs }}"{% endif %}><div class="ico">{{ icons[c.key]|safe }}</div>{% if c.today %}<span class="sc-badge">Vandaag</span>{% endif %}<h3>{{ c.name }}</h3>{% if c.today %}<p class="next"><b>{{ c.time }}</b> <span class="sc-what">{{ c.what }}</span>{% if c.more %}<span class="sc-more">+{{ c.more }} meer vandaag</span>{% endif %}</p>{% else %}<p class="next">{{ c.next }}</p>{% endif %}</a>{% endfor %}
 </div></div></section>
 <section><div class="wrap"><h2>Binnenkort</h2>
 {{ schedule(upcoming) }}
@@ -1055,18 +1055,25 @@ def main():
     for key, sp in SPORTS.items():
         if key == "boksen" and not any(e["sport"] == "boksen" for e in upcoming):
             continue  # Rico alleen als er een gevecht gepland is
-        tod = [e for e in upcoming if e["sport"] == key and e.get("start") and e["day"] == today_nl and e["end_dt"] >= now]
+        # vandaag, plus wat vannacht vóór 06:00 begint (bv. een boksgala om 02:00) telt ook als 'vandaag'
+        _night = datetime.combine(today_nl + timedelta(days=1), datetime.min.time(), NL).replace(hour=6)
+        tod = [e for e in upcoming if e["sport"] == key and e.get("start") and e["end_dt"] >= now
+               and (e["day"] == today_nl or (e["day"] == today_nl + timedelta(days=1) and e["dt"] < _night))]
         name = {"clubs": "Voetbal", "voetbal": "Oranje"}.get(key, sp["name"])
-        c = {"key": key, "page": sp["page"], "name": name, "next": nexts[key], "today": bool(tod)}
+        nx = next((e for e in upcoming if e["sport"] == key), None)
+        c = {"key": key, "page": sp["page"], "name": name, "next": nexts[key], "today": bool(tod),
+             "next_dt": nx["dt"] if nx else None,
+             "href": nx["url"] if key == "boksen" and nx and "rico-verhoeven" not in nx.get("clubs", []) else f"/{sp['page']}/"}
         if tod:
             f = tod[0]
-            c.update(time=f["time"], what=f["title"].replace(" (vrouwen)", ""), more=len(tod) - 1)
+            c.update(time=("vannacht " if f["day"] != today_nl else "") + f["time"], what=f["title"].replace(" (vrouwen)", ""), more=len(tod) - 1)
             # voor app.js: kaart knippert 'Live' zolang er iets bezig is (wens Ronald 11-12)
-            c["evs"] = json.dumps([{"s": e["dt"].isoformat(), "e": e["end_dt"].isoformat(), "t": e["time"],
+            c["evs"] = json.dumps([{"s": e["dt"].isoformat(), "e": e["end_dt"].isoformat(), "t": ("vannacht " if e["day"] != today_nl else "") + e["time"],
                                     "w": e["title"].replace(" (vrouwen)", "")} for e in tod], ensure_ascii=False)
         cards.append(c)
+    _far = now + timedelta(days=3650)
     cards.sort(key=lambda c: (not c["today"], c["key"] not in ("voetbal", "leeuwinnen", "handbal") if c["today"] else 0,
-                              c.get("time", "") if c["today"] else 0))  # vandaag: Oranje eerst, dan op tijd; rest in vaste volgorde
+                              c["next_dt"] or _far))  # vandaag: Oranje eerst, dan op tijd; rest: wat het eerst komt (wens Ronald 11-12)
     body = env.from_string(HOME).render(next=timed_nl[0], upcoming=upcoming[:14], nexts=nexts, cards=cards)
     write("/", "Hoe laat begint het? Sport met Nederlanders in Nederlandse tijd | hoelaatbegint.nl",
           "Hoe laat speelt Nederland? Aanvangstijden, zender en countdown voor darts, schaatsen, Oranje, handbal, F1, veldrijden en hockey. Elke 15 minuten bijgewerkt.",
