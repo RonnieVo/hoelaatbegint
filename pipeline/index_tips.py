@@ -79,6 +79,7 @@ def inspect(session, path):
     return r.json().get("inspectionResult", {}).get("indexStatusResult", {})
 
 
+NO_KIJK = {"handbal"}  # Ronald 11-12: geen verstand van handbal, daar geen kijk vragen
 BIG = {"Nederland": 3, "Ajax": 2, "Feyenoord": 2, "PSV": 2, "AZ": 1, "Twente": 1}
 
 
@@ -90,7 +91,7 @@ def print_kijk_gezocht(now):
     nl_darts = list(tours.get("wk-darts", {}).get("draw", {})) + ["WK darts"]
     out = []
     for e in ev:
-        if not e.get("start") or not e.get("nl", True) or e.get("take"):
+        if not e.get("start") or not e.get("nl", True) or e.get("take") or e.get("sport") in NO_KIJK:
             continue
         dt = datetime.fromisoformat(e["start"].replace("Z", "+00:00")).astimezone(NL)
         if dt < now + timedelta(hours=4) or (dt.date() - now.date()).days > 1:
