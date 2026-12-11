@@ -3102,7 +3102,99 @@
    ],
    "take": "Dit wordt echt een heel mooi gevecht. Voor mij is Kromah de favoriet.",
    "take_short": "Dit wordt echt een heel mooi gevecht. Voor mij is Kromah de favoriet.",
-   "take_date": "11 december 2026"
+   "take_date": "11 december 2026",
+   "fightcard": [
+    {
+     "name": "Main card",
+     "time": "±20:00",
+     "tv": "KIJK (pay-per-view)",
+     "bouts": [
+      [
+       "Mory Kromah",
+       "Antonio Plazibat",
+       "Wereldtitel zwaargewicht (main event)"
+      ],
+      [
+       "Winnaar halve finale 1",
+       "Winnaar halve finale 2",
+       "Finale Welterweight Grand Prix, wereldtitel weltergewicht"
+      ],
+      [
+       "Mohamed Touchassie",
+       "Tarik Khbabez",
+       "Wereldtitel halfzwaargewicht"
+      ],
+      [
+       "Donovan Wisse",
+       "Ștefan Lătescu",
+       "Halfzwaargewicht"
+      ],
+      [
+       "Winnaar kwartfinale 3",
+       "Winnaar kwartfinale 4",
+       "Halve finale 2 Welterweight Grand Prix"
+      ],
+      [
+       "Winnaar kwartfinale 1",
+       "Winnaar kwartfinale 2",
+       "Halve finale 1 Welterweight Grand Prix"
+      ],
+      [
+       "Bahram Rajabzadeh",
+       "Sina Karimian",
+       "Zwaargewicht"
+      ]
+     ]
+    },
+    {
+     "name": "Voorrondes (SuperFight Series)",
+     "time": "18:00",
+     "tv": "KIJK (vanaf 17:45) en Veronica",
+     "bouts": [
+      [
+       "Chico Kwasi",
+       "Mohammed Hamdi",
+       "Kwartfinale 4 Welterweight Grand Prix"
+      ],
+      [
+       "Dmitry Menshikov",
+       "Fikri Sabri",
+       "Kwartfinale 3 Welterweight Grand Prix"
+      ],
+      [
+       "Jay Overmeer",
+       "Antonio Krajinovic",
+       "Kwartfinale 2 Welterweight Grand Prix"
+      ],
+      [
+       "Teodor Hristov",
+       "Anwar Ouled-Chaib",
+       "Kwartfinale 1 Welterweight Grand Prix"
+      ],
+      [
+       "Hamicha",
+       "Nikola Todorovic",
+       "Reservegevecht weltergewicht"
+      ]
+     ]
+    }
+   ],
+   "fightcard_note": "Volgorde zoals Glory de kaart presenteert, hoofdgevecht bovenaan. De precieze volgorde en tijden per gevecht kunnen op de avond schuiven.",
+   "fightcard_sources": [
+    [
+     "Glory: kaart compleet",
+     "https://glorykickboxing.com/news/glory-collision-10-fight-card-complete"
+    ],
+    [
+     "Glory: Collision 10",
+     "https://glorykickboxing.com/events/collision-10"
+    ],
+    [
+     "Talpa: KIJK en Veronica",
+     "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
+    ]
+   ],
+   "fightcard_checked": "11 december 2026"
   },
   {
    "id": "wkd-r1-kuivenhoven-sevada",

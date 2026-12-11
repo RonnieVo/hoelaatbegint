@@ -374,3 +374,4 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
 .ev .t{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .ev .t .si{font:normal 24px/1 NotoEmojiSport;color:var(--orange,#FF6A13)}
 @media (max-width:620px){.ev .t .si{font-size:22px}}
+.fc-h{margin:18px 0 6px;font-size:1.05rem}.fc-h span{font-weight:400;color:var(--grey);font-size:.9rem}.fc{margin:0;padding-left:1.4em}.fc li{padding:6px 0;border-bottom:1px solid var(--line)}.fc li span{display:block;color:var(--grey);font-size:.9rem}

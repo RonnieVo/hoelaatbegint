@@ -554,6 +554,13 @@ MACROS = r"""
   </div>
 </div>
 {%- endmacro %}
+{% macro fightcard(e) -%}
+{% if e.fightcard %}<section id="kaart"><div class="wrap"><h2>Volledige kaart: {{ e.title.split(':')[0] }}</h2>
+{% for blk in e.fightcard %}<h3 class="fc-h">{{ blk.name }} <span>vanaf {{ blk.time }} · {{ blk.tv }}</span></h3>
+<ol class="fc">{% for a, b, l in blk.bouts %}<li><b>{{ a }} – {{ b }}</b>{% if l %}<span>{{ l }}</span>{% endif %}</li>{% endfor %}</ol>{% endfor %}
+<p class="note">{{ e.fightcard_note }} Gecontroleerd op {{ e.fightcard_checked }} bij {% for n, u in e.fightcard_sources %}<a href="{{ u }}" rel="nofollow noopener" target="_blank">{{ n }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+</div></section>{% endif %}
+{%- endmacro %}
 {% macro opinion(e) -%}
 {% if e.preview and "cite" not in e.preview and "<" not in e.preview %}<aside class="preview" aria-label="Voorbeschouwing">
 <div class="preview-k">Voorbeschouwing</div>
@@ -629,6 +636,7 @@ TOURNAMENT = MACROS + r"""
 {% if t.clubs %}<div class="grid sports" style="margin-top:16px">{% for n, s in t.clubs %}<a class="card sport-card" href="/{{ s }}/"><div class="ico">{{ icons['clubs']|safe }}</div><h3>{{ n }}</h3><p class="next">Programma en zender</p></a>{% endfor %}</div>{% endif %}
 <p style="margin-top:16px"><a class="btn primary" href="/agenda/{{ t.slug }}.ics" data-event="agenda">{{ cal|safe }} Abonneer op dit schema</a></p>
 </div></section>
+{% for fe in events if fe.fightcard %}{{ fightcard(fe) }}{% endfor %}
 {% if t.scenario %}<section><div class="wrap"><h2>{{ t.scenario_title }}</h2>
 <ol class="scenario">{% for a, b in t.scenario %}<li><b>{{ a }}</b>{{ b }}</li>{% endfor %}</ol>
 <p class="note">{{ t.scenario_note }}</p></div></section>{% endif %}
@@ -686,6 +694,7 @@ MATCH = MACROS + r"""
 {% if e.amateur %}<section id="amateurs"><div class="wrap"><h2>Amateurs in de KNVB Beker</h2>
 <p>{% if e.amateur|length == 2 %}{{ e.amateur[0] }} en {{ e.amateur[1] }} zijn allebei amateurclubs: een van de twee staat na vanavond in de volgende ronde van de beker.{% else %}{{ e.amateur[0] }} is een amateurclub en neemt het in de KNVB Beker op tegen een profclub. Voor de club, de spelers en het dorp of de wijk is dit de wedstrijd van het seizoen.{% endif %} Sinds 1954 haalden pas drie amateurclubs de halve finale: IJsselmeervogels (1975), VVSB (2016) en SV Spakenburg (2023).</p>
 {% if amateur_games %}<h3>Alle amateurclubs in deze ronde</h3>{{ schedule(amateur_games) }}{% endif %}</div></section>{% endif %}
+{{ fightcard(e) }}
 {% if watch %}<section id="kijken"><div class="wrap"><h2>Zo kijk je {{ e.title }}</h2>
 <div class="watch {{ 'free' if watch.free else 'paid' }}"><span class="watch-badge">{{ "Gratis" if watch.free else watch.label }}</span>
 <p>{{ watch.text }}</p>
