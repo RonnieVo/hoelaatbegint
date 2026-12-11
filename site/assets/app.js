@@ -32,6 +32,18 @@
         el.classList.add("is-past");
       }
     });
+    // sportkaarten op de homepage: knipperend 'Live' zolang er iets bezig is, daarna door naar de volgende van vandaag
+    document.querySelectorAll(".sport-card[data-evs]").forEach(function (card) {
+      var evs = JSON.parse(card.getAttribute("data-evs")), live = null, nxt = null;
+      evs.forEach(function (x) { var s = new Date(x.s), e = new Date(x.e);
+        if (now >= s && now < e && !live) live = x; else if (now < s && !nxt) nxt = x; });
+      var show = live || nxt, b = card.querySelector(".sc-badge"), t = card.querySelector(".next b"), w = card.querySelector(".sc-what");
+      card.classList.toggle("is-live", !!live);
+      if (b) { b.className = "sc-badge" + (live ? " live" : ""); b.textContent = live ? "Live" : (show ? "Vandaag" : "Afgelopen"); }
+      if (show && t) t.textContent = show.t;
+      if (show && w) w.textContent = show.w;
+      if (!show) card.classList.remove("today");
+    });
     // tijdlijn: eerstvolgende oranje, nu-lijn
     var tls = document.querySelectorAll(".tl");
     tls.forEach(function (tl) {

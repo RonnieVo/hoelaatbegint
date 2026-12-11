@@ -589,7 +589,7 @@ HOME = MACROS + r"""
 <div class="wrap">{{ answer(next, "Eerstvolgende met Nederlanders") }}{{ opinion(next) }}</div>
 <section><div class="wrap"><h2>Sporten</h2>
 <div class="grid sports">
-{% for c in cards %}<a class="card sport-card{% if c.today %} today{% endif %}" href="/{{ c.page }}/"><div class="ico">{{ icons[c.key]|safe }}</div>{% if c.today %}<span class="sc-badge">Vandaag</span>{% endif %}<h3>{{ c.name }}</h3>{% if c.today %}<p class="next"><b>{{ c.time }}</b> {{ c.what }}{% if c.more %}<span class="sc-more">+{{ c.more }} meer vandaag</span>{% endif %}</p>{% else %}<p class="next">{{ c.next }}</p>{% endif %}</a>{% endfor %}
+{% for c in cards %}<a class="card sport-card{% if c.today %} today{% endif %}" href="/{{ c.page }}/"{% if c.evs %} data-evs="{{ c.evs }}"{% endif %}><div class="ico">{{ icons[c.key]|safe }}</div>{% if c.today %}<span class="sc-badge">Vandaag</span>{% endif %}<h3>{{ c.name }}</h3>{% if c.today %}<p class="next"><b>{{ c.time }}</b> <span class="sc-what">{{ c.what }}</span>{% if c.more %}<span class="sc-more">+{{ c.more }} meer vandaag</span>{% endif %}</p>{% else %}<p class="next">{{ c.next }}</p>{% endif %}</a>{% endfor %}
 </div></div></section>
 <section><div class="wrap"><h2>Binnenkort</h2>
 {{ schedule(upcoming) }}
@@ -1061,6 +1061,9 @@ def main():
         if tod:
             f = tod[0]
             c.update(time=f["time"], what=f["title"].replace(" (vrouwen)", ""), more=len(tod) - 1)
+            # voor app.js: kaart knippert 'Live' zolang er iets bezig is (wens Ronald 11-12)
+            c["evs"] = json.dumps([{"s": e["dt"].isoformat(), "e": e["end_dt"].isoformat(), "t": e["time"],
+                                    "w": e["title"].replace(" (vrouwen)", "")} for e in tod], ensure_ascii=False)
         cards.append(c)
     cards.sort(key=lambda c: (not c["today"], c["key"] not in ("voetbal", "leeuwinnen", "handbal") if c["today"] else 0,
                               c.get("time", "") if c["today"] else 0))  # vandaag: Oranje eerst, dan op tijd; rest in vaste volgorde

@@ -367,6 +367,10 @@ details.more summary::after,details.more[open] summary::after{content:"";float:n
 .sport-card{position:relative}
 .sport-card.today{box-shadow:inset 0 0 0 2px var(--orange),var(--shadow)}
 .sc-badge{position:absolute;top:14px;right:14px;background:var(--orange);color:var(--night);font:700 11px/1 var(--body);letter-spacing:.6px;text-transform:uppercase;border-radius:999px;padding:5px 8px}
+.sc-badge.live{background:var(--red);color:#fff;display:inline-flex;align-items:center;gap:5px}
+.sc-badge.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+.sport-card.is-live{box-shadow:inset 0 0 0 2px var(--red),var(--shadow);animation:live-ring 1.6s infinite}
+@keyframes live-ring{50%{box-shadow:inset 0 0 0 2px rgba(215,38,61,.35),var(--shadow)}}
 .sport-card.today .next b{display:block;font:800 24px/1 var(--display);color:#C2410C;margin-bottom:4px}
 .sc-more{display:block;margin-top:4px;font-size:13px;color:var(--grey)}
 /* sporticoon onder de tijd (oranje Noto Emoji, zelfde als Instagram) */
