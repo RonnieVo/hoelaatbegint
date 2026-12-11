@@ -292,7 +292,10 @@ MAX_EXTRA = 2
 
 def extra(day):
     """Geeft [(naam, html, caption, gepland_utc_timestamp)] voor de extra posts van vandaag."""
-    cand = [(PRIO.index(s) if s in PRIO else 9, dt, n, h, c) for n, h, c, s, dt in toernooien(day)]
+    # Schaatsen: alleen een eigen post bij grote toernooien (EK/WK/NK/Spelen), niet bij een wereldbeker (wens Ronald 11-12)
+    big_skate = any(e["sport"] == "schaatsen" and e["dt"].date() == day and not (e.get("round") or "").startswith("Wereldbeker")
+                    for e in load() if e.get("dt"))
+    cand = [(PRIO.index(s) if s in PRIO else 9, dt, n, h, c) for n, h, c, s, dt in toernooien(day) if s != "schaatsen" or big_skate]
     n, h, c = ronde(day)
     if n:
         first = build.eredivisie_rounds(load())[int(n.rsplit("-", 1)[1])][0]["dt"]
