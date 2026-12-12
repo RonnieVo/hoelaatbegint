@@ -3732,7 +3732,13 @@
    "confirmed_by": [
     "ai"
    ],
-   "start": "2026-12-15T14:30:00Z"
+   "start": "2026-12-15T14:30:00Z",
+   "preview": "Nederland begon de hoofdronde met twee punten uit de zege op Kroatië (38-23) en verloor daarna met 31-41 van Frankrijk. Gastland Polen, dat de voorronde als nummer 2 van poule E afsloot, verloor met 36-24 van Duitsland en heeft nog geen punten. De beste twee teams van groep II bereiken de halve finales.",
+   "preview_sources": [
+    "https://nos.nl/artikel/2643421-handbalsters-in-hoofdfase-ek-hard-onderuit-tegen-frankrijk",
+    "https://www.welingelichtekringen.nl/sport/handbalsters-beginnen-hoofdronde-ek-met-nederlaag-tegen-frankrijk",
+    "https://www.teamnl.org/toernooien/ek-handbal-v"
+   ]
   },
   {
    "id": "wkd-r1-doets-herberg",
