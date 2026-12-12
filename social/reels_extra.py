@@ -182,19 +182,21 @@ def wedstrijd(e, ref, out):
 def darts(day, rows, left, out, total=18):
     """WK darts: Nederlanders van vandaag. rows = [(tijd|None, speler, tegenstander)]."""
     dur = 12.0
-    items = "".join(f"<div class=row data-in={0.5 + 0.35 * i:.2f}><b>{escape(t or '––:––')}</b><div><span class=n>{escape(p)}</span>"
+    # Tijd = begin van de sessie; een partij kan later beginnen (Ronald 12-12): daarom 'vanaf'
+    items = "".join(f"<div class=row data-in={0.5 + 0.35 * i:.2f}><b><small>{'VANAF' if t else ''}</small>{escape(t or '––:––')}</b><div><span class=n>{escape(p)}</span>"
                     f"<span class=z>tegen {escape(o)}</span></div></div>" for i, (t, p, o) in enumerate(rows[:6]))
-    pct = int(left / total * 100)
+    pct = int((left or 0) / total * 100)
     body = f"""<div class=hook><div class=kick>WK darts · {escape(dlabel(day))}</div><div class=h1>Hoe laat<br>gooien ze?</div></div>
 <div class=rows style="top:760px">{items}
-<div data-in=2.8 style="margin-top:34px;background:#FF6A13;color:#0F1A2B;border-radius:28px;padding:26px 34px">
+{f"""<div data-in=2.8 style="margin-top:34px;background:#FF6A13;color:#0F1A2B;border-radius:28px;padding:26px 34px">
 <div style="font:800 64px B">NOG {left} VAN DE {total}</div><div style="font:600 34px I">Nederlanders in het toernooi</div>
-<div style="height:18px;background:#0F1A2B33;border-radius:9px;margin-top:16px"><div style="height:18px;width:{pct}%;background:#0F1A2B;border-radius:9px"></div></div></div></div>
+<div style="height:18px;background:#0F1A2B33;border-radius:9px;margin-top:16px"><div style="height:18px;width:{pct}%;background:#0F1A2B;border-radius:9px"></div></div></div>""" if left is not None else ""}</div>
 {endcard('Elke Nederlander: tijd,<br>tegenstander en uitslag')}"""
     render(page(body, dur), dur, out, "darts" if day.month in (12, 1) else "spanning")
     cap = (f"🎯 WK darts vandaag: zo laat gooien de Nederlanders ({dlabel(day)})\n\n" +
-           "\n".join(f"🎯 {t or 'tijd volgt'} · {p} – {o}" for t, p, o in rows) +
-           f"\n\nNog {left} van de {total} Nederlanders in de race. Wie wordt wereldkampioen? 👇\n\n"
+           "\n".join(f"🎯 {'vanaf ' + t if t else 'tijd volgt'} · {p} – {o}" for t, p, o in rows) +
+           "\n\n(De tijd is het begin van de sessie; een partij kan later beginnen.)\n\n" +
+           (f"Nog {left} van de {total} Nederlanders in de race. " if left is not None else "") + "Wie wordt wereldkampioen? 👇\n\n"
            "📺 Live bij Viaplay · alle tijden en uitslagen: link in bio\n\n#wkdarts #darts #pdc #vangerwen #vanveen #ally pally #hoelaatbegint").replace("#ally pally", "#allypally")
     return out, cap
 
@@ -392,10 +394,13 @@ def plan(day, now):
         t = json.loads((ROOT / "data" / "tournaments.json").read_text(encoding="utf-8"))["wk-darts"]
         nl = [p for p, _ in t["players"]]
         done = [e for e in evs if e.get("tournament") == "wk-darts" and e.get("winner")]
-        out_players = {p for e in done for p in e.get("participants", []) if e.get("winner") != p}
+        out_players = {p for e in done for p in e.get("participants", []) if e.get("winner") != p and p in nl}  # alleen Nederlanders tellen
+        # Ontbreekt een uitslag van een eerdere dag met een Nederlander, dan geen teller (liever niets dan een verkeerd getal; Ronald 12-12)
+        pending = [e for e in evs if e.get("tournament") == "wk-darts" and e["dt"].date() < day and not e.get("winner")
+                   and any(p in nl for p in e.get("participants", []))]
         rows = [(f"{e['dt']:%H:%M}", e["participants"][0], next((x.strip() for x in e["title"].split("–") if x.strip() != e["participants"][0]), ""))
                 for e in sorted(wk, key=lambda e: e["dt"])]
-        todo.append(("darts", lambda: darts(day, rows, len(nl) - len(out_players), out / f"reel-darts-{day}.mp4", len(nl)),
+        todo.append(("darts", lambda: darts(day, rows, None if pending else len(nl) - len(out_players), out / f"reel-darts-{day}.mp4", len(nl)),
                      datetime.combine(day, datetime.min.time(), NL).replace(hour=10)))
     if day.weekday() == 4:  # vrijdag: F1-weekend
         f1e = sorted([e for e in evs if e["sport"] == "f1" and day <= e["dt"].date() <= day + timedelta(days=2)], key=lambda e: e["dt"])

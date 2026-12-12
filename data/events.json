@@ -2818,7 +2818,13 @@
    ],
    "take": "Kan Christian Kist zorgen voor een verrassing tegen Luke Littler? In het korte format weet je het nooit, maar eerlijk is eerlijk: Kist mag blij zijn als het geen 3-0 wordt. Littler won de laatste toernooien niet, maar hij zal gebrand zijn om zijn wereldtitel te prolongeren.",
    "take_date": "9 december 2026",
-   "take_short": "Kan Kist zorgen voor een verrassing tegen Littler? In het korte format weet je het nooit, maar Kist mag blij zijn als het geen 3-0 wordt."
+   "take_short": "Kan Kist zorgen voor een verrassing tegen Littler? In het korte format weet je het nooit, maar Kist mag blij zijn als het geen 3-0 wordt.",
+   "participants": [
+    "Christian Kist",
+    "Luke Littler"
+   ],
+   "winner": "Luke Littler",
+   "result_note": "Kist uitgeschakeld door Littler (bron: Ronald, 12-12)"
   },
   {
    "id": "ekh-hoofdronde",
