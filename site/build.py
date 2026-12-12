@@ -377,7 +377,8 @@ def match_faq(e, b, more, t_name=None):
     name = e["h1"][len("Hoe laat begint "):].rstrip("?") if (e.get("h1") or "").startswith("Hoe laat begint ") else e["title"]
     if name.lower().startswith("de klassieker "):
         name = e["title"]
-    faq = [[f"Hoe laat begint {name}?",
+    faq = [[f"Wie won {name}?", f"{e['result']}."]] if e.get("result") and e.get("sport") in ("boksen", "glory", "ufc") else []
+    faq += [[f"Hoe laat begint {name}?",
             f"{name} begint {e['day_label']} {e['day'].year} om {e['time']} Nederlandse tijd" + (f" in {e['city']}" if e.get("city") else "") + "."
             + (f" {e['time_note'][0].upper() + e['time_note'][1:]}." if e.get("time_note") else "")
             + "".join(f" De uitzending begint al om {x['time']} met de {x['round'].lower()}." for x in more[:1]
@@ -675,7 +676,7 @@ MATCH = MACROS + r"""
 <section class="hero"><div class="wrap">
 <div class="crumbs"><a href="/">Home</a> › <a href="/{{ t.slug }}/">{{ t.name }}</a> › {{ e.title }}</div>
 <h1>{{ e.h1 or "Hoe laat begint " ~ e.title ~ "?" }}</h1>
-{% if e.result and e.sport == "darts" %}<p class="lede">Uitslag: <strong>{{ e.title }} {{ e.result }}</strong>{% if e.winner %}. {{ e.winner }} wint{% endif %}. De wedstrijd werd gespeeld op {{ e.day_label }}.</p>{% else %}
+{% if e.result and e.sport == "darts" %}<p class="lede">Uitslag: <strong>{{ e.title }} {{ e.result }}</strong>{% if e.winner %}. {{ e.winner }} wint{% endif %}. De wedstrijd werd gespeeld op {{ e.day_label }}.</p>{% elif e.result and e.sport in ("boksen", "glory", "ufc") %}<p class="lede">Uitslag: <strong>{{ e.result }}</strong>. Gevochten op {{ e.day_label }} rond {{ e.time }} Nederlandse tijd{% if e.city %} in {{ e.city }}{% endif %}.</p>{% else %}
 <p class="lede">{{ e.title }} begint <strong>{{ e.day_label }} om {{ e.time }}</strong> Nederlandse tijd{% if e.city %} in {{ e.city }}{% endif %}.{% if e.tv %} Je kijkt live op <strong>{{ e.tv_detail }}</strong>.{% endif %}</p>{% endif %}
 <div class="byline"><img src="/assets/ronald-64.jpg" alt="" width="28" height="28"><span>Door <a href="/over/">{{ cfg.owner }}</a></span><span class="checked">Laatst gecontroleerd: {{ built }}</span></div>
 </div></section>

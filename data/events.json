@@ -2880,7 +2880,7 @@
     "https://www.netflix.com/tudum/features/tyson-fury-anthony-joshua-live-on-netflix"
    ],
    "source": "https://www.boxingscene.com/articles/how-to-watch-tyson-fury-vs-anthony-joshua",
-   "status": "gepland",
+   "status": "afgelopen",
    "checked_at": "2026-12-10T07:45:00Z",
    "confirmed_by": [
     "claude"
@@ -2892,9 +2892,15 @@
     "https://britishboxingnews.co.uk/blogs/anthony-joshua-record-30-4-and-every-key-fight-before-fury/",
     "https://www.netflix.com/tudum/features/tyson-fury-anthony-joshua-live-on-netflix"
    ],
-   "take": "Voor mij is Tyson Fury de favoriet. In april won hij overtuigend op punten van Arslanbek Makhmudov, zijn eerste gevecht na de twee nederlagen tegen Oleksandr Usyk in 2024. Joshua oogde in juli juist kwetsbaar: tegen de lager aangeschreven Kristian Prenga ging hij in de eerste ronde twee keer naar de grond, voordat hij alsnog won. En Fury won het opgooien van het muntje, waardoor hij als tweede de ring in mag. Alles bij elkaar heeft Fury voor mij de beste papieren.",
+   "take": "Voor mij is Tyson Fury de favoriet. Na de twee nederlagen tegen Oleksandr Usyk in 2024 won hij dit jaar zijn twee gevechten, tegen Arslanbek Makhmudov en Mariusz Wach. Joshua oogde in juli juist kwetsbaar: tegen de lager aangeschreven Kristian Prenga ging hij in de eerste ronde twee keer naar de grond, voordat hij alsnog won. En Fury won het opgooien van het muntje, waardoor hij als tweede de ring in mag. Alles bij elkaar heeft Fury voor mij de beste papieren.",
    "take_short": "Voor mij is Fury de favoriet. Joshua oogde in juli nog kwetsbaar tegen Prenga, en Fury mag als tweede de ring in.",
-   "take_date": "10 december 2026"
+   "take_date": "10 december 2026",
+   "result": "Joshua wint op punten (meerderheidsbeslissing: 116-112, 116-112, 114-114)",
+   "winner": "Anthony Joshua",
+   "result_sources": [
+    "https://www.netflix.com/tudum/features/tyson-fury-anthony-joshua-full-fight-card-results-winners",
+    "https://www.thescore.com/news/3672593/tyson-fury-vs-anthony-joshua-results-analysis"
+   ]
   },
   {
    "id": "wkd-r1-dezwaan-williams",
