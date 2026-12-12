@@ -1,11 +1,13 @@
 {
- "last_sent": "2026-12-11",
+ "last_sent": "2026-12-12",
  "requested": {
   "/psv/": "2026-12-09",
   "/wedstrijd/psv-atletico-madrid-2026-12-09/": "2026-12-09",
   "/schaatsen/": "2026-12-09",
   "/veldrijden/": "2026-12-10",
   "/ajax/": "2026-12-10",
-  "/hockey/": "2026-12-11"
+  "/hockey/": "2026-12-11",
+  "/glory/": "2026-12-12",
+  "/feyenoord/": "2026-12-12"
  }
 }
