@@ -99,7 +99,10 @@ const pad=n=>String(n).padStart(2,'0'); const T0={first_secs if first_secs is no
 window.frame=function(t){{
   // hook staat vanaf frame 0 in beeld (geen leeg begin), schaalt licht in
   const h=document.querySelector('.hook'); if(h){{h.style.transform=`scale(${{1.06-0.06*ease(t/0.6)}})`;}}
-  document.querySelectorAll('[data-in]').forEach(el=>{{const s=+el.dataset.in; const b=ease((t-s)/0.5);
+  // Instagram/TikTok nemen frame 0 als omslag (grid): alles van het eerste beeld staat er meteen (13-12, kaart-reel had maar 1 regel).
+  // Alleen wat na een wissel (data-out) komt, schuift nog in.
+  const outs=[...document.querySelectorAll('[data-out]')].map(x=>+x.dataset.out); const FIRST_OUT=outs.length?Math.min(...outs):Infinity;
+  document.querySelectorAll('[data-in]').forEach(el=>{{const s=+el.dataset.in; const b=s<FIRST_OUT?1:ease((t-s)/0.5);
     const o=el.dataset.out?1-ease((t-(+el.dataset.out))/0.35):1;
     el.style.opacity=b*o; el.style.transform=`translateX(${{(1-b)*140-(1-o)*140}}px)`;}});
   const cd=document.getElementById('cd'); if(cd&&T0!==null){{const l=Math.max(0,Math.round(T0-t));

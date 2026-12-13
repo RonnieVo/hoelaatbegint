@@ -145,6 +145,16 @@ def main():
             print(f"{name}: FOUT {ex!r}")
 
     events, changes, conflicts = merge(existing, candidates)
+    # De AI zet soms '(kanaal volgt)' achter een zender; dat kwam letterlijk in reels/captions (13-12). Weghalen.
+    for e in events:
+        td = e.get("tv_detail")
+        if td and re.search(r"\(\s*[^()]*\bvolgt\s*\)", td):
+            schoon = re.sub(r"\s*\(\s*[^()]*\bvolgt\s*\)", "", td).strip()
+            if schoon:
+                e["tv_detail"] = schoon
+            else:
+                e.pop("tv_detail")
+            changes.append(("bijgewerkt", e["id"]))
     events.sort(key=lambda e: (e.get("start") or e.get("date") or "", e["id"]))
     data["events"] = events
     if changes:
