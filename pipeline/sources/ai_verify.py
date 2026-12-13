@@ -38,7 +38,8 @@ INTENSIVE_HOURS = {5, 9, 13, 17, 21}  # UTC, alleen bij AI_VERIFY_MODE=intensief
 SONNET_TASKS = {"wk-darts", "nederlands-elftal", "oranje-leeuwinnen"}
 EVENING_TASKS = {"nederlands-elftal", "oranje-leeuwinnen", "knvb-beker"}
 MAX_SEARCHES = int(os.environ.get("AI_MAX_SEARCHES", "2"))
-DAY_BUDGET = float(os.environ.get("AI_DAY_BUDGET", "0.75"))
+DAY_BUDGET = float(os.environ.get("AI_DAY_BUDGET", "1.0"))
+PRIORITY = ["wk-darts", "knvb-beker", "clubs", "nederlands-elftal", "oranje-leeuwinnen", "glory", "ufc", "rico-verhoeven", "schaatsen"]
 MONTH_BUDGET = float(os.environ.get("AI_MONTH_BUDGET", "38"))
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -169,7 +170,7 @@ def fetch(existing):
     day_usd, month_usd = spent(now)
     if month_usd >= MONTH_BUDGET and not os.environ.get("AI_VERIFY_FORCE"):
         raise Skip(f"maandbudget op (${month_usd:.2f} van ${MONTH_BUDGET:.0f})")
-    for slug, task in sorted(TASKS.items(), key=lambda kv: kv[0] != "wk-darts"):  # WK darts eerst
+    for slug, task in sorted(TASKS.items(), key=lambda kv: PRIORITY.index(kv[0]) if kv[0] in PRIORITY else 99):  # belangrijkste eerst (dagplafond)
         if day_usd >= DAY_BUDGET and not os.environ.get("AI_VERIFY_FORCE"):
             print(f"  ai {slug}: overgeslagen (dagbudget ${DAY_BUDGET} op)")
             continue
