@@ -9,16 +9,19 @@ from pathlib import Path
 
 FILE = Path(__file__).resolve().parents[1] / "data" / "ai_usage.json"
 IN, OUT, SEARCH = 3 / 1e6, 15 / 1e6, 0.01
+# Haiku (aangenomen $1/$5 per MTok, zoals Haiku 4.5); onbekend model = Sonnet-prijs (voorzichtig)
+PRICES = {"haiku": (1 / 1e6, 5 / 1e6)}
 
 
-def log(resp, label):
+def log(resp, label, model=""):
     """resp = de JSON van /v1/messages. Fouten hier mogen de pipeline nooit stoppen."""
     try:
         u = resp.get("usage") or {}
         inp = u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) * 1.25 + u.get("cache_read_input_tokens", 0) * 0.1
         out = u.get("output_tokens", 0)
         srch = (u.get("server_tool_use") or {}).get("web_search_requests", 0)
-        usd = inp * IN + out * OUT + srch * SEARCH
+        pin, pout = next((v for k, v in PRICES.items() if k in (model or resp.get("model", ""))), (IN, OUT))
+        usd = inp * pin + out * pout + srch * SEARCH
         data = json.loads(FILE.read_text()) if FILE.exists() else {}
         day = data.setdefault(datetime.now(timezone.utc).strftime("%Y-%m-%d"), {})
         row = day.setdefault(label, {"calls": 0, "in": 0, "out": 0, "searches": 0, "usd": 0.0})

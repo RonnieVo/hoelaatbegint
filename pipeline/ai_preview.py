@@ -3,7 +3,7 @@
 Vervangt 'De kijk van Ronald' (op verzoek van Ronald, 27-11-2026): geen ik-vorm, geen verzonnen meningen of
 sfeerbeelden. Claude zoekt op het web (max. 3 zoekopdrachten) en schrijft alleen wat in de bronnen staat.
 Eén keer per evenement, alleen voor evenementen met Nederlanders in de komende 3 dagen, max MAX per run.
-Uitzetten: variabele AI_PREVIEW=0.
+Standaard uit sinds 13-12-2026 (budget); aanzetten: repo-variabele AI_PREVIEW=1.
 """
 import json
 import os
@@ -88,7 +88,8 @@ def group_key(e):
 
 def main():
     key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key or os.environ.get("AI_PREVIEW") == "0":
+    # Sinds 13-12-2026 standaard UIT (budget); weer aan met repo-variabele AI_PREVIEW=1
+    if not key or os.environ.get("AI_PREVIEW") != "1":
         print("ai_preview overgeslagen")
         return
     data = json.loads(EVENTS.read_text(encoding="utf-8"))

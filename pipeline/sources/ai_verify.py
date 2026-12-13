@@ -30,8 +30,16 @@ except ImportError:
         from ..ai_usage import log as _log  # type: ignore
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
+CHEAP_MODEL = os.environ.get("CLAUDE_CHEAP_MODEL", "claude-haiku-5-5")
 INTENSIVE_HOURS = {5, 9, 13, 17, 21}  # UTC, alleen bij AI_VERIFY_MODE=intensief
-MAX_SEARCHES = int(os.environ.get("AI_MAX_SEARCHES", "4"))
+# Zuinig sinds 13-12-2026 (maandlimiet $30 was op 13-12 al bereikt; controles kostten $3-5/dag):
+# Sonnet alleen waar fouten pijn doen (WK darts-uitslagen, Oranje), de rest Haiku; 2 zoekopdrachten (WK darts 3);
+# 16:00-controle alleen voor Oranje/Leeuwinnen/beker; dag- en maandplafond op basis van data/ai_usage.json.
+SONNET_TASKS = {"wk-darts", "nederlands-elftal", "oranje-leeuwinnen"}
+EVENING_TASKS = {"nederlands-elftal", "oranje-leeuwinnen", "knvb-beker"}
+MAX_SEARCHES = int(os.environ.get("AI_MAX_SEARCHES", "2"))
+DAY_BUDGET = float(os.environ.get("AI_DAY_BUDGET", "0.75"))
+MONTH_BUDGET = float(os.environ.get("AI_MONTH_BUDGET", "38"))
 ROOT = Path(__file__).resolve().parents[2]
 
 TASKS = {
@@ -68,7 +76,18 @@ Gebruik in tekstwaarden geen dubbele aanhalingstekens. Elk element:
  "winner": "<ALLEEN bij een gespeelde wedstrijd: volledige naam van de winnaar>"}"""
 
 
-def due(known, now):
+def spent(now):
+    """(vandaag, deze maand) in $ volgens data/ai_usage.json (eigen schatting, Anthropic telt iets hoger)."""
+    try:
+        data = json.loads((ROOT / "data" / "ai_usage.json").read_text())
+    except Exception:
+        return 0.0, 0.0
+    tot = lambda d: sum(r.get("usd", 0) for r in d.values())
+    return (tot(data.get(now.strftime("%Y-%m-%d"), {})),
+            sum(tot(v) for k, v in data.items() if k.startswith(now.strftime("%Y-%m"))))
+
+
+def due(known, now, slug=""):
     """Bepaalt per toernooi of er nu een controle moet draaien (zuinige stand)."""
     if os.environ.get("AI_VERIFY_FORCE"):
         return True
@@ -82,22 +101,35 @@ def due(known, now):
     hot = [e for e in known if e.get("nl") and day(e) in (now.strftime("%Y-%m-%d"), (now + timedelta(days=1)).strftime("%Y-%m-%d"))]
     if now.hour == 6 and (soon or now.weekday() == 0):
         return True
-    return now.hour == 16 and bool(hot)
+    return now.hour == 16 and bool(hot) and slug in EVENING_TASKS
 
 
-def ask(task, known):
+class LimitReached(Exception):
+    pass
+
+
+def ask(task, known, slug=""):
     key = os.environ.get("ANTHROPIC_API_KEY")
     prompt = (f"Je controleert sportdata voor hoelaatbegint.nl. Datum vandaag: {datetime.now(timezone.utc):%Y-%m-%d}.\n"
               f"Opdracht: {task}\n\nWat we nu hebben (JSON):\n{json.dumps(known, ensure_ascii=False)[:12000]}\n\n"
               f"Zoek op het web naar de actuele, officiële informatie. Neem bestaande evenementen over als ze kloppen "
               f"(met dezelfde id), corrigeer ze als een officiële bron iets anders zegt, en voeg nieuwe toe.\n{SCHEMA}")
-    r = requests.post("https://api.anthropic.com/v1/messages", timeout=300, headers={
-        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        json={"model": MODEL, "max_tokens": 8000,
-              "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES}],
-              "messages": [{"role": "user", "content": prompt}]})
+    model = MODEL if slug in SONNET_TASKS else CHEAP_MODEL
+    for attempt in (0, 1):
+        r = requests.post("https://api.anthropic.com/v1/messages", timeout=300, headers={
+            "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+            json={"model": model, "max_tokens": 8000,
+                  "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES + (slug == "wk-darts")}],
+                  "messages": [{"role": "user", "content": prompt}]})
+        if r.status_code in (400, 402, 429) and re.search(r"limit|credit|balance", r.text, re.I):
+            raise LimitReached(r.text[:200])
+        if r.status_code in (400, 404) and model != MODEL:  # goedkoop model niet beschikbaar: één keer met Sonnet
+            print(f"  ai {slug}: {model} gaf {r.status_code}, opnieuw met {MODEL}")
+            model = MODEL
+            continue
+        break
     r.raise_for_status()
-    _log(r.json(), 'controle')
+    _log(r.json(), 'controle', model)
     text = "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
     return parse_array(text)
 
@@ -134,7 +166,13 @@ def fetch(existing):
     now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
     out, ran = [], 0
-    for slug, task in TASKS.items():
+    day_usd, month_usd = spent(now)
+    if month_usd >= MONTH_BUDGET and not os.environ.get("AI_VERIFY_FORCE"):
+        raise Skip(f"maandbudget op (${month_usd:.2f} van ${MONTH_BUDGET:.0f})")
+    for slug, task in sorted(TASKS.items(), key=lambda kv: kv[0] != "wk-darts"):  # WK darts eerst
+        if day_usd >= DAY_BUDGET and not os.environ.get("AI_VERIFY_FORCE"):
+            print(f"  ai {slug}: overgeslagen (dagbudget ${DAY_BUDGET} op)")
+            continue
         if slug == "pdc-toernooien":  # alle darts behalve het WK (ook toernooien met een eigen pagina)
             known = [e for e in existing if e.get("sport") == "darts" and e.get("tournament") != "wk-darts" and (e.get("end_date") or e.get("date") or e.get("start", ""))[:10] >= today]
         elif slug == "wk-darts":  # ook de wedstrijden van de afgelopen 2 dagen: daar moet de uitslag bij
@@ -143,11 +181,15 @@ def fetch(existing):
         else:
             known = [e for e in existing if e.get("tournament") == slug and (e.get("end_date") or e.get("date") or e.get("start", ""))[:10] >= today]
         known_t = {e["id"]: e.get("tournament") for e in known}
-        if not due(known, now):
+        if not due(known, now, slug):
             continue
         ran += 1
         try:
-            answer = ask(task, known)
+            answer = ask(task, known, slug)
+            day_usd, month_usd = spent(now)
+        except LimitReached as ex:  # limiet bij Anthropic: niet nog 10 keer proberen
+            print(f"  ai: gestopt, limiet bij Anthropic ({ex})")
+            break
         except Exception as ex:  # één toernooi dat faalt mag de rest niet stoppen
             print(f"  ai {slug}: overgeslagen ({ex!r})")
             continue
