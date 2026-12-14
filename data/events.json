@@ -2927,11 +2927,12 @@
    "nl": true,
    "sources": [
     "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
-    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/"
+    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/",
+    "https://nos.nl/liveblog/2643482-nijman-overleeft-comeback-van-den-herik-en-is-door-op-wk-heb-de-wesp-een-beuk-gegeven"
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-12T16:07:28Z",
+   "checked_at": "2026-12-14T08:00:00Z",
    "confirmed_by": [
     "ai"
    ],
@@ -2942,7 +2943,9 @@
     "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/bracket-2027-nederlanders-route-mogelijke-tegenstanders/"
    ],
    "take": "Jeffrey de Zwaan is via een zijweg toch nog op het WK darts gekomen en treft meteen een zware tegenstander. Dit wordt een lastige wedstrijd, en ik denk dat hij helaas gaat verliezen.",
-   "take_date": "11 december 2026"
+   "take_date": "11 december 2026",
+   "result": "0-3",
+   "winner": "Scott Williams"
   },
   {
    "id": "wkd-r1-nijman-vandenherik",
@@ -2963,11 +2966,12 @@
    "nl": true,
    "sources": [
     "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
-    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/"
+    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/",
+    "https://nos.nl/liveblog/2643482-nijman-overleeft-comeback-van-den-herik-en-is-door-op-wk-heb-de-wesp-een-beuk-gegeven"
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-12T16:07:28Z",
+   "checked_at": "2026-12-14T08:00:00Z",
    "confirmed_by": [
     "ai"
    ],
@@ -2978,7 +2982,9 @@
     "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/bracket-2027-nederlanders-route-mogelijke-tegenstanders/"
    ],
    "take": "Wessel Nijman is het afgelopen jaar sterk bezig. Ik denk dat hij zijn eerste wedstrijd op het WK darts gaat winnen.",
-   "take_date": "11 december 2026"
+   "take_date": "11 december 2026",
+   "result": "3-2",
+   "winner": "Wessel Nijman"
   },
   {
    "id": "wb4-stavanger-dag2",
@@ -3233,11 +3239,12 @@
    "nl": true,
    "sources": [
     "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
-    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/"
+    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/",
+    "https://nos.nl/liveblog/2643482-nijman-overleeft-comeback-van-den-herik-en-is-door-op-wk-heb-de-wesp-een-beuk-gegeven"
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-12T16:07:28Z",
+   "checked_at": "2026-12-14T08:00:00Z",
    "confirmed_by": [
     "ai"
    ],
@@ -3246,7 +3253,9 @@
     "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/",
     "https://www.omroepwest.nl/sport/5169255/jeffrey-de-zwaan-plaatst-zich-op-laatste-moment-voor-wk-darts",
     "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/bracket-2027-nederlanders-route-mogelijke-tegenstanders/"
-   ]
+   ],
+   "result": "2-3",
+   "winner": "Adam Sevada"
   },
   {
    "id": "wkd-r1-zonneveld-mawson",
@@ -3266,11 +3275,12 @@
    "nl": true,
    "sources": [
     "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
-    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/"
+    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/",
+    "https://nos.nl/liveblog/2643482-nijman-overleeft-comeback-van-den-herik-en-is-door-op-wk-heb-de-wesp-een-beuk-gegeven"
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-12T16:07:28Z",
+   "checked_at": "2026-12-14T08:00:00Z",
    "confirmed_by": [
     "ai"
    ],
@@ -3281,7 +3291,9 @@
     "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/bracket-2027-nederlanders-route-mogelijke-tegenstanders/"
    ],
    "take": "Niels Zonneveld is goed in vorm, en ik hoop dat hij dat doortrekt naar het WK darts. Ik zie hem deze wedstrijd wel winnen.",
-   "take_date": "11 december 2026"
+   "take_date": "11 december 2026",
+   "result": "3-0",
+   "winner": "Niels Zonneveld"
   },
   {
    "id": "fd-558802",
@@ -3575,11 +3587,12 @@
    "nl": true,
    "sources": [
     "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
-    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/"
+    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/",
+    "https://www.skysports.com/darts/news/13623473/world-darts-championship-gian-van-veen-and-gary-anderson-breeze-through-with-statement-wins-at-alexandra-palace"
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-12T16:07:28Z",
+   "checked_at": "2026-12-14T08:00:00Z",
    "confirmed_by": [
     "ai"
    ],
@@ -3589,7 +3602,9 @@
     "https://www.skysports.com/darts/news/13618783/world-darts-championship-2027-schedule-and-dates-for-luke-littler-michael-van-gerwen-beau-greaves-matches-confirmed"
    ],
    "take": "Jurjen van der Velde gaat een hele zware pot tegemoet, al liggen er in dit korte format altijd wel kansen. Toch denk ik dat Gary Anderson de wedstrijd wint.",
-   "take_date": "11 december 2026"
+   "take_date": "11 december 2026",
+   "result": "0-3",
+   "winner": "Gary Anderson"
   },
   {
    "id": "wkd-r1-vanveen-krueger",
@@ -3609,11 +3624,12 @@
    "nl": true,
    "sources": [
     "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
-    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/"
+    "https://dartsking.nl/nieuws/tijdschema-wk-darts-2027-bekend/",
+    "https://www.skysports.com/darts/news/13623473/world-darts-championship-gian-van-veen-and-gary-anderson-breeze-through-with-statement-wins-at-alexandra-palace"
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-12T16:07:28Z",
+   "checked_at": "2026-12-14T08:00:00Z",
    "confirmed_by": [
     "ai"
    ],
@@ -3623,7 +3639,9 @@
     "https://www.skysports.com/darts/news/13618783/world-darts-championship-2027-schedule-and-dates-for-luke-littler-michael-van-gerwen-beau-greaves-matches-confirmed"
    ],
    "take": "Gian van Veen is een van de favorieten voor de wereldtitel. Ik denk dat hij deze wedstrijd makkelijk wint, met 3-0.",
-   "take_date": "11 december 2026"
+   "take_date": "11 december 2026",
+   "result": "3-0",
+   "winner": "Gian van Veen"
   },
   {
    "id": "ekh-hoofdronde-2",
