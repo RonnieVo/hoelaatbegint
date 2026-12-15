@@ -3787,7 +3787,9 @@
    "checked_at": "2026-12-12T16:07:28Z",
    "confirmed_by": [
     "ai"
-   ]
+   ],
+   "take": "Kevin Doets heeft een sterke voorbereiding gehad. Ik verwacht in de eerste ronde geen problemen tegen de Pool Herberg.",
+   "take_date": "15 december 2026"
   },
   {
    "id": "ekh-hoofdronde-4",
@@ -3842,7 +3844,10 @@
    "clubs": [
     "feyenoord"
    ],
-   "venue": "Sportpark Panhuis"
+   "venue": "Sportpark Panhuis",
+   "take": "Dit kan een echt bekerpotje worden. Bij Feyenoord is het onrustig: Van Bronckhorst mocht blijven, maar besloot zelf om op te stappen. Let op Quincy Veenhof!",
+   "take_date": "15 december 2026",
+   "take_short": "Dit kan een echt bekerpotje worden. Bij Feyenoord is het onrustig. Let op Quincy Veenhof!"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-16-hsv-hoek-az",
@@ -3867,7 +3872,9 @@
     "ai"
    ],
    "clubs": [],
-   "venue": "Sportpark Denoek"
+   "venue": "Sportpark Denoek",
+   "take": "HSV Hoek draait niet zo goed in de Tweede Divisie, dus ik verwacht geen problemen voor de club uit Alkmaar.",
+   "take_date": "15 december 2026"
   },
   {
    "id": "wkd-r1-vanbarneveld-hayter",
@@ -3921,7 +3928,9 @@
    ],
    "clubs": [
     "psv"
-   ]
+   ],
+   "take": "Na vijf nederlagen op rij won Vitesse afgelopen weekend weer. Het is wel onrustig binnen de club en de trainer staat onder druk. Ik zie PSV hier makkelijk winnen.",
+   "take_date": "15 december 2026"
   },
   {
    "id": "wkd-r1-kosters-suljovic",
