@@ -203,7 +203,8 @@
   "reel-wedstrijd-2026-12-15.mp4|6b10043e8541f09ecb1b2eef": {
    "post": "6b20dc0d74ffe4dab45dcd6d",
    "due": "2026-12-15T10:30:00+00:00",
-   "service": "tiktok"
+   "service": "tiktok",
+   "deleted": true
   }
  }
 }
