@@ -3,7 +3,8 @@
 Voor elk event met een `take` (Ronalds eigen woorden) een 1080x1350 .jpg + .txt + .ts in social/posts/.
 - Plaatje: korte quote = `take_short` als die er is, anders de laatste zin(nen) van de take (max ±190 tekens).
 - Caption: de hele take + wedstrijd, tijd, zender + vraag 'Eens of oneens?'.
-- Tijdstip (.ts): 3 uur voor de start, nooit eerder dan 45 min na nu; max 2 kijk-posts per dag (grootste eerst).
+- Tijdstip (.ts): 3 uur voor de start, nooit eerder dan 45 min na nu; max 2 kijk-posts per dag: eerst de grootste van elke sport,
+  dus liever een dartsreel dan een tweede voetbalreel (wens Ronald 15-12).
 - Reel gaat via feed.xml naar Instagram (Zapier) en via buffer.py naar TikTok. Foto-variant: --foto.
 
 Gebruik:  python social/take_post.py auto [YYYY-MM-DD]   (alle events met take op die dag en de dag erna, zonder post)
@@ -24,7 +25,7 @@ from take_ideas import BASE, BRAND, me_variant  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "social" / "posts"
 MAX_PER_DAY = 2
-BIG = {"Nederland": 3, "Ajax": 2, "Feyenoord": 2, "PSV": 2, "WK darts": 2, "AZ": 1, "Twente": 1}
+BIG = {"Nederland": 3, "Ajax": 2, "Feyenoord": 2, "PSV": 2, "AZ": 1, "Twente": 1}
 
 
 def short_quote(e, limit=190):
@@ -122,16 +123,36 @@ def make(e, ts):
     print("gemaakt:", name, ts.isoformat())
 
 
+def weight(e):
+    return 2 if e["sport"] == "darts" else max([w for b, w in BIG.items() if b in e["title"]] or [0])
+
+
+def group(e):
+    return "voetbal" if e["sport"] in ("voetbal", "clubs", "leeuwinnen") else e["sport"]
+
+
+def made(e):
+    return (POSTS / f"reel-ronald-{e['id']}.mp4").exists() or (POSTS / f"kijk-{e['id']}.jpg").exists()
+
+
+def order(evs):
+    """Per dag eerst de grootste van elke sport, dan pas de tweede van dezelfde sport (al gemaakte reels tellen mee)."""
+    seen, rank = {}, {}
+    for e in sorted(evs, key=lambda e: (not made(e), -weight(e), e["dt"])):
+        k = (e["dt"].date(), group(e))
+        rank[e["id"]] = seen.get(k, 0)
+        seen[k] = rank[e["id"]] + 1
+    return sorted((e for e in evs if not made(e)), key=lambda e: (rank[e["id"]], -weight(e), e["dt"]))
+
+
 def auto(day):
     now = datetime.now(rx.NL)
-    evs = [e for e in rx.load_events() if e.get("take") and e["dt"].date() in (day, day + timedelta(days=1)) and e["dt"] > now
-           and not (POSTS / f"reel-ronald-{e['id']}.mp4").exists() and not (POSTS / f"kijk-{e['id']}.jpg").exists()]
+    evs = [e for e in rx.load_events() if e.get("take") and e["dt"].date() in (day, day + timedelta(days=1))]
     per_day = {}
     for f in list(POSTS.glob("kijk-*.ts")) + list(POSTS.glob("reel-ronald-*.ts")):
         d = datetime.fromtimestamp(int(f.read_text()), rx.NL).date()
         per_day[d] = per_day.get(d, 0) + 1
-    evs.sort(key=lambda e: (-max([w for b, w in BIG.items() if b in e["title"]] or [0]), e["dt"]))
-    for e in evs:
+    for e in order(evs):
         ts = max(e["dt"] - timedelta(hours=3), now + timedelta(minutes=45))
         if ts >= e["dt"] - timedelta(minutes=30) or per_day.get(ts.date(), 0) >= MAX_PER_DAY:
             continue
