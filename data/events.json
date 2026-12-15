@@ -3723,13 +3723,15 @@
     "https://www.skysports.com/darts/news/13618783/world-darts-championship-2027-schedule-and-dates-for-luke-littler-michael-van-gerwen-beau-greaves-matches-confirmed",
     "https://www.squawka.com/nl/wk-darts/speelschema-world-darts-championship/",
     "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma"
-   ]
+   ],
+   "take": "Alexander Merkx gaat een zware wedstrijd krijgen tegen Soutar. Vorige maand verloor hij ook nipt van hem. Er liggen kansen, maar dan moet de vorm van de dag goed zijn.",
+   "take_date": "15 december 2026"
   },
   {
    "id": "ekh-hoofdronde-3",
    "sport": "handbal",
    "tournament": "ek-handbal-vrouwen",
-   "title": "Nederland – nummer 2 poule E (vrouwen)",
+   "title": "Nederland – Polen (vrouwen)",
    "round": "Hoofdronde groep II",
    "city": "Katowice (Polen)",
    "venue": "Spodek Arena",
@@ -3737,10 +3739,11 @@
     "Nederland"
    ],
    "home": "Nederland",
-   "away": "Nummer 2 poule E",
+   "away": "Polen",
    "broadcaster": "ziggo",
    "nl": true,
    "sources": [
+    "https://history.eurohandball.com/ech/women/2026/match/1/000634/Poland",
     "https://ehfeuro.eurohandball.com/women/2026/matches/",
     "https://www.teamnl.org/toernooien/ek-handbal-v",
     "https://www.handbalinside.nl/dit-is-het-programma-van-oranje-in-de-hoofdfase-van-het-ek/"

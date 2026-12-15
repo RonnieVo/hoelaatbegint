@@ -77,7 +77,7 @@ CREATE = """mutation($input: CreatePostInput!) { createPost(input: $input) {
 
 def thumb_offset(video_url):
     """Dagreel (reel-JJJJ-MM-DD.mp4): frame 0 is de omslag met de volledige tijdlijn (10-12). Andere reels: 1,5 s."""
-    return 0 if re.search(r"/reel-\d{4}-\d{2}-\d{2}\.mp4$", video_url) else 1500
+    return 0 if re.search(r"/reel-\d{4}-\d{2}-\d{2}(-v\d+)?\.mp4$", video_url) else 1500
 
 
 def create(channel, video_url, text, due=None, draft=False):
@@ -91,6 +91,29 @@ def create(channel, video_url, text, due=None, draft=False):
     if "post" not in res:
         raise RuntimeError(f"Buffer weigerde de post voor {channel['service']}: {res.get('message')}")
     return res["post"]["id"]
+
+
+DELETE = """mutation($input: DeletePostInput!) { deletePost(input: $input) {
+  ... on DeletePostSuccess { id }
+  ... on VoidMutationError { message } } }"""
+
+
+def delete(names):
+    """Ingeplande post(s) van een foute reel uit Buffer halen (bv. buffer.yml mode 'delete reel-x.mp4'). Een al
+    geplaatste TikTok blijft staan: die moet in de app verwijderd worden."""
+    state = load_state()
+    for name in names:
+        keys = [k for k in state["sent"] if k.split("|")[0] == name and not state["sent"][k].get("deleted")]
+        if not keys:
+            print(f"Buffer: {name} staat niet (meer) ingepland")
+        for k in keys:
+            res = gql(DELETE, {"input": {"id": state["sent"][k]["post"]}})["deletePost"]
+            if "id" in res:
+                state["sent"][k]["deleted"] = True
+                print(f"Buffer: {name} verwijderd ({k.split('|')[1]})")
+            else:
+                print(f"Buffer: verwijderen van {name} mislukt: {res.get('message')}")
+    STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False))
 
 
 def live(url):
@@ -155,6 +178,8 @@ if __name__ == "__main__":
     if cmd == "channels":
         for c in channels():
             print(f"{c['service']:10} {c.get('displayName') or c['name']}  (id {c['id']}, wachtrij gepauzeerd: {c.get('isQueuePaused')})")
+    elif cmd == "delete":
+        delete(sys.argv[2:])
     elif cmd == "draft":
         mp4 = POSTS / sys.argv[2] if len(sys.argv) > 2 else sorted(POSTS.glob("reel-*.mp4"))[-1]
         for ch in channels():

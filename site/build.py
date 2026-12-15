@@ -1146,6 +1146,8 @@ def main():
     redirects = [
         # oude URL van de Glory-avond (voor de naam van het hoofdgevecht erbij kwam); Google crawlde hem nog
         "/wedstrijd/glory-collision-10/ /wedstrijd/glory-collision-10-kromah-plazibat-2026-12-12/ 301",
+        # tegenstander stond als "nummer 2 poule E" tot 15-12 (Polen); oude URL was al live
+        "/wedstrijd/nederland-nummer-2-poule-e-vrouwen-2026-12-15/ /wedstrijd/nederland-polen-vrouwen-2026-12-15/ 301",
     ]
     for e in events:
         if e.get("page") and not e.get("start") and e.get("tournament") in tournaments:

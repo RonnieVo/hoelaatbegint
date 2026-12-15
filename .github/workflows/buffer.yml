@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "channels = kanalen tonen, draft = nieuwste reel als concept in Buffer, run = nu inplannen"
+        description: "channels = kanalen tonen, draft = nieuwste reel als concept in Buffer, run = nu inplannen, delete <bestand.mp4> = ingeplande post weghalen"
         default: "channels"
 
 jobs:
@@ -20,3 +20,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install requests
       - run: python social/buffer.py ${{ github.event.inputs.mode }}
+      - name: Status opslaan
+        run: |
+          git config user.name "hoelaatbegint-bot"; git config user.email "bot@hoelaatbegint.nl"
+          git add data/buffer_state.json
+          git diff --cached --quiet || { git commit -m "Buffer-status bijgewerkt" && git pull -q --rebase origin main && git push -q; } || true
