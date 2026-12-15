@@ -70,6 +70,8 @@ def reel_body(e):
     q = short_quote(e)
     size = 70 if len(q) < 130 else 62 if len(q) < 170 else 56
     day = f"{rx.DAYS[e['dt'].weekday()].capitalize()} {e['dt'].day} {rx.MONTHS[e['dt'].month - 1]}"
+    # WK darts: tijd = begin van de sessie, de partij kan later zijn (Ronald 12-12)
+    vanaf = '<small style="display:block;font-size:32px;line-height:1;letter-spacing:3px">VANAF</small>' if e["sport"] == "darts" else ""
     av = ('<div style="width:120px;height:120px;border-radius:50%;background:#FF6A13;display:grid;place-items:center;flex:none">'
           + rx.LOGO.replace("<svg", "<svg style='width:74px;height:74px'", 1) + '</div>')
     return f"""<div class=hook style="top:290px;text-align:left">
@@ -83,7 +85,7 @@ def reel_body(e):
  background:#ffffff10;border:2px solid #ffffff22;border-radius:32px;padding:30px 36px">
 <div style="min-width:0"><div class=kick style="font-size:38px;letter-spacing:4px">{escape(comp)}</div>
 <div style="font:700 40px I;margin-top:8px">{escape(day)}</div><div style="font:500 34px I;color:#C9D1DD;margin-top:6px">📺 {escape(tv)}{(' · ' + escape(fl)) if fl and 'gratis' in fl.lower() else ''}</div></div>
-<span class=pill style="background:#FF6A13;color:#0F1A2B;border:none;font-size:96px;flex:none">{e['dt']:%H:%M}</span></div>
+<span class=pill style="background:#FF6A13;color:#0F1A2B;border:none;font-size:96px;flex:none;text-align:center">{vanaf}{e['dt']:%H:%M}</span></div>
 {rx.endcard('Eens of oneens?<br>Alle tijden en zenders op de site')}"""
 
 
@@ -100,7 +102,7 @@ def make_reel(e, ts):
 def caption(e):
     tv = e.get("tv_detail") or rx.TV.get(e.get("broadcaster"), "")
     return (f"🗣️ De kijk van Ronald: {e['title']}\n\n{e['take']}\n\n"
-            f"{captions.emoji(e)} {rx.DAYS[e['dt'].weekday()].capitalize()} {e['dt'].day} {rx.MONTHS[e['dt'].month - 1]}, {e['dt']:%H:%M} · 📺 {tv}\n\n"
+            f"{captions.emoji(e)} {rx.DAYS[e['dt'].weekday()].capitalize()} {e['dt'].day} {rx.MONTHS[e['dt'].month - 1]}, {'vanaf ' if e['sport'] == 'darts' else ''}{e['dt']:%H:%M} · 📺 {tv}\n\n"
             "Eens of oneens? Zeg het in de comments 👇\nAlle tijden en zenders: link in bio\n\n"
             + rx.tags("#dekijkvanronald", captions.tagline([e])))
 
