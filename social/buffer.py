@@ -173,7 +173,8 @@ def run():
                 print(f"Buffer: {mp4.name} -> {ch['service']} ingepland op {due:%Y-%m-%d %H:%M} UTC")
             except requests.HTTPError as ex:
                 if ex.response is not None and ex.response.status_code == 429:  # Buffer-limiet: volgende run opnieuw
-                    print(f"Buffer: {mp4.name} gaf 429, volgende run opnieuw")
+                    h = {k: v for k, v in ex.response.headers.items() if "limit" in k.lower() or "retry" in k.lower()}
+                    print(f"Buffer: {mp4.name} gaf 429, volgende run opnieuw ({h}; {ex.response.text[:200]})")
                     continue
                 fails.append(f"{mp4.name} -> {ch['service']}: {ex}")
             except Exception as ex:  # volgende run opnieuw; na 3 uur vervalt hij vanzelf
