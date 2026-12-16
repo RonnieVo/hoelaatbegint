@@ -133,6 +133,10 @@ def load_state():
 def run():
     state = load_state()
     now = datetime.now(timezone.utc)
+    until = state.get("blocked_until")
+    if until and now < datetime.fromisoformat(until):
+        print(f"Buffer: API-tegoed op tot {until} (429), overgeslagen")
+        return
     todo = []
     for mp4 in sorted(POSTS.glob("*.mp4")):
         ts, txt = mp4.with_suffix(".ts"), mp4.with_suffix(".txt")
@@ -145,13 +149,9 @@ def run():
     if not todo:
         print("Buffer: niets (nieuws) in te plannen")
         return
-    try:
-        chs = [c for c in channels() if c["service"] in VIDEO_SERVICES and not c.get("isQueuePaused")]
-    except requests.HTTPError as ex:  # 429 = Buffer-limiet: volgende run opnieuw, run niet rood maken
-        if ex.response is None or ex.response.status_code != 429:
-            raise
-        print("Buffer: kanalenvraag gaf 429, bekend TikTok-kanaal gebruikt")
-        chs = [c for c in KNOWN_CHANNELS if c["service"] in VIDEO_SERVICES]
+    # Vaste kanalen i.p.v. elke run channels() (die kostte 2 API-verzoeken per 15 min en maakte op 16-12 het
+    # gratis maandtegoed van 3.000 op). Nieuw kanaal: `python social/buffer.py channels` en hier toevoegen.
+    chs = [c for c in KNOWN_CHANNELS if c["service"] in VIDEO_SERVICES]
     if not chs:
         print("Buffer: geen TikTok-kanaal gekoppeld")
         return
@@ -173,12 +173,17 @@ def run():
                 print(f"Buffer: {mp4.name} -> {ch['service']} ingepland op {due:%Y-%m-%d %H:%M} UTC")
             except requests.HTTPError as ex:
                 if ex.response is not None and ex.response.status_code == 429:  # Buffer-limiet: volgende run opnieuw
-                    h = {k: v for k, v in ex.response.headers.items() if "limit" in k.lower() or "retry" in k.lower()}
-                    print(f"Buffer: {mp4.name} gaf 429, volgende run opnieuw ({h}; {ex.response.text[:200]})")
-                    continue
+                    wait = int(ex.response.headers.get("Retry-After", "900") or 900)
+                    if wait > 3600:  # maandtegoed op: tot de reset niets meer proberen
+                        state["blocked_until"] = (now + timedelta(seconds=wait)).isoformat(timespec="minutes")
+                    print(f"Buffer: {mp4.name} gaf 429 (tegoed {ex.response.headers.get('buffer-ratelimit-credits')}, "
+                          f"opnieuw na {wait // 3600} uur)")
+                    break
                 fails.append(f"{mp4.name} -> {ch['service']}: {ex}")
             except Exception as ex:  # volgende run opnieuw; na 3 uur vervalt hij vanzelf
                 fails.append(f"{mp4.name} -> {ch['service']}: {ex}")
+        if state.get("blocked_until"):
+            break
     STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False))
     if fails:
         print("Buffer-fouten:\n" + "\n".join(fails))
