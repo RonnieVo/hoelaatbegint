@@ -310,7 +310,7 @@ def week(monday, evs, out):
     evs = highlights([e for e in evs if "loting" not in e["title"].lower()])
     dur = 12.0
     sun = monday + timedelta(days=6)
-    items = "".join(f"<div class=row data-in={0.5 + 0.3 * i:.2f}><i class=em>{EMOJI.get(e['sport'], '')}</i><b><small>{DAG[e['dt'].weekday()].upper()}</small>{e['dt']:%H:%M}</b>"
+    items = "".join(f"<div class=row data-in={0.5 + 0.3 * i:.2f}><i class=em>{EMOJI.get(e['sport'], '')}</i><b><small>{DAG[e['dt'].weekday()].upper()}{' VANAF' if e['sport'] == 'darts' else ''}</small>{e['dt']:%H:%M}</b>"
                     f"<div><span class=n>{escape(e['title'])}</span><span class=z>{escape(e.get('tv_detail') or TV.get(e.get('broadcaster'), ''))}</span></div></div>"
                     for i, e in enumerate(evs[:6]))
     body = f"""<div class=hook><div class=kick>{monday.day} t/m {sun.day} {MONTHS[sun.month - 1]}</div><div class=h1>De sportweek</div></div>
@@ -318,7 +318,7 @@ def week(monday, evs, out):
 {endcard('De hele week, met zender<br>en countdown')}"""
     render(page(body, dur, extra_css=".row{padding:18px 26px;margin-bottom:14px}.row b{font-size:62px;min-width:150px}.n{font-size:36px}"), dur, out, "nacht")
     cap = ("📅 De sportweek met Nederlanders (" + f"{monday.day}–{sun.day} {MONTHS[sun.month - 1]})\n\n" +
-           "\n".join(f"{captions.emoji(e)} {DAG[e['dt'].weekday()]} {e['dt']:%H:%M} · {e['title']}" for e in evs[:10]) +
+           "\n".join(f"{captions.emoji(e)} {DAG[e['dt'].weekday()]} {'vanaf ' if e['sport'] == 'darts' else ''}{e['dt']:%H:%M} · {e['title']}" for e in evs[:10]) +
            "\n\nWaar kijk jij het meest naar uit? 👇\nBewaar deze voor de hele week 📌\n\n" + captions.tagline(evs, "#sportweek #sportoptv #hoelaatbegint"))
     return out, cap
 

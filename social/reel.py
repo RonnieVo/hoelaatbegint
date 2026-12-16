@@ -77,7 +77,7 @@ def caption(day, rows):
     lines = [f"{label}: zo laat begint de sport met Nederlanders 🧡", ""]
     import captions
     evs = [e for _, e in sorted(EVENTS_OF_DAY.get(day, []), key=lambda x: x[0])]
-    lines += [f"{captions.emoji(e)} {dt:%H:%M} · {t}" + (f" ({z})" if z else "") for (dt, _, t, z), e in zip(rows[:8], evs[:8])]
+    lines += [f"{captions.emoji(e)} {'vanaf ' if e['sport'] == 'darts' else ''}{dt:%H:%M} · {t}" + (f" ({z})" if z else "") for (dt, _, t, z), e in zip(rows[:8], evs[:8])]
     if len(rows) > 8:
         lines.append(f"+{len(rows) - 8} meer op de site")
     lines += ["", "Welke kijk jij? 👇", "Countdown, zender en agenda-knop per wedstrijd: link in bio.", "", captions.tagline(evs)]
@@ -192,7 +192,9 @@ def html_timeline(day, rows):
     font = lambda f: (FONTS / f).as_uri()
     label = f"{DAYS[day.weekday()]} {day.day} {MONTHS[day.month - 1]}"
     evs = [e for _, e in sorted(EVENTS_OF_DAY.get(day, []), key=lambda x: x[0])]
-    d = [{"dt": dt, "em": em, "t": t, "z": z, "end": dt + timedelta(minutes=DURATION.get(e["sport"], 120))}
+    d = [{"dt": dt, "em": em, "t": t, "z": z, "end": dt + timedelta(minutes=DURATION.get(e["sport"], 120)),
+          # darts: tijd = begin van de sessie, de partij kan later beginnen (Ronald 12-12 en 16-12)
+          "v": "<small>vanaf</small> " if e["sport"] == "darts" else "", "min": 240 if e["sport"] == "darts" else 120}
          for (dt, em, t, z), e in zip(rows, evs)][:5]
     s = min(r["dt"] for r in d).replace(minute=0, second=0)
     e = max(r["end"] for r in d)
@@ -210,7 +212,7 @@ def html_timeline(day, rows):
     lanes = "".join(
         f"<div class=lane style='top:{110 + i * lane_h}px'><div class=lbl><i class=em>{r['em']}</i><span>{escape(r['t'])}</span>"
         f"<small>{escape(r['z'].split(' /')[0])}</small></div>"
-        f"<div class=blk data-w='{max(120, x(r['end']) - x(r['dt'])):.0f}' style='left:{min(x(r['dt']), W - 120):.0f}px'><b>{r['dt']:%H:%M}</b></div></div>"
+        f"<div class=blk data-w='{max(r['min'], x(r['end']) - x(r['dt'])):.0f}' style='left:{min(x(r['dt']), W - r['min']):.0f}px'><b>{r['v']}{r['dt']:%H:%M}</b></div></div>"
         for i, r in enumerate(d))
     more = (f"<div class=more>+ {len(rows) - 5} {'evenement' if len(rows) - 5 == 1 else 'evenementen'} vandaag</div>") if len(rows) > 5 else ""
     top = f"<div class='big logo'>{LOGO.replace('<line x1=\"32\" y1=\"36\" x2=\"32\" y2=\"22\"', '<line id=hand x1=\"32\" y1=\"36\" x2=\"32\" y2=\"22\"', 1)}</div>"
@@ -238,7 +240,7 @@ h1{{font:800 120px/.95 B;text-transform:uppercase;margin-top:14px}} .date{{font:
 .lbl span{{font:700 38px I;overflow:hidden;text-overflow:ellipsis;max-width:620px}}
 .lbl small{{font:600 30px I;color:#C9D1DD;margin-left:auto}}
 .blk{{position:absolute;top:66px;height:72px;background:#FF6A13;color:#0F1A2B;border-radius:18px;padding:0 18px;display:flex;align-items:center;overflow:hidden;width:0}}
-.blk b{{font:800 50px B}}
+.blk b{{font:800 50px B;white-space:nowrap}} .blk small{{font:700 36px B}}
 .now{{position:absolute;top:50px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #FF6A1355;opacity:0}}
 .more{{position:absolute;left:90px;right:90px;bottom:-60px;text-align:center;font:600 36px I;color:#C9D1DD}}
 .end{{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;opacity:0;background:#0F1A2B}}
