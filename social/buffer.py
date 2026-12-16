@@ -29,6 +29,8 @@ STATE = ROOT / "data" / "buffer_state.json"
 API = "https://api.buffer.com"
 BASE = "https://hoelaatbegint.pages.dev/social/posts/"
 KEY = os.environ.get("BUFFER_API_KEY", "")
+# Bekende kanalen (vangnet als de kanalenvraag een 429 geeft; 16-12 liep Buffer daar vast op)
+KNOWN_CHANNELS = [{"id": "6b10043e8541f09ecb1b2eef", "name": "hoelaatbegint", "service": "tiktok"}]
 VIDEO_SERVICES = {"tiktok"}  # later uitbreiden met "youtube", "facebook" zodra die in Buffer gekoppeld en getest zijn
 
 
@@ -137,12 +139,19 @@ def run():
         if not (ts.exists() and txt.exists()):
             continue
         when = datetime.fromtimestamp(int(ts.read_text()), timezone.utc)
-        if now - timedelta(hours=3) <= when <= now + timedelta(hours=6):
+        done = {k.split("|")[0] for k in state["sent"]}  # bij een 2e kanaal (youtube) per kanaal checken
+        if now - timedelta(hours=3) <= when <= now + timedelta(hours=6) and mp4.name not in done:
             todo.append((mp4, txt, when))
     if not todo:
-        print("Buffer: niets in te plannen")
+        print("Buffer: niets (nieuws) in te plannen")
         return
-    chs = [c for c in channels() if c["service"] in VIDEO_SERVICES and not c.get("isQueuePaused")]
+    try:
+        chs = [c for c in channels() if c["service"] in VIDEO_SERVICES and not c.get("isQueuePaused")]
+    except requests.HTTPError as ex:  # 429 = Buffer-limiet: volgende run opnieuw, run niet rood maken
+        if ex.response is None or ex.response.status_code != 429:
+            raise
+        print("Buffer: kanalenvraag gaf 429, bekend TikTok-kanaal gebruikt")
+        chs = [c for c in KNOWN_CHANNELS if c["service"] in VIDEO_SERVICES]
     if not chs:
         print("Buffer: geen TikTok-kanaal gekoppeld")
         return
@@ -162,6 +171,11 @@ def run():
                 pid = create(ch, url, text, due)
                 state["sent"][key] = {"post": pid, "due": due.isoformat(), "service": ch["service"]}
                 print(f"Buffer: {mp4.name} -> {ch['service']} ingepland op {due:%Y-%m-%d %H:%M} UTC")
+            except requests.HTTPError as ex:
+                if ex.response is not None and ex.response.status_code == 429:  # Buffer-limiet: volgende run opnieuw
+                    print(f"Buffer: {mp4.name} gaf 429, volgende run opnieuw")
+                    continue
+                fails.append(f"{mp4.name} -> {ch['service']}: {ex}")
             except Exception as ex:  # volgende run opnieuw; na 3 uur vervalt hij vanzelf
                 fails.append(f"{mp4.name} -> {ch['service']}: {ex}")
     STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False))
