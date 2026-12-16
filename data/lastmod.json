@@ -1,15 +1,15 @@
 {
 "/": [
-"8933c995a51f5edb",
-"2026-12-15T23:04:30Z"
+"0591f24968695c38",
+"2026-12-16T08:16:57Z"
 ],
 "/vandaag/": [
-"5026aac769d586f0",
-"2026-12-15T23:04:30Z"
+"4813f79b164b994c",
+"2026-12-16T08:16:57Z"
 ],
 "/wk-darts/": [
-"0713562bb35ff2a9",
-"2026-12-15T19:34:23Z"
+"30a68b7180658058",
+"2026-12-16T08:16:57Z"
 ],
 "/darts/gian-van-veen/": [
 "009cb7f161a78376",
@@ -64,8 +64,8 @@
 "2026-12-11T12:29:45Z"
 ],
 "/darts/alexander-merkx/": [
-"af089ba6d185e512",
-"2026-12-15T19:34:23Z"
+"ce0f53df4ac74a7a",
+"2026-12-16T08:16:57Z"
 ],
 "/darts/jurjen-van-der-velde/": [
 "1b79ea82e88ba364",
@@ -84,8 +84,8 @@
 "2026-12-15T19:13:04Z"
 ],
 "/nederlands-elftal/": [
-"366d3d5fe97ca5f1",
-"2026-12-11T12:29:45Z"
+"f54e9726ccbea2b8",
+"2026-12-16T08:16:57Z"
 ],
 "/oranje-leeuwinnen/": [
 "5e95ad480ca5a860",
@@ -104,8 +104,8 @@
 "2026-12-13T18:34:39Z"
 ],
 "/hockey/": [
-"33c9a676e35d1012",
-"2026-12-11T12:29:45Z"
+"6e2bdd93709958af",
+"2026-12-16T08:16:57Z"
 ],
 "/ajax/": [
 "21e7884bd2ae8f30",
@@ -156,8 +156,8 @@
 "2026-12-15T18:57:13Z"
 ],
 "/wedstrijd/ajax-getafe-2026-12-17/": [
-"26595ca9f9b8fd9c",
-"2026-12-16T08:03:13Z"
+"1d41759f739bceee",
+"2026-12-16T08:16:57Z"
 ],
 "/wedstrijd/feyenoord-fc-twente-2026-12-20/": [
 "7f51f49740167ea8",
@@ -212,12 +212,12 @@
 "2026-12-14T00:04:21Z"
 ],
 "/wedstrijd/nederland-portugal-2027-03-27/": [
-"500864836965705e",
-"2026-12-11T12:29:45Z"
+"adde20fe73f27ff5",
+"2026-12-16T08:16:57Z"
 ],
 "/wedstrijd/portugal-nederland-2027-03-30/": [
-"190f67086bc691d6",
-"2026-12-11T12:29:45Z"
+"d0bd028940ec52d7",
+"2026-12-16T08:16:57Z"
 ],
 "/wedstrijd/fc-twente-feyenoord-2027-05-16/": [
 "a7d0b2f262f3868f",
@@ -300,16 +300,16 @@
 "2026-12-13T18:34:39Z"
 ],
 "/hockey/vandaag/": [
-"d502784ae7cc4f1b",
-"2026-12-15T23:04:30Z"
+"a1c007fed4ceb8b1",
+"2026-12-16T08:16:57Z"
 ],
 "/agenda/": [
 "4ce63ae9d7473a18",
 "2026-12-11T12:29:45Z"
 ],
 "/over/": [
-"56cf278a4aaac5ac",
-"2026-12-16T00:04:27Z"
+"a1b7594610827810",
+"2026-12-16T08:16:57Z"
 ],
 "/privacy/": [
 "7850b936168ff2a0",
@@ -364,8 +364,8 @@
 "2026-12-13T02:04:24Z"
 ],
 "/ufc/": [
-"737411a3d5645853",
-"2026-12-13T08:04:19Z"
+"e260484521f84812",
+"2026-12-16T08:16:57Z"
 ],
 "/rico-verhoeven/": [
 "c4cf234bd09b39d9",
@@ -400,8 +400,8 @@
 "2026-12-15T23:04:30Z"
 ],
 "/nos-sport-vandaag/": [
-"8799e71111e221e6",
-"2026-12-15T23:04:30Z"
+"5b45f5331e484f75",
+"2026-12-16T08:16:57Z"
 ],
 "/sc-heerenveen/": [
 "c784d18d58d5db64",
@@ -540,8 +540,8 @@
 "2026-12-15T19:34:23Z"
 ],
 "/wedstrijd/alexander-merkx-alan-soutar-2026-12-15/": [
-"669d7840f79f0cd7",
-"2026-12-15T07:04:22Z"
+"8a12b1277c1007b4",
+"2026-12-16T08:16:57Z"
 ],
 "/eredivisie/speelronde-20/": [
 "be86a074c0bde2f7",
@@ -552,8 +552,8 @@
 "2026-12-12T01:04:25Z"
 ],
 "/wedstrijd/nederland-zweden-vrouwen-2026-12-13/": [
-"3c1d551824c0f933",
-"2026-12-15T19:13:04Z"
+"1b89ecfe48601032",
+"2026-12-16T08:16:57Z"
 ],
 "/wedstrijd/nederland-duitsland-vrouwen-2026-12-16/": [
 "77fd2ebc9a04960a",
@@ -564,11 +564,67 @@
 "2026-12-13T18:34:39Z"
 ],
 "/wedstrijd/nederland-polen-vrouwen-2026-12-15/": [
-"7b1452412e63a346",
-"2026-12-15T07:04:22Z"
+"c674cccd3ae55a12",
+"2026-12-16T08:16:57Z"
 ],
 "/eredivisie/speelronde-21/": [
 "921c1eada708320e",
 "2026-12-16T00:04:27Z"
+],
+"/wedstrijd/nederland-belgie-vrouwen-2026-12-14/": [
+"20c7e73b51e36389",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/nederland-belgie-2026-12-14/": [
+"fb155deec3772cab",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/spanje-nederland-vrouwen-2026-12-16/": [
+"8b31e2a4a41c7124",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/spanje-nederland-2026-12-16/": [
+"a6abf607f1da0141",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/duitsland-nederland-vrouwen-2026-12-17/": [
+"35ff4355d131252e",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/duitsland-nederland-2026-12-17/": [
+"dec167e56d50a2ec",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/belgie-nederland-2026-12-19/": [
+"08d4c2c15133f13c",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/belgie-nederland-vrouwen-2026-12-19/": [
+"33d95878d8e647d3",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/spanje-nederland-vrouwen-2026-12-20/": [
+"d78faf90c1f19c96",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/spanje-nederland-2026-12-20/": [
+"d3c3b0710ff2e535",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/nederland-duitsland-vrouwen-2026-12-22/": [
+"f2ba6917171c4ed3",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/nederland-duitsland-2026-12-22/": [
+"6a9534ebc3da4d60",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/nederland-argentinie-vrouwen-2027-06-27/": [
+"b202578df2b542eb",
+"2026-12-16T08:16:57Z"
+],
+"/wedstrijd/nederland-argentinie-2027-06-27/": [
+"e3367580caff8821",
+"2026-12-16T08:16:57Z"
 ]
 }
