@@ -45,7 +45,7 @@ EVENTS_OF_DAY = {}
 
 def today_rows(day):
     ev = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))["events"]
-    rows = []
+    found, sports = [], []
     for e in ev:
         if not e.get("start") or not e.get("nl", True):
             continue
@@ -53,10 +53,60 @@ def today_rows(day):
         if dt.date() == day and not (dt.hour < 6 and day == datetime.now(NL).date() and datetime.now(NL).hour >= 6):  # nachtelijk gevecht is al voorbij
             # zender kort houden (tv_detail kan een hele zin zijn), anders verdwijnt de titel achter '…'
             z = (e.get("tv_detail") or TV.get(e.get("broadcaster"), "")).split("(")[0].split(",")[0].strip()
-            rows.append((dt, EMOJI.get(e["sport"], ""), e["title"], z))
-            SPORTS_OF_DAY.setdefault(day, []).append(e["sport"])
-            EVENTS_OF_DAY.setdefault(day, []).append((dt, e))
-    return sorted(rows)
+            found.append(((dt, EMOJI.get(e["sport"], ""), e["title"], z), e))
+            sports.append(e["sport"])
+    found.sort(key=lambda x: x[0])  # rijen en events in precies dezelfde volgorde (ook bij gelijke starttijd)
+    SPORTS_OF_DAY[day] = sports
+    EVENTS_OF_DAY[day] = [(row[0], e) for row, e in found]
+    return [row for row, _ in found]
+
+
+TOP3 = ("Ajax", "Feyenoord", "PSV")
+SUB = ("AZ", "Twente", "Utrecht")
+DART_STARS = ("Van Gerwen", "Van Barneveld", "Van Veen")
+
+
+def weight(e):
+    """Hoe belangrijk is dit evenement voor de dagreel (hoger = eerder erop)."""
+    t, sp, rnd = e["title"], e["sport"], (e.get("round") or "")
+    if "loting" in t.lower():
+        return 0
+    if sp in ("voetbal", "leeuwinnen"):
+        w = 60
+    elif sp == "handbal":
+        w = 45 if "Nederland" in t else 30
+    elif sp == "clubs":
+        big = sum(c in t for c in TOP3)
+        w = 40 if big else 25 if any(c in t.replace("–", " ").split() for c in SUB) else 12
+        w += 20 * (big > 1) + (15 if "Champions League" in rnd else 5 if "League" in rnd else 0)
+    elif sp == "darts":
+        w = 38 if any(n.lower() in t.lower() for n in DART_STARS) else 22
+    elif sp in ("f1", "glory", "ufc", "boksen"):
+        w = 10 if "voorronde" in t.lower() else 30 if "training" in t.lower() else 45
+    elif sp == "schaatsen":
+        w = 25 if "Wereldbeker" in rnd else 35
+    else:
+        w = {"veldrijden": 20}.get(sp, 15)
+    return w + (15 if "finale" in (t + rnd).lower() and "halve" not in (t + rnd).lower() else 0)
+
+
+def choose(evs, n=5):
+    """Dagreel (wens Ronald 16-12): de belangrijkste altijd (minstens 3), de rest zo gekozen dat sporten en tijdstippen gespreid zijn
+    (liever ook iets overdag dan alles om 20:00). evs = [(dt, event)]; geeft de gekozen indexen, op tijd."""
+    left = sorted(range(len(evs)), key=lambda i: (-weight(evs[i][1]), i))
+    k = min(n, max(3, sum(weight(e) >= 38 for _, e in evs)))  # grote club, Oranje, dartster, F1, groot gevecht: altijd erop
+    out, left = left[:k], left[k:]
+    while left and len(out) < n:
+        def score(i):
+            dt, e = evs[i]
+            same = sum(evs[j][1]["sport"] == e["sport"] for j in out)
+            near = sum(abs((evs[j][0] - dt).total_seconds()) < 3600 for j in out)
+            day_empty = dt.hour < 17 and not any(evs[j][0].hour < 17 for j in out)
+            return weight(e) - 8 * same - 10 * near + 15 * day_empty
+        best = max(left, key=score)
+        out.append(best)
+        left.remove(best)
+    return sorted(out)
 
 
 def big_day(day, rows):
@@ -77,9 +127,9 @@ def caption(day, rows):
     lines = [f"{label}: zo laat begint de sport met Nederlanders 🧡", ""]
     import captions
     evs = [e for _, e in sorted(EVENTS_OF_DAY.get(day, []), key=lambda x: x[0])]
-    lines += [f"{captions.emoji(e)} {'vanaf ' if e['sport'] == 'darts' else ''}{dt:%H:%M} · {t}" + (f" ({z})" if z else "") for (dt, _, t, z), e in zip(rows[:8], evs[:8])]
-    if len(rows) > 8:
-        lines.append(f"+{len(rows) - 8} meer op de site")
+    lines += [f"{captions.emoji(e)} {'vanaf ' if e['sport'] == 'darts' else ''}{dt:%H:%M} · {t}" + (f" ({z})" if z else "") for (dt, _, t, z), e in zip(rows[:12], evs[:12])]
+    if len(rows) > 12:
+        lines.append(f"+{len(rows) - 12} meer op de site")
     lines += ["", "Welke kijk jij? 👇", "Countdown, zender en agenda-knop per wedstrijd: link in bio.", "", captions.tagline(evs)]
     return "\n".join(lines)
 
@@ -191,11 +241,12 @@ def html_timeline(day, rows):
     blok op een uurbalk; een wit bolletje schuift over de dag. Geen countdown, alleen vaste tijden."""
     font = lambda f: (FONTS / f).as_uri()
     label = f"{DAYS[day.weekday()]} {day.day} {MONTHS[day.month - 1]}"
-    evs = [e for _, e in sorted(EVENTS_OF_DAY.get(day, []), key=lambda x: x[0])]
+    pairs = EVENTS_OF_DAY[day]
+    keep = choose(pairs)
     d = [{"dt": dt, "em": em, "t": t, "z": z, "end": dt + timedelta(minutes=DURATION.get(e["sport"], 120)),
           # darts: tijd = begin van de sessie, de partij kan later beginnen (Ronald 12-12 en 16-12)
           "v": "<small>vanaf</small> " if e["sport"] == "darts" else "", "min": 240 if e["sport"] == "darts" else 120}
-         for (dt, em, t, z), e in zip(rows, evs)][:5]
+         for (dt, em, t, z), e in ((rows[i], pairs[i][1]) for i in keep)]
     s = min(r["dt"] for r in d).replace(minute=0, second=0)
     e = max(r["end"] for r in d)
     e = (e.replace(minute=0, second=0) + timedelta(hours=1)) if e.minute or e.second else e
