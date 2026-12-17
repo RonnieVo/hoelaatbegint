@@ -104,7 +104,7 @@ def caption(e):
     return (f"🗣️ De kijk van Ronald: {e['title']}\n\n{e['take']}\n\n"
             f"{captions.emoji(e)} {rx.DAYS[e['dt'].weekday()].capitalize()} {e['dt'].day} {rx.MONTHS[e['dt'].month - 1]}, {'vanaf ' if e['sport'] == 'darts' else ''}{e['dt']:%H:%M} · 📺 {tv}\n\n"
             "Eens of oneens? Zeg het in de comments 👇\nAlle tijden en zenders: link in bio\n\n"
-            + rx.tags("#dekijkvanronald", captions.tagline([e])))
+            + captions.take_tags(e))
 
 
 def make(e, ts):
