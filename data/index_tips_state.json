@@ -1,16 +1,17 @@
 {
- "last_sent": "2026-12-16",
+ "last_sent": "2026-12-17",
  "requested": {
   "/psv/": "2026-12-09",
   "/wedstrijd/psv-atletico-madrid-2026-12-09/": "2026-12-09",
   "/schaatsen/": "2026-12-09",
-  "/veldrijden/": "2026-12-10",
-  "/ajax/": "2026-12-10",
+  "/veldrijden/": "2026-12-17",
+  "/ajax/": "2026-12-17",
   "/hockey/": "2026-12-11",
   "/glory/": "2026-12-12",
   "/feyenoord/": "2026-12-12",
   "/knvb-beker/": "2026-12-13",
   "/clubs/": "2026-12-14",
-  "/wk-darts/": "2026-12-15"
+  "/wk-darts/": "2026-12-15",
+  "/wedstrijd/feyenoord-fc-twente-2026-12-20/": "2026-12-17"
  }
 }
