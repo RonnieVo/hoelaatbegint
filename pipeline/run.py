@@ -116,6 +116,8 @@ def merge(existing, candidates):
             continue
         merged = {**old, **{k: v for k, v in new.items() if v not in (None, "", [])}}
         if moved:
+            if old.get("start") and new.get("start"):
+                merged["previous_start"] = old["start"]  # voor previousStartDate (Google) bij een verplaatst evenement
             merged["status"] = "verplaatst" if old.get("start") else merged.get("status", "gepland")
             if old.get("start") and new.get("date") and not new.get("start"):
                 merged.pop("date", None)  # bevestigde tijd nooit vervangen door alleen een datum

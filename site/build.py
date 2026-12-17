@@ -291,6 +291,14 @@ def jsonld_event(e):
         "url": BASE + e["url"],
         "inLanguage": "nl-NL",
     }
+    if e.get("status") == "verplaatst":  # EventRescheduled mag van Google alleen mét previousStartDate
+        prev = e.get("previous_start")
+        if prev and prev != e["start"]:
+            data["previousStartDate"] = datetime.fromisoformat(prev.replace("Z", "+00:00")).astimezone(NL).isoformat()
+        elif "football-data" in (e.get("confirmed_by") or []) or "api-football" in (e.get("confirmed_by") or []):
+            data["eventStatus"] = "https://schema.org/EventPostponed"  # uitgesteld, nieuwe datum onbekend
+        else:
+            data["eventStatus"] = "https://schema.org/EventScheduled"
     org = organizer(e)
     if org:
         data["organizer"] = {"@type": "Organization", "name": org[0], "url": org[1]}
