@@ -277,11 +277,11 @@ def html_timeline(day, rows):
 *{{margin:0;box-sizing:border-box}}
 body{{width:1080px;height:1920px;font-family:I;overflow:hidden;position:relative;color:#fff;background:radial-gradient(1200px 900px at 50% 0%,#1F3354,#0F1A2B 70%)}}
 .logo svg{{width:100%;height:100%}} #hand{{transform-origin:32px 36px}}
-.big{{position:absolute;left:50%;top:120px;width:220px;height:220px;margin-left:-110px}}
-.head{{position:absolute;left:0;right:0;top:370px;text-align:center}}
+.big{{position:absolute;left:50%;top:256px;width:124px;height:124px;margin-left:-62px}}
+.head{{position:absolute;left:0;right:0;top:386px;text-align:center}}
 .wm{{font:800 72px B}} .wm span{{color:#FF6A13}}
 h1{{font:800 120px/.95 B;text-transform:uppercase;margin-top:14px}} .date{{font:500 44px I;color:#C9D1DD;margin-top:14px}}
-.tl{{position:absolute;left:90px;width:{W}px;top:{760 if len(d) <= 3 else 720}px;height:{H}px}}
+.tl{{position:absolute;left:90px;width:{W}px;top:{760 if len(d) <= 3 else 685}px;height:{H}px}}
 .axis{{position:absolute;left:0;right:0;top:60px;height:4px;background:#ffffff44}}
 .tick{{position:absolute;top:40px;width:2px;height:44px;background:#ffffff55}}
 .tick span{{position:absolute;top:-46px;left:-45px;width:90px;text-align:center;font:700 36px B;color:#C9D1DD}}
@@ -293,7 +293,7 @@ h1{{font:800 120px/.95 B;text-transform:uppercase;margin-top:14px}} .date{{font:
 .blk{{position:absolute;top:66px;height:72px;background:#FF6A13;color:#0F1A2B;border-radius:18px;padding:0 18px;display:flex;align-items:center;overflow:hidden;width:0}}
 .blk b{{font:800 50px B;white-space:nowrap}} .blk small{{font:700 36px B}}
 .now{{position:absolute;top:50px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px #FF6A1355;opacity:0}}
-.more{{position:absolute;left:90px;right:90px;bottom:-60px;text-align:center;font:600 36px I;color:#C9D1DD}}
+.more{{position:absolute;left:90px;right:90px;bottom:-48px;text-align:center;font:600 36px I;color:#C9D1DD}}
 .end{{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;opacity:0;background:#0F1A2B}}
 .end .logo{{width:260px;height:260px}} .end .wm{{font-size:120px;margin-top:40px}}
 .end p{{font:500 46px/1.4 I;margin-top:30px}}

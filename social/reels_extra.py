@@ -70,7 +70,9 @@ body{{width:1080px;height:1920px;font-family:I;overflow:hidden;position:relative
 .brand{{position:absolute;top:110px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px}}
 .brand .lg{{width:110px;height:110px}} .lg svg{{width:100%;height:100%}}
 .wm{{font:800 70px B}} .wm span{{color:#FF6A13}}
-.hook{{position:absolute;left:70px;right:70px;top:300px;text-align:center}}
+/* Raster op Instagram toont y 240-1680; rechtsboven (x>890, y 300-440) staat het afspeelicoon, linksonder (x<375, y 1510-1600) de teller */
+.hook{{position:absolute;left:70px;right:70px;top:375px;text-align:center}}
+.hook>.kick{{white-space:nowrap}}
 .kick{{font:700 46px B;letter-spacing:7px;color:#FF6A13;text-transform:uppercase}}
 .h1{{font:800 150px/.92 B;text-transform:uppercase;margin-top:14px}}
 .sub{{font:500 46px I;color:#C9D1DD;margin-top:20px}}
@@ -96,6 +98,14 @@ body{{width:1080px;height:1920px;font-family:I;overflow:hidden;position:relative
 <script>
 const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
 const pad=n=>String(n).padStart(2,'0'); const T0={first_secs if first_secs is not None else 'null'};
+function fit(){{
+  // bovenregel naast het afspeelicoon houden (max 680 breed) en quote passend maken
+  document.querySelectorAll('.hook>.kick').forEach(k=>{{const r=document.createRange(); r.selectNodeContents(k); let s=46;
+    k.style.fontSize=''; k.style.letterSpacing=''; while(r.getBoundingClientRect().width>680&&s>30){{s-=1; k.style.fontSize=s+'px'; k.style.letterSpacing=(s/46*5)+'px';}}}});
+  document.querySelectorAll('[data-fit]').forEach(q=>{{let s=+q.dataset.size; q.style.fontSize=s+'px';
+    while(q.offsetHeight>+q.dataset.fit&&s>40){{s-=1; q.style.fontSize=s+'px';}}}});
+}}
+document.fonts.ready.then(fit);
 window.frame=function(t){{
   // hook staat vanaf frame 0 in beeld (geen leeg begin), schaalt licht in
   const h=document.querySelector('.hook'); if(h){{h.style.transform=`scale(${{1.06-0.06*ease(t/0.6)}})`;}}
@@ -189,7 +199,7 @@ def darts(day, rows, left, out, total=18):
     items = "".join(f"<div class=row data-in={0.5 + 0.35 * i:.2f}><b><small>{'VANAF' if t else ''}</small>{escape(t or '––:––')}</b><div><span class=n>{escape(p)}</span>"
                     f"<span class=z>tegen {escape(o)}</span></div></div>" for i, (t, p, o) in enumerate(rows[:6]))
     pct = int((left or 0) / total * 100)
-    body = f"""<div class=hook><div class=kick>WK darts · {escape(dlabel(day))}</div><div class=h1>Hoe laat<br>gooien ze?</div></div>
+    body = f"""<div class=hook><div class=kick>WK darts · {DAYS[day.weekday()][:2]} {day.day} {MONTHS[day.month - 1][:3]}</div><div class=h1>Hoe laat<br>gooien ze?</div></div>
 <div class=rows style="top:760px">{items}
 {f"""<div data-in=2.8 style="margin-top:34px;background:#FF6A13;color:#0F1A2B;border-radius:28px;padding:26px 34px">
 <div style="font:800 64px B">NOG {left} VAN DE {total}</div><div style="font:600 34px I">Nederlanders in het toernooi</div>
@@ -387,7 +397,7 @@ def plan(day, now):
     out = ROOT / "social" / "posts"
     todo = []
     m = big_match(evs, day)
-    if m:
+    if m and not m.get("take"):  # heeft Ronald een mening over deze wedstrijd, dan alleen zijn kijk-reel (akkoord 20-12)
         todo.append(("wedstrijd", lambda: wedstrijd(m, now, out / f"reel-wedstrijd-{day}.mp4"), m["dt"] - timedelta(hours=4)))
     for fe in [e for e in evs if e.get("fightcard") and e["dt"].date() == day][:1]:
         todo.append(("kaart", lambda fe=fe: kaart(fe, out / f"reel-kaart-{fe['id']}.mp4"),

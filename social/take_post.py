@@ -78,10 +78,10 @@ def reel_body(e):
 <div style="display:flex;align-items:center;gap:28px">{av}<div><div class=kick style="letter-spacing:5px">De kijk van Ronald</div>
 <div style="font:500 34px I;color:#C9D1DD;margin-top:6px">maker van hoelaatbegint.nl</div></div></div>
 <div style="font:800 {112 if len(title) < 22 else 92}px/.95 B;text-transform:uppercase;margin-top:44px">{escape(title)}</div></div>
-<div style="position:absolute;left:70px;right:70px;top:760px">
-<div style="font:800 300px/.6 B;color:#FF6A13">“</div>
-<div style="font:700 {size}px/1.22 I;margin-top:6px">{escape(q)}</div></div>
-<div style="position:absolute;left:70px;right:70px;top:1440px;display:flex;justify-content:space-between;align-items:center;gap:30px;
+<div style="position:absolute;left:70px;right:70px;top:710px">
+<div style="font:800 240px/.6 B;color:#FF6A13;height:120px">“</div>
+<div data-fit=420 data-size={size} style="font:700 {size}px/1.22 I">{escape(q)}</div></div>
+<div style="position:absolute;left:70px;right:70px;top:1285px;display:flex;justify-content:space-between;align-items:center;gap:30px;
  background:#ffffff10;border:2px solid #ffffff22;border-radius:32px;padding:30px 36px">
 <div style="min-width:0"><div class=kick style="font-size:38px;letter-spacing:4px">{escape(comp)}</div>
 <div style="font:700 40px I;margin-top:8px">{escape(day)}</div><div style="font:500 34px I;color:#C9D1DD;margin-top:6px">📺 {escape(tv)}{(' · ' + escape(fl)) if fl and 'gratis' in fl.lower() else ''}</div></div>
@@ -89,7 +89,18 @@ def reel_body(e):
 {rx.endcard('Eens of oneens?<br>Alle tijden en zenders op de site')}"""
 
 
+def drop_wedstrijd(e):
+    """Geen kale wedstrijdreel naast Ronalds kijk op dezelfde wedstrijd (akkoord Ronald 20-12); alleen als hij nog niet geplaatst is."""
+    for f in POSTS.glob(f"reel-wedstrijd-{e['dt']:%Y-%m-%d}*.ts"):
+        txt = f.with_suffix(".txt")
+        if int(f.read_text()) > time.time() and txt.exists() and e["title"] in txt.read_text(encoding="utf-8").split("\n")[0]:
+            for x in (f, txt, f.with_suffix(".mp4")):
+                x.unlink(missing_ok=True)
+            print("kale wedstrijdreel vervallen:", f.stem)
+
+
 def make_reel(e, ts):
+    drop_wedstrijd(e)
     name = f"reel-ronald-{e['id']}"
     dur = 12.0
     style = "darts" if e["sport"] == "darts" and e["dt"].month in (12, 1) else "oranje" if e["sport"] in ("voetbal", "leeuwinnen") else "house" if e["sport"] in ("boksen", "glory", "ufc") else "nacht"
