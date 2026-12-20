@@ -4600,6 +4600,60 @@
    "matchday": 17
   },
   {
+   "id": "wkd-r2-doets-scutt",
+   "sport": "darts",
+   "tournament": "wk-darts",
+   "title": "Kevin Doets – Connor Scutt",
+   "start": "2026-12-20T19:00:00Z",
+   "round": "Ronde 2",
+   "city": "Londen",
+   "venue": "Alexandra Palace",
+   "participants": [
+    "Kevin Doets"
+   ],
+   "home": "Kevin Doets",
+   "away": "Connor Scutt",
+   "broadcaster": "viaplay",
+   "nl": true,
+   "sources": [
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/wk-darts-2027-speelschema/"
+   ],
+   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+   "status": "gepland",
+   "checked_at": "2026-12-20T07:40:00Z",
+   "confirmed_by": [
+    "claude"
+   ]
+  },
+  {
+   "id": "wkd-r2-wattimena-evans",
+   "sport": "darts",
+   "tournament": "wk-darts",
+   "title": "Jermaine Wattimena – Ricky Evans",
+   "start": "2026-12-20T19:00:00Z",
+   "round": "Ronde 2",
+   "city": "Londen",
+   "venue": "Alexandra Palace",
+   "participants": [
+    "Jermaine Wattimena"
+   ],
+   "home": "Jermaine Wattimena",
+   "away": "Ricky Evans",
+   "broadcaster": "viaplay",
+   "nl": true,
+   "sources": [
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/wk-darts-2027-speelschema/"
+   ],
+   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+   "status": "gepland",
+   "checked_at": "2026-12-20T07:40:00Z",
+   "confirmed_by": [
+    "claude"
+   ]
+  },
+  {
    "id": "wkd-r2",
    "sport": "darts",
    "tournament": "wk-darts",
@@ -4690,7 +4744,9 @@
    "confirmed_by": [
     "football-data"
    ],
-   "matchday": 17
+   "matchday": 17,
+   "take": "Een belangrijke wedstrijd voor Feyenoord: aanhaken of afhaken. Ik verwacht hier een puntendeling.",
+   "take_date": "20 december 2026"
   },
   {
    "id": "fd-558792",
@@ -4757,7 +4813,9 @@
    "confirmed_by": [
     "football-data"
    ],
-   "matchday": 17
+   "matchday": 17,
+   "take": "Voor Ajax een lastige uitwedstrijd na de zeperd in de Conference League. Go Ahead zal voor de winterstop de aansluiting met de subtop willen en Ajax wil in het spoor van PSV blijven. Ik denk een gelijkspel.",
+   "take_date": "20 december 2026"
   },
   {
    "id": "ekh-finale",
@@ -4807,7 +4865,9 @@
    "checked_at": "2026-12-16T08:16:56Z",
    "confirmed_by": [
     "ai"
-   ]
+   ],
+   "take": "Dit moet ondanks de tegenvallende vorm een overwinning kunnen worden voor de hockeyvrouwen.",
+   "take_date": "20 december 2026"
   },
   {
    "id": "ere-2026-12-20-psv-pec-zwolle",
@@ -4858,7 +4918,9 @@
    "checked_at": "2026-12-16T08:16:56Z",
    "confirmed_by": [
     "ai"
-   ]
+   ],
+   "take": "Met de laatste plek die de heren bezetten is elke wedstrijd lastig. Een overwinning is nodig voor het zelfvertrouwen.",
+   "take_date": "20 december 2026"
   },
   {
    "id": "hockey-pl-2026-valencia-d-nl-ger",
