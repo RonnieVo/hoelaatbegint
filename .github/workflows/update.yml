@@ -48,6 +48,7 @@ jobs:
       MAIL_TO: ${{ secrets.MAIL_TO }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # nieuwste stand; een wachtende run startte anders met verouderde data
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
@@ -96,7 +97,9 @@ jobs:
             # Eerst bijwerken: de dagpost pusht om 07:05 tegelijk, waardoor de ochtendcontrole van 17-20 dec verloren ging
             OLD=$(git rev-parse HEAD~1); OK=
             for i in 1 2 3 4; do
-              git pull -q --rebase --autostash origin main || { git rebase --abort 2>/dev/null; break; }
+              # bij een botsing wint de data van deze run (lastmod/pipeline_state worden toch steeds opnieuw gemaakt)
+              git pull -q --rebase --autostash -X theirs origin main || { git rebase --abort 2>/dev/null; break; }
+              python -c "import json,glob; [json.load(open(f, encoding='utf-8')) for f in glob.glob('data/*.json')]" || break
               git push -q origin HEAD:main && OK=1 && break
               sleep 4
             done
