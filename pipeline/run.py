@@ -68,7 +68,8 @@ def merge(existing, candidates):
     """candidates: lijst van (bron, event). Geeft (events, changes, conflicts)."""
     by_id = {e["id"]: e for e in existing}
     # Hetzelfde evenement uit een andere bron (andere id) herkennen: zelfde starttijd + zelfde club/toernooi
-    same = {(e.get("start"), c): e["id"] for e in existing if e.get("start") for c in clubs_in(e)}
+    # (niet bij darts: daar spelen meerdere Nederlanders in dezelfde sessie, dus met dezelfde starttijd)
+    same = {(e.get("start"), c): e["id"] for e in existing if e.get("start") and e.get("sport") != "darts" for c in clubs_in(e)}
     by_match = {match_key(e): e["id"] for e in existing if match_key(e)}
     remapped = []
     for src, ev in candidates:

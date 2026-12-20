@@ -3843,13 +3843,15 @@
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-16T08:16:56Z",
+   "checked_at": "2026-12-20T08:20:00Z",
    "confirmed_by": [
     "ai"
    ],
    "take": "Kevin Doets heeft een sterke voorbereiding gehad. Ik verwacht in de eerste ronde geen problemen tegen de Pool Herberg.",
    "take_date": "15 december 2026",
-   "take_short": "Kevin Doets heeft een sterke voorbereiding gehad. Ik verwacht geen problemen tegen de Pool Herberg."
+   "take_short": "Kevin Doets heeft een sterke voorbereiding gehad. Ik verwacht geen problemen tegen de Pool Herberg.",
+   "result": "3-0",
+   "winner": "Kevin Doets"
   },
   {
    "id": "hockey-pl-2026-valencia-d-esp-nl",
@@ -4012,13 +4014,15 @@
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-16T08:16:56Z",
+   "checked_at": "2026-12-20T08:20:00Z",
    "confirmed_by": [
     "ai"
    ],
    "take": "Ik denk dat dit het laatste WK wordt voor Van Barneveld, en hopelijk begint hij het goed. Zijn vorm is dit jaar erg wisselvallig, maar de laatste maanden wat stijgende. Als hij zijn niveau haalt, moet dit geen probleem zijn.",
    "take_short": "Zijn vorm is dit jaar erg wisselvallig, maar de laatste maanden wat stijgende. Als hij zijn niveau haalt, moet dit geen probleem zijn.",
-   "take_date": "15 december 2026"
+   "take_date": "15 december 2026",
+   "result": "3-1",
+   "winner": "Raymond van Barneveld"
   },
   {
    "id": "voetbal-knvb-beker-2026-12-16-psv-vitesse",
@@ -4098,12 +4102,14 @@
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-16T08:16:56Z",
+   "checked_at": "2026-12-20T08:20:00Z",
    "confirmed_by": [
     "ai"
    ],
    "take": "Veel mensen zullen blij zijn als Kosters wint van Suljović, maar dat wordt een lastige opgave. Sterker nog: ik verwacht een overwinning van Mensur.",
-   "take_date": "16 december 2026"
+   "take_date": "16 december 2026",
+   "result": "0-3",
+   "winner": "Mensur Suljović"
   },
   {
    "id": "wkd-r1-vanduijvenbode-vanstaden",
@@ -4127,12 +4133,14 @@
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-16T08:16:56Z",
+   "checked_at": "2026-12-20T08:20:00Z",
    "confirmed_by": [
     "ai"
    ],
    "take": "Dirkie 'the Aubergine' van Duijvenbode zal zijn wedstrijd in de eerste ronde wel moeten winnen van de Zuid-Afrikaan. Ik denk een 3-0 overwinning.",
-   "take_date": "16 december 2026"
+   "take_date": "16 december 2026",
+   "result": "3-1",
+   "winner": "Dirk van Duijvenbode"
   },
   {
    "id": "hockey-pl-2026-valencia-h-ger-nl",
@@ -4210,12 +4218,14 @@
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-16T08:16:56Z",
+   "checked_at": "2026-12-20T08:20:00Z",
    "confirmed_by": [
     "ai"
    ],
    "take": "Dit moet een makkelijke overwinning worden voor Wattimena. Salate kennen we van de MODUS Super Series, maar op het WK wordt er meer van je verwacht.",
-   "take_date": "16 december 2026"
+   "take_date": "16 december 2026",
+   "result": "3-0",
+   "winner": "Jermaine Wattimena"
   },
   {
    "id": "ecl-2026-12-17-ajax-getafe",
@@ -4343,12 +4353,14 @@
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-16T08:16:56Z",
+   "checked_at": "2026-12-20T08:20:00Z",
    "confirmed_by": [
     "ai"
    ],
    "take": "Michael van Gerwen moet met gemak winnen van Marques. Ik verwacht hier een 3-0 voor Mighty Mike!",
-   "take_date": "17 december 2026"
+   "take_date": "17 december 2026",
+   "result": "3-0",
+   "winner": "Michael van Gerwen"
   },
   {
    "id": "hockey-pl-2026-valencia-h-bel-nl",
@@ -4401,12 +4413,14 @@
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-16T08:16:56Z",
+   "checked_at": "2026-12-20T08:20:00Z",
    "confirmed_by": [
     "ai"
    ],
    "take": "Danny Noppert opent zijn WK tegen de onbekende Canadees Hall. Dat moet geen probleem zijn voor onze Nederlander. Ik verwacht een makkelijke overwinning voor Noppert.",
-   "take_date": "18 december 2026"
+   "take_date": "18 december 2026",
+   "result": "3-2",
+   "winner": "Danny Noppert"
   },
   {
    "id": "wkd-r1-veenstra-leung",
@@ -4430,10 +4444,12 @@
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-16T08:16:56Z",
+   "checked_at": "2026-12-20T08:20:00Z",
    "confirmed_by": [
     "ai"
-   ]
+   ],
+   "result": "0-3",
+   "winner": "Man Lok Leung"
   },
   {
    "id": "cx-wb-2026-12-19-vrouwen",
@@ -4574,10 +4590,12 @@
    ],
    "source": "https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/",
    "status": "gepland",
-   "checked_at": "2026-12-16T08:16:56Z",
+   "checked_at": "2026-12-20T08:20:00Z",
    "confirmed_by": [
     "ai"
-   ]
+   ],
+   "result": "1-3",
+   "winner": "Nathan Aspinall"
   },
   {
    "id": "fd-558799",
@@ -4598,60 +4616,6 @@
     "football-data"
    ],
    "matchday": 17
-  },
-  {
-   "id": "wkd-r2-doets-scutt",
-   "sport": "darts",
-   "tournament": "wk-darts",
-   "title": "Kevin Doets – Connor Scutt",
-   "start": "2026-12-20T19:00:00Z",
-   "round": "Ronde 2",
-   "city": "Londen",
-   "venue": "Alexandra Palace",
-   "participants": [
-    "Kevin Doets"
-   ],
-   "home": "Kevin Doets",
-   "away": "Connor Scutt",
-   "broadcaster": "viaplay",
-   "nl": true,
-   "sources": [
-    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/wk-darts-2027-speelschema/"
-   ],
-   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-   "status": "gepland",
-   "checked_at": "2026-12-20T07:40:00Z",
-   "confirmed_by": [
-    "claude"
-   ]
-  },
-  {
-   "id": "wkd-r2-wattimena-evans",
-   "sport": "darts",
-   "tournament": "wk-darts",
-   "title": "Jermaine Wattimena – Ricky Evans",
-   "start": "2026-12-20T19:00:00Z",
-   "round": "Ronde 2",
-   "city": "Londen",
-   "venue": "Alexandra Palace",
-   "participants": [
-    "Jermaine Wattimena"
-   ],
-   "home": "Jermaine Wattimena",
-   "away": "Ricky Evans",
-   "broadcaster": "viaplay",
-   "nl": true,
-   "sources": [
-    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/wk-darts-2027-speelschema/"
-   ],
-   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-   "status": "gepland",
-   "checked_at": "2026-12-20T07:40:00Z",
-   "confirmed_by": [
-    "claude"
-   ]
   },
   {
    "id": "wkd-r2",
@@ -4894,6 +4858,60 @@
    "matchday": 17
   },
   {
+   "id": "wkd-r2-doets-scutt",
+   "sport": "darts",
+   "tournament": "wk-darts",
+   "title": "Kevin Doets – Connor Scutt",
+   "start": "2026-12-20T19:00:00Z",
+   "round": "Ronde 2",
+   "city": "Londen",
+   "venue": "Alexandra Palace",
+   "participants": [
+    "Kevin Doets"
+   ],
+   "home": "Kevin Doets",
+   "away": "Connor Scutt",
+   "broadcaster": "viaplay",
+   "nl": true,
+   "sources": [
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/wk-darts-2027-speelschema/"
+   ],
+   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+   "status": "gepland",
+   "checked_at": "2026-12-20T07:40:00Z",
+   "confirmed_by": [
+    "claude"
+   ]
+  },
+  {
+   "id": "wkd-r2-wattimena-evans",
+   "sport": "darts",
+   "tournament": "wk-darts",
+   "title": "Jermaine Wattimena – Ricky Evans",
+   "start": "2026-12-20T19:00:00Z",
+   "round": "Ronde 2",
+   "city": "Londen",
+   "venue": "Alexandra Palace",
+   "participants": [
+    "Jermaine Wattimena"
+   ],
+   "home": "Jermaine Wattimena",
+   "away": "Ricky Evans",
+   "broadcaster": "viaplay",
+   "nl": true,
+   "sources": [
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/wk-darts-2027-speelschema/"
+   ],
+   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+   "status": "gepland",
+   "checked_at": "2026-12-20T07:40:00Z",
+   "confirmed_by": [
+    "claude"
+   ]
+  },
+  {
    "id": "hockey-pl-2026-valencia-h-esp-nl-2",
    "sport": "hockey",
    "tournament": "hockey",
@@ -4975,6 +4993,169 @@
    "confirmed_by": [
     "ai"
    ]
+  },
+  {
+   "id": "wkd-r2-noppert-hood",
+   "sport": "darts",
+   "tournament": "wk-darts",
+   "title": "Danny Noppert – Justin Hood",
+   "round": "Ronde 2",
+   "city": "Londen",
+   "venue": "Alexandra Palace",
+   "participants": [
+    "Danny Noppert"
+   ],
+   "home": "Danny Noppert",
+   "away": "Justin Hood",
+   "broadcaster": "viaplay",
+   "nl": true,
+   "sources": [
+    "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
+   ],
+   "source": "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+   "status": "gepland",
+   "checked_at": "2026-12-20T08:20:00Z",
+   "confirmed_by": [
+    "claude"
+   ],
+   "start": "2026-12-22T12:30:00Z"
+  },
+  {
+   "id": "wkd-r2-zonneveld-nebrida",
+   "sport": "darts",
+   "tournament": "wk-darts",
+   "title": "Niels Zonneveld – Paolo Nebrida",
+   "round": "Ronde 2",
+   "city": "Londen",
+   "venue": "Alexandra Palace",
+   "participants": [
+    "Niels Zonneveld"
+   ],
+   "home": "Niels Zonneveld",
+   "away": "Paolo Nebrida",
+   "broadcaster": "viaplay",
+   "nl": true,
+   "sources": [
+    "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
+   ],
+   "source": "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+   "status": "gepland",
+   "checked_at": "2026-12-20T08:20:00Z",
+   "confirmed_by": [
+    "claude"
+   ],
+   "start": "2026-12-22T12:30:00Z"
+  },
+  {
+   "id": "wkd-r2-vanduijvenbode-vanbarneveld",
+   "sport": "darts",
+   "tournament": "wk-darts",
+   "title": "Dirk van Duijvenbode – Raymond van Barneveld",
+   "round": "Ronde 2",
+   "city": "Londen",
+   "venue": "Alexandra Palace",
+   "participants": [
+    "Dirk van Duijvenbode",
+    "Raymond van Barneveld"
+   ],
+   "home": "Dirk van Duijvenbode",
+   "away": "Raymond van Barneveld",
+   "broadcaster": "viaplay",
+   "nl": true,
+   "sources": [
+    "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
+   ],
+   "source": "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+   "status": "gepland",
+   "checked_at": "2026-12-20T08:20:00Z",
+   "confirmed_by": [
+    "claude"
+   ],
+   "start": "2026-12-22T19:00:00Z"
+  },
+  {
+   "id": "wkd-r2-vanveen-coates",
+   "sport": "darts",
+   "tournament": "wk-darts",
+   "title": "Gian van Veen – Henry Coates",
+   "round": "Ronde 2",
+   "city": "Londen",
+   "venue": "Alexandra Palace",
+   "participants": [
+    "Gian van Veen"
+   ],
+   "home": "Gian van Veen",
+   "away": "Henry Coates",
+   "broadcaster": "viaplay",
+   "nl": true,
+   "sources": [
+    "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
+   ],
+   "source": "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+   "status": "gepland",
+   "checked_at": "2026-12-20T08:20:00Z",
+   "confirmed_by": [
+    "claude"
+   ],
+   "start": "2026-12-22T19:00:00Z"
+  },
+  {
+   "id": "wkd-r2-nijman-hopp",
+   "sport": "darts",
+   "tournament": "wk-darts",
+   "title": "Wessel Nijman – Max Hopp",
+   "round": "Ronde 2",
+   "city": "Londen",
+   "venue": "Alexandra Palace",
+   "participants": [
+    "Wessel Nijman"
+   ],
+   "home": "Wessel Nijman",
+   "away": "Max Hopp",
+   "broadcaster": "viaplay",
+   "nl": true,
+   "sources": [
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
+   ],
+   "source": "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/",
+   "status": "gepland",
+   "checked_at": "2026-12-20T08:20:00Z",
+   "confirmed_by": [
+    "claude"
+   ],
+   "date": "2026-12-23",
+   "time_known": false
+  },
+  {
+   "id": "wkd-r2-vangerwen-barry",
+   "sport": "darts",
+   "tournament": "wk-darts",
+   "title": "Michael van Gerwen – Keane Barry",
+   "round": "Ronde 2",
+   "city": "Londen",
+   "venue": "Alexandra Palace",
+   "participants": [
+    "Michael van Gerwen"
+   ],
+   "home": "Michael van Gerwen",
+   "away": "Keane Barry",
+   "broadcaster": "viaplay",
+   "nl": true,
+   "sources": [
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
+   ],
+   "source": "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/",
+   "status": "gepland",
+   "checked_at": "2026-12-20T08:20:00Z",
+   "confirmed_by": [
+    "claude"
+   ],
+   "date": "2026-12-23",
+   "time_known": false
   },
   {
    "id": "cx-wb-2026-12-26-vrouwen",

@@ -9,7 +9,7 @@ on:
         description: "Alle pagina's uit de sitemap aanmelden bij IndexNow (true/false)"
         default: "false"
       ai_force:
-        description: "AI-controle nu forceren (true/false)"
+        description: "AI-controle nu forceren (true/false, of één taak zoals wk-darts)"
         default: "false"
       af_force:
         description: "API-Football nu forceren (true/false)"
@@ -37,7 +37,7 @@ jobs:
       AI_CAPTIONS: ${{ vars.AI_CAPTIONS }}
       AI_WRITE: ${{ vars.AI_WRITE }}
       AI_PREVIEW: ${{ vars.AI_PREVIEW }}
-      AI_VERIFY_FORCE: ${{ github.event.inputs.ai_force == 'true' && '1' || '' }}
+      AI_VERIFY_FORCE: ${{ github.event.inputs.ai_force != 'false' && github.event.inputs.ai_force || '' }}
       FORCE_DEPLOY: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
       AF_FORCE: ${{ (github.event.inputs.ai_force == 'true' || github.event.inputs.af_force == 'true') && '1' || '' }}
       INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
@@ -91,7 +91,19 @@ jobs:
           git config user.name "hoelaatbegint-bot"
           git config user.email "bot@hoelaatbegint.nl"
           git add data/
-          git diff --cached --quiet || git commit -m "Data bijgewerkt $(date -u +%Y-%m-%dT%H:%MZ)" && git push || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Data bijgewerkt $(date -u +%Y-%m-%dT%H:%MZ)"
+            # Eerst bijwerken: de dagpost pusht om 07:05 tegelijk, waardoor de ochtendcontrole van 17-20 dec verloren ging
+            OLD=$(git rev-parse HEAD~1); OK=
+            for i in 1 2 3 4; do
+              git pull -q --rebase --autostash origin main || { git rebase --abort 2>/dev/null; break; }
+              git push -q origin HEAD:main && OK=1 && break
+              sleep 4
+            done
+            [ -n "$OK" ] || { echo "::error::Data niet bewaard (push mislukt)"; exit 1; }
+            # Kwam er intussen iets bij (bv. de dagpost)? Dan opnieuw bouwen, anders gaat een oude versie online
+            if [ "$(git rev-parse HEAD~1)" != "$OLD" ]; then python site/build.py; git checkout -- data/lastmod.json; fi
+          fi
 
       - name: Publiceren op Cloudflare Pages
         if: env.HAS_CLOUDFLARE == 'true' && steps.data.outputs.deploy == 'true'

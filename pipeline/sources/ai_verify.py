@@ -41,6 +41,7 @@ MAX_SEARCHES = int(os.environ.get("AI_MAX_SEARCHES", "2"))
 DAY_BUDGET = float(os.environ.get("AI_DAY_BUDGET", "1.0"))
 PRIORITY = ["wk-darts", "knvb-beker", "clubs", "nederlands-elftal", "oranje-leeuwinnen", "glory", "ufc", "rico-verhoeven", "schaatsen"]
 MONTH_BUDGET = float(os.environ.get("AI_MONTH_BUDGET", "38"))
+DARTS_RESERVE = 4.0  # december: laatste $4 van het maandbudget alleen voor de WK-dartsuitslagen
 ROOT = Path(__file__).resolve().parents[2]
 
 TASKS = {
@@ -88,10 +89,17 @@ def spent(now):
             sum(tot(v) for k, v in data.items() if k.startswith(now.strftime("%Y-%m"))))
 
 
+def pending_result(e, now):
+    """Dartspartij van een Nederlander die ruim 5 uur geleden begon (sessie voorbij) en nog geen winnaar heeft."""
+    return (e.get("tournament") == "wk-darts" and bool(e.get("participants")) and not e.get("winner")
+            and (now - timedelta(days=12)).strftime("%Y-%m-%dT%H:%M") <= (e.get("start") or "") <= (now - timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M"))
+
+
 def due(known, now, slug=""):
     """Bepaalt per toernooi of er nu een controle moet draaien (zuinige stand)."""
-    if os.environ.get("AI_VERIFY_FORCE"):
-        return True
+    force = os.environ.get("AI_VERIFY_FORCE")
+    if force:
+        return force == slug if force in TASKS else True
     if now.minute >= 15:  # één keer per uur-slot, niet elke 15 minuten
         return False
     if os.environ.get("AI_VERIFY_MODE") == "intensief":
@@ -100,6 +108,8 @@ def due(known, now, slug=""):
         return (e.get("start") or e.get("date") or "")[:10]
     soon = [e for e in known if day(e) <= (now + timedelta(days=14)).strftime("%Y-%m-%d")]
     hot = [e for e in known if e.get("nl") and day(e) in (now.strftime("%Y-%m-%d"), (now + timedelta(days=1)).strftime("%Y-%m-%d"))]
+    if slug == "wk-darts":  # 05 UTC = vóór de dagpost; daarna (en 's avonds) opnieuw zolang er een uitslag ontbreekt (20-12)
+        return (now.hour == 5 and bool(soon)) or (now.hour in (6, 7, 8, 18) and any(pending_result(e, now) for e in known))
     if now.hour == 6 and (soon or now.weekday() == 0):
         return True
     return now.hour == 16 and bool(hot) and slug in EVENING_TASKS
@@ -115,11 +125,15 @@ def ask(task, known, slug=""):
               f"Opdracht: {task}\n\nWat we nu hebben (JSON):\n{json.dumps(known, ensure_ascii=False)[:12000]}\n\n"
               f"Zoek op het web naar de actuele, officiële informatie. Neem bestaande evenementen over als ze kloppen "
               f"(met dezelfde id), corrigeer ze als een officiële bron iets anders zegt, en voeg nieuwe toe.\n{SCHEMA}")
+    if slug == "wk-darts":  # kort antwoord: op 18-20 december was het antwoord drie dagen onleesbaar
+        prompt += ("\nUITZONDERING voor deze opdracht: geef alleen evenementen terug die nieuw zijn of waarvan iets wijzigt "
+                   "(uitslag, tijd, tegenstander). Ongewijzigde evenementen laat je weg; niets gewijzigd = []. "
+                   "Houd bij bestaande evenementen de id en de volgorde van de namen in de titel aan.")
     model = MODEL if slug in SONNET_TASKS else CHEAP_MODEL
     for attempt in (0, 1):
-        r = requests.post("https://api.anthropic.com/v1/messages", timeout=300, headers={
+        r = requests.post("https://api.anthropic.com/v1/messages", timeout=600, headers={
             "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-            json={"model": model, "max_tokens": 8000,
+            json={"model": model, "max_tokens": 16000,
                   "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES + (slug == "wk-darts")}],
                   "messages": [{"role": "user", "content": prompt}]})
         if r.status_code in (400, 402, 429) and re.search(r"limit|credit|balance", r.text, re.I):
@@ -132,7 +146,10 @@ def ask(task, known, slug=""):
     r.raise_for_status()
     _log(r.json(), 'controle', model)
     text = "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
-    return parse_array(text)
+    try:
+        return parse_array(text)
+    except ValueError as ex:
+        raise ValueError(f"{ex} (stop_reason={r.json().get('stop_reason')}, {len(text)} tekens, einde: {text[-80:]!r})")
 
 
 def parse_array(text):
@@ -174,11 +191,15 @@ def fetch(existing):
         if day_usd >= DAY_BUDGET and not os.environ.get("AI_VERIFY_FORCE"):
             print(f"  ai {slug}: overgeslagen (dagbudget ${DAY_BUDGET} op)")
             continue
+        if slug != "wk-darts" and month_usd >= MONTH_BUDGET - DARTS_RESERVE and now.month == 12 and not os.environ.get("AI_VERIFY_FORCE"):
+            print(f"  ai {slug}: overgeslagen (laatste ${DARTS_RESERVE:.0f} van de maand is voor WK darts)")
+            continue
         if slug == "pdc-toernooien":  # alle darts behalve het WK (ook toernooien met een eigen pagina)
             known = [e for e in existing if e.get("sport") == "darts" and e.get("tournament") != "wk-darts" and (e.get("end_date") or e.get("date") or e.get("start", ""))[:10] >= today]
         elif slug == "wk-darts":  # ook de wedstrijden van de afgelopen 2 dagen: daar moet de uitslag bij
             since = (now - timedelta(days=2)).strftime("%Y-%m-%d")
-            known = [e for e in existing if e.get("tournament") == slug and (e.get("date") or e.get("start", ""))[:10] >= since]
+            known = [e for e in existing if e.get("tournament") == slug and ((e.get("date") or e.get("start", ""))[:10] >= since or pending_result(e, now))]
+            known = [{k: v for k, v in e.items() if k not in ("take", "take_short", "take_date", "preview", "preview_sources")} for e in known]
         else:
             known = [e for e in existing if e.get("tournament") == slug and (e.get("end_date") or e.get("date") or e.get("start", ""))[:10] >= today]
         known_t = {e["id"]: e.get("tournament") for e in known}
