@@ -108,8 +108,8 @@ def due(known, now, slug=""):
         return (e.get("start") or e.get("date") or "")[:10]
     soon = [e for e in known if day(e) <= (now + timedelta(days=14)).strftime("%Y-%m-%d")]
     hot = [e for e in known if e.get("nl") and day(e) in (now.strftime("%Y-%m-%d"), (now + timedelta(days=1)).strftime("%Y-%m-%d"))]
-    if slug == "wk-darts":  # 05 UTC = vóór de dagpost; daarna (en 's avonds) opnieuw zolang er een uitslag ontbreekt (20-12)
-        return (now.hour == 5 and bool(soon)) or (now.hour in (6, 7, 8, 18) and any(pending_result(e, now) for e in known))
+    if slug == "wk-darts":  # één keer per dag, 00 UTC (01:00 NL): na de laatste partij, dus uitslagen binnen en het programma van de komende dag klaar (wens Ronald 20-12)
+        return now.hour == 0 and bool(soon)
     if now.hour == 6 and (soon or now.weekday() == 0):
         return True
     return now.hour == 16 and bool(hot) and slug in EVENING_TASKS
