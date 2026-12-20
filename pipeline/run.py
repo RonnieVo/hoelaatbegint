@@ -108,6 +108,10 @@ def merge(existing, candidates):
             continue
         if srcs == {"ai"}:  # AI mag bij bestaande evenementen alleen tijden en praktische gegevens bijwerken
             new = {k: v for k, v in new.items() if k in AI_FIELDS or k in ("id", "checked_at", "confirmed_by")}
+            # AI kent alleen de dag terwijl wij de tijd al hebben: tijd laten staan, niet 'verplaatst' (20-12, WK darts ronde 2)
+            if old.get("start") and not new.get("start") and (new.get("date") or "") <= old["start"][:10] <= (new.get("end_date") or new.get("date") or ""):
+                new = {k: v for k, v in new.items() if k not in ("date", "end_date", "time_known", "time_note", "status", "source", "sources")}
+                new["start"] = old["start"]
         moved = (old.get("start") or old.get("date")) != (new.get("start") or new.get("date"))
         if moved and srcs == {"ai"} and not official(items[0][1]):
             confirmed = False  # een bevestigde tijd verschuift alleen op gezag van een officiële bron

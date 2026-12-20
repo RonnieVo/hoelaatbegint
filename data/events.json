@@ -5010,17 +5010,16 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.pdc.tv/tournaments/paddy-power-world-darts-championship",
+    "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
     "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
    ],
-   "source": "https://www.pdc.tv/tournaments/paddy-power-world-darts-championship",
-   "status": "verplaatst",
+   "source": "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+   "status": "gepland",
    "checked_at": "2026-12-20T08:10:27Z",
    "confirmed_by": [
     "ai"
    ],
-   "start": "2026-12-22T12:30:00Z",
-   "end_date": "2026-12-23"
+   "start": "2026-12-22T12:30:00Z"
   },
   {
    "id": "wkd-r2-zonneveld-nebrida",
@@ -5038,17 +5037,16 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.pdc.tv/tournaments/paddy-power-world-darts-championship",
+    "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
     "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
    ],
-   "source": "https://www.pdc.tv/tournaments/paddy-power-world-darts-championship",
-   "status": "verplaatst",
+   "source": "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+   "status": "gepland",
    "checked_at": "2026-12-20T08:10:27Z",
    "confirmed_by": [
     "ai"
    ],
-   "start": "2026-12-22T12:30:00Z",
-   "end_date": "2026-12-23"
+   "start": "2026-12-22T12:30:00Z"
   },
   {
    "id": "wkd-r2-vanduijvenbode-vanbarneveld",
@@ -5067,17 +5065,16 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.pdc.tv/tournaments/paddy-power-world-darts-championship",
+    "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
     "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
    ],
-   "source": "https://www.pdc.tv/tournaments/paddy-power-world-darts-championship",
-   "status": "verplaatst",
+   "source": "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+   "status": "gepland",
    "checked_at": "2026-12-20T08:10:27Z",
    "confirmed_by": [
     "ai"
    ],
-   "start": "2026-12-22T19:00:00Z",
-   "end_date": "2026-12-23"
+   "start": "2026-12-22T19:00:00Z"
   },
   {
    "id": "wkd-r2-vanveen-coates",
@@ -5095,17 +5092,16 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.pdc.tv/tournaments/paddy-power-world-darts-championship",
+    "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
     "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
    ],
-   "source": "https://www.pdc.tv/tournaments/paddy-power-world-darts-championship",
-   "status": "verplaatst",
+   "source": "https://www.espn.co.uk/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+   "status": "gepland",
    "checked_at": "2026-12-20T08:10:27Z",
    "confirmed_by": [
     "ai"
    ],
-   "start": "2026-12-22T19:00:00Z",
-   "end_date": "2026-12-23"
+   "start": "2026-12-22T19:00:00Z"
   },
   {
    "id": "wkd-r2-nijman-hopp",
