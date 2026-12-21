@@ -113,7 +113,9 @@ def merge(existing, candidates):
                 new = {k: v for k, v in new.items() if k not in ("date", "end_date", "time_known", "time_note", "status", "source", "sources")}
                 new["start"] = old["start"]
         moved = (old.get("start") or old.get("date")) != (new.get("start") or new.get("date"))
-        if moved and srcs == {"ai"} and not official(items[0][1]):
+        # Alleen een datum bekend en nu een tijd op diezelfde dag: dat is aanvullen, geen verschuiving (21-12, Nijman/Van Gerwen)
+        fills_time = not old.get("start") and bool(new.get("start")) and old.get("date") == (new.get("start") or "")[:10]
+        if moved and srcs == {"ai"} and not official(items[0][1]) and not fills_time:
             confirmed = False  # een bevestigde tijd verschuift alleen op gezag van een officiële bron
         if moved and not confirmed:
             conflicts.append({"id": eid, "values": [("huidig", old.get("start") or old.get("date"))] +

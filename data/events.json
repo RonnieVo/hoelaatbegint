@@ -4909,16 +4909,19 @@
    "nl": true,
    "sources": [
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/wk-darts-2027-speelschema/"
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/wk-darts-2027-speelschema/",
+    "https://dartsnieuws.com/pdc/live-wk-darts-avondsessie-om-van-te-smullen-met-littler-doets-wattimena-en-greaves-die-allemaal-in-actie-komen"
    ],
    "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
    "status": "gepland",
-   "checked_at": "2026-12-20T07:40:00Z",
+   "checked_at": "2026-12-21T08:15:00Z",
    "confirmed_by": [
     "claude"
    ],
    "take": "Doets lijkt een makkelijke partij te hebben, maar Scutt was goed in de eerste ronde. Een spannende partij om naar uit te kijken, met hopelijk een overwinning voor Doets.",
-   "take_date": "20 december 2026"
+   "take_date": "20 december 2026",
+   "result": "3-1",
+   "winner": "Kevin Doets"
   },
   {
    "id": "wkd-r2-wattimena-evans",
@@ -4938,16 +4941,19 @@
    "nl": true,
    "sources": [
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/wk-darts-2027-speelschema/"
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/wk-darts-2027-speelschema/",
+    "https://dartsnieuws.com/pdc/live-wk-darts-avondsessie-om-van-te-smullen-met-littler-doets-wattimena-en-greaves-die-allemaal-in-actie-komen"
    ],
    "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
    "status": "gepland",
-   "checked_at": "2026-12-20T07:40:00Z",
+   "checked_at": "2026-12-21T08:15:00Z",
    "confirmed_by": [
     "claude"
    ],
    "take": "Wattimena – Evans kan wel eens de snelste partij van de avond worden. Dit zijn twee turbodarters, waarbij een overwinning van Wattimena aannemelijk is.",
-   "take_date": "20 december 2026"
+   "take_date": "20 december 2026",
+   "result": "3-0",
+   "winner": "Jermaine Wattimena"
   },
   {
    "id": "hockey-pl-2026-valencia-h-esp-nl-2",
@@ -5157,16 +5163,16 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/",
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title"
    ],
    "source": "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/",
    "status": "gepland",
-   "checked_at": "2026-12-20T08:20:00Z",
+   "checked_at": "2026-12-21T08:15:00Z",
    "confirmed_by": [
     "claude"
    ],
-   "date": "2026-12-23",
-   "time_known": false
+   "start": "2026-12-23T19:00:00Z"
   },
   {
    "id": "wkd-r2-vangerwen-barry",
@@ -5184,16 +5190,16 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/"
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/",
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title"
    ],
    "source": "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/tweede-ronde-wk-darts-schema-wedstrijden-informatie/",
    "status": "gepland",
-   "checked_at": "2026-12-20T08:20:00Z",
+   "checked_at": "2026-12-21T08:15:00Z",
    "confirmed_by": [
     "claude"
    ],
-   "date": "2026-12-23",
-   "time_known": false
+   "start": "2026-12-23T19:00:00Z"
   },
   {
    "id": "cx-wb-2026-12-26-vrouwen",
