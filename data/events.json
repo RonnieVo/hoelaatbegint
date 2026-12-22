@@ -8407,6 +8407,81 @@
    "status": "gepland",
    "checked_at": "2026-11-25T15:30:00Z",
    "nl": true
+  },
+  {
+   "id": "boksen-paul-doumbe-2026",
+   "title": "Jake Paul – Doumbé",
+   "start": "2026-12-24T22:00:00Z",
+   "round": "Hoofdgevecht (opkomst)",
+   "index": true,
+   "page": "jake-paul-doumbe",
+   "participants": [
+    "Jake Paul",
+    "Cédric Doumbé"
+   ],
+   "sources": [
+    "https://www.kijk.nl/programmas/jake-paul-vs-cedric-doumbe/info",
+    "https://www.vandaaginside.nl/sport/vechtsport/artikelen/zo-kijk-je-op-kerstavond-live-naar-het-gevecht-tussen-jake-paul-en-cedric-d",
+    "https://fightnews.com/mvps-paul-vs-doumbe-prelim-card-streaming-information/203143",
+    "https://www.espn.com/boxing/story/_/id/50828615/jake-paul-cedric-doumbe-boxing"
+   ],
+   "source": "https://www.kijk.nl/programmas/jake-paul-vs-cedric-doumbe/info",
+   "sport": "boksen",
+   "tournament": "boksen",
+   "city": "Dubai",
+   "venue": "Coca-Cola Arena",
+   "broadcaster": "kijk",
+   "tv_detail": "KIJK (livestreamticket € 19,99)",
+   "nl": true,
+   "status": "gepland",
+   "checked_at": "2026-12-22T17:30:00Z",
+   "confirmed_by": [
+    "claude"
+   ],
+   "time_note": "opkomst tussen 23:00 en 23:45 (hangt af van de gevechten ervoor); KIJK-uitzending vanaf 19:45, main card vanaf 20:00",
+   "preview": "Jake Paul (12-2, 7 KO's) bokst voor het eerst sinds zijn knock-outnederlaag tegen Anthony Joshua in december 2025. Cédric Doumbé is oud-kampioen kickboksen bij Glory en vecht ook MMA bij de PFL; dit is pas zijn tweede profpartij als bokser. Het gaat over 8 ronden in het cruisergewicht, zonder titel. Op de main card staan ook Chantelle Cameron – Mikaela Mayer 2 en het boksdebuut van Alistair Overeem tegen Errol Zimmerman.",
+   "preview_sources": [
+    "https://www.sportsvideo.org/2026/12/04/prime-video-dazn-to-distribute-jake-paul-vs-cedric-doumbe-ppv-in-u-s/",
+    "https://www.espn.com/boxing/story/_/id/50828615/jake-paul-cedric-doumbe-boxing",
+    "https://fightnews.com/mvps-paul-vs-doumbe-prelim-card-streaming-information/203143"
+   ]
+  },
+  {
+   "id": "boksen-overeem-zimmerman-2026",
+   "title": "Overeem – Zimmerman",
+   "start": "2026-12-24T20:45:00Z",
+   "round": "Main card",
+   "index": false,
+   "participants": [
+    "Alistair Overeem",
+    "Errol Zimmerman"
+   ],
+   "sources": [
+    "https://www.kijk.nl/programmas/jake-paul-vs-cedric-doumbe/info",
+    "https://www.vandaaginside.nl/sport/vechtsport/artikelen/zo-kijk-je-op-kerstavond-live-naar-het-gevecht-tussen-jake-paul-en-cedric-d",
+    "https://fightnews.com/mvps-paul-vs-doumbe-prelim-card-streaming-information/203143",
+    "https://mmasucka.com/news/alistair-overeem-to-face-kickboxer-who-kod-rico-verhoeven-as-jimi-manuwa-is-out-of-mvp-boxing-match"
+   ],
+   "source": "https://www.kijk.nl/programmas/jake-paul-vs-cedric-doumbe/info",
+   "sport": "boksen",
+   "tournament": "boksen",
+   "city": "Dubai",
+   "venue": "Coca-Cola Arena",
+   "broadcaster": "kijk",
+   "tv_detail": "KIJK (livestreamticket € 19,99)",
+   "nl": true,
+   "status": "gepland",
+   "checked_at": "2026-12-22T17:30:00Z",
+   "confirmed_by": [
+    "claude"
+   ],
+   "time_note": "rond 21:45 (verwacht; op de main card van Jake Paul – Doumbé)",
+   "preview": "Twee Nederlandse kickbokslegendes maken hun profdebuut in het boksen: 6 ronden in het zwaargewicht. Zimmerman verving op 17 december Jimi Manuwa. Hij sloeg Rico Verhoeven in 2012 knock-out bij It's Showtime.",
+   "preview_sources": [
+    "https://mmasucka.com/news/alistair-overeem-to-face-kickboxer-who-kod-rico-verhoeven-as-jimi-manuwa-is-out-of-mvp-boxing-match",
+    "https://boxingnews.com/news/zimmerman-overeem-christmas-eve-dubai",
+    "https://fightnews.com/mvps-paul-vs-doumbe-prelim-card-streaming-information/203143"
+   ]
   }
  ]
 }

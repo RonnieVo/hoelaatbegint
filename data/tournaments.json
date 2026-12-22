@@ -2727,27 +2727,35 @@
   "name": "Boksen",
   "h1": "Boksen op tv: hoe laat begint het?",
   "title": "Boksen op tv: grote gevechten, aanvang en zender",
-  "description": "Grote bokswedstrijden met de verwachte opkomsttijd in Nederlandse tijd en waar je kijkt. Nu: Tyson Fury tegen Anthony Joshua.",
-  "answer": "Het volgende grote boksgevecht is <strong>Tyson Fury – Anthony Joshua</strong> in Cardiff. De opkomst staat gepland rond <strong>02:00 Nederlandse tijd</strong> in de nacht van vrijdag 11 op zaterdag 12 december, live op <strong>Netflix</strong>.",
+  "description": "Grote bokswedstrijden met de verwachte opkomsttijd in Nederlandse tijd en waar je kijkt. Nu: Jake Paul tegen Cédric Doumbé.",
+  "answer": "Het volgende grote boksgevecht is <strong>Jake Paul – Cédric Doumbé</strong> in Dubai op kerstavond, donderdag 24 december. De opkomst wordt verwacht <strong>tussen 23:00 en 23:45 Nederlandse tijd</strong>, live op <strong>KIJK</strong> (livestreamticket € 19,99). Rond 21:45 bokst Alistair Overeem tegen Errol Zimmerman.",
   "facts": [
    [
     "Volgende gevecht",
-    "Fury – Joshua, Principality Stadium Cardiff"
+    "Jake Paul – Doumbé, Coca-Cola Arena Dubai"
    ],
    [
     "Zender",
-    "Netflix (in elk abonnement)"
+    "KIJK (livestreamticket € 19,99)"
+   ],
+   [
+    "Ook op de kaart",
+    "Overeem – Zimmerman, rond 21:45"
    ]
   ],
   "intro": "Bij grote boksavonden begint het hoofdgevecht vaak pas diep in de nacht, omdat de organisatie mikt op Amerikaanse kijkers. Hier staat de verwachte opkomsttijd omgerekend naar Nederlandse tijd.",
   "faq": [
    [
-    "Hoe laat begint Fury tegen Joshua?",
-    "De opkomst van Fury en Joshua is gepland rond 01:00 Britse tijd, dat is 02:00 Nederlandse tijd in de nacht van vrijdag op zaterdag. Het eerste gevecht van de avond begint veel eerder."
+    "Hoe laat begint Jake Paul tegen Doumbé?",
+    "De KIJK-uitzending begint om 19:45, de main card om 20:00. De opkomst van Paul en Doumbé wordt verwacht tussen 23:00 en 23:45 Nederlandse tijd; dat hangt af van hoe lang de gevechten ervoor duren."
    ],
    [
-    "Waar kijk ik Fury tegen Joshua?",
-    "Live op Netflix. Het gevecht zit in elk Netflix-abonnement, zonder extra kosten."
+    "Waar kijk ik Jake Paul tegen Doumbé?",
+    "In Nederland live op KIJK (website, app en smart-tv) met een eenmalig livestreamticket van € 19,99. Je hebt een gratis KIJK-account nodig."
+   ],
+   [
+    "Hoe laat bokst Overeem tegen Zimmerman?",
+    "Naar verwachting rond 21:45 Nederlandse tijd, op de main card van Jake Paul – Doumbé, ook op KIJK."
    ]
   ]
  }

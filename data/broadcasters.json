@@ -131,14 +131,20 @@
     "Glory Kickboxing",
     "grote avonden via pay-per-view",
     "deels"
+   ],
+   [
+    "Jake Paul – Doumbé (boksen)",
+    "24 december 2026, livestreamticket € 19,99",
+    "nee"
    ]
   ],
-  "watch": "De grote Glory-avonden zie je op KIJK met een pay-per-view-ticket per avond. De voorrondes zijn soms gratis op Veronica.",
+  "watch": "De grote Glory-avonden en bokstoernooien zoals Jake Paul – Doumbé zie je op KIJK met een pay-per-view-ticket per avond (website, app of smart-tv). De Glory-voorrondes zijn soms gratis op Veronica.",
   "official": "https://www.kijk.nl",
   "sources": [
-   "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica"
+   "https://www.talpa.com/nieuws/persbericht/artikelen/glory-collision-10-live-op-kijk-en-veronica",
+   "https://www.kijk.nl/programmas/jake-paul-vs-cedric-doumbe/info"
   ],
-  "checked": "2026-12-07"
+  "checked": "2026-12-22"
  },
  "netflix": {
   "name": "Netflix",
