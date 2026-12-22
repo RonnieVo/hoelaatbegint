@@ -5132,7 +5132,9 @@
    "confirmed_by": [
     "ai"
    ],
-   "start": "2026-12-22T19:00:00Z"
+   "start": "2026-12-22T19:00:00Z",
+   "take": "Dit gaat een mooie wedstrijd worden, waarin velen Van Veen als favoriet zullen zien. Coates gooide een sterke eerste partij. Ik denk een nipte overwinning voor Gian.",
+   "take_date": "22 december 2026"
   },
   {
    "id": "wkd-r2-nijman-hopp",
@@ -5159,7 +5161,9 @@
    "confirmed_by": [
     "claude"
    ],
-   "start": "2026-12-23T19:00:00Z"
+   "start": "2026-12-23T19:00:00Z",
+   "take": "Halverwege het jaar was het een makkelijke overwinning voor Nijman, en die verwacht ik nu ook. Hopp is niet in de beste vorm.",
+   "take_date": "22 december 2026"
   },
   {
    "id": "wkd-r2-vangerwen-barry",
@@ -5186,7 +5190,9 @@
    "confirmed_by": [
     "claude"
    ],
-   "start": "2026-12-23T19:00:00Z"
+   "start": "2026-12-23T19:00:00Z",
+   "take": "Dit moet een overwinning worden voor MvG. Die gaan we na de kerst ook weer op Ally Pally zien.",
+   "take_date": "22 december 2026"
   },
   {
    "id": "cx-wb-2026-12-26-vrouwen",
