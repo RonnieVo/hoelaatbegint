@@ -5393,8 +5393,6 @@
    "sport": "darts",
    "tournament": "wk-darts",
    "title": "Kevin Doets – Cor Dekker",
-   "date": "2026-12-27",
-   "end_date": "2026-12-29",
    "round": "Ronde 3",
    "city": "Londen",
    "venue": "Alexandra Palace",
@@ -5406,23 +5404,25 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/speelschema-2027/",
-    "https://voordarters.nl/nieuws/wk-darts-2027-speelschema-nederlanders"
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.dartfreakz.nl/pdc2/drie-dagen-op-rij-oranje-op-het-wk-darts-dit-zijn-de-speeltijden-van-de-zes-nederlanders"
    ],
-   "source": "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/speelschema-2027/",
+   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
    "status": "gepland",
-   "checked_at": "2026-12-23T00:05:27Z",
+   "checked_at": "2026-12-24T09:40:00Z",
    "confirmed_by": [
     "ai"
-   ]
+   ],
+   "start": "2026-12-27T12:30:00Z",
+   "time_note": "Tweede partij van de middagsessie (rond 15:00)",
+   "take": "Een half-Nederlands onderonsje, waarin Kevin Doets hopelijk zijn goede vorm doorzet en de volgende ronde bereikt.",
+   "take_date": "24 december 2026"
   },
   {
    "id": "wkd-r3-vanbarneveld-bunting",
    "sport": "darts",
    "tournament": "wk-darts",
    "title": "Raymond van Barneveld – Stephen Bunting",
-   "date": "2026-12-27",
-   "end_date": "2026-12-29",
    "round": "Ronde 3",
    "city": "Londen",
    "venue": "Alexandra Palace",
@@ -5434,14 +5434,48 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/derde-ronde-wk-darts-2027-programma-schema-tijden-prijzengeld/",
-    "https://www.pdc.tv/wcfaq"
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.dartfreakz.nl/pdc2/drie-dagen-op-rij-oranje-op-het-wk-darts-dit-zijn-de-speeltijden-van-de-zes-nederlanders"
    ],
-   "source": "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/derde-ronde-wk-darts-2027-programma-schema-tijden-prijzengeld/",
+   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
    "status": "gepland",
-   "checked_at": "2026-12-24T00:04:54Z",
+   "checked_at": "2026-12-24T09:40:00Z",
    "confirmed_by": [
     "ai"
+   ],
+   "start": "2026-12-29T12:30:00Z",
+   "time_note": "Derde partij van de middagsessie (rond 16:30)",
+   "take": "Hoe zal het met Barney zijn na een kerst in Disneyland? Bunting is een lastige tegenstander; Van Barneveld moet zijn niveau van vroeger halen om een ronde verder te komen.",
+   "take_date": "24 december 2026"
+  },
+  {
+   "id": "wkd-r3-vangerwen-joyce",
+   "sport": "darts",
+   "tournament": "wk-darts",
+   "title": "Michael van Gerwen – Ryan Joyce",
+   "round": "Ronde 3",
+   "city": "Londen",
+   "venue": "Alexandra Palace",
+   "participants": [
+    "Michael van Gerwen"
+   ],
+   "home": "Michael van Gerwen",
+   "away": "Ryan Joyce",
+   "broadcaster": "viaplay",
+   "nl": true,
+   "sources": [
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.dartfreakz.nl/pdc2/drie-dagen-op-rij-oranje-op-het-wk-darts-dit-zijn-de-speeltijden-van-de-zes-nederlanders"
+   ],
+   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+   "status": "gepland",
+   "checked_at": "2026-12-24T09:40:00Z",
+   "start": "2026-12-29T19:00:00Z",
+   "time_note": "Eerste partij van de avondsessie",
+   "take": "Hoe zal het zijn met het oog van Van Gerwen? Op papier moet hij van Joyce winnen.",
+   "take_date": "24 december 2026",
+   "confirmed_by": [
+    "handmatig"
    ]
   },
   {
@@ -5449,8 +5483,6 @@
    "sport": "darts",
    "tournament": "wk-darts",
    "title": "Gian van Veen – Daryl Gurney",
-   "date": "2026-12-27",
-   "end_date": "2026-12-29",
    "round": "Ronde 3",
    "city": "Londen",
    "venue": "Alexandra Palace",
@@ -5462,23 +5494,25 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/derde-ronde-wk-darts-2027-programma-schema-tijden-prijzengeld/",
-    "https://www.pdc.tv/wcfaq"
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.dartfreakz.nl/pdc2/drie-dagen-op-rij-oranje-op-het-wk-darts-dit-zijn-de-speeltijden-van-de-zes-nederlanders"
    ],
-   "source": "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/derde-ronde-wk-darts-2027-programma-schema-tijden-prijzengeld/",
+   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
    "status": "gepland",
-   "checked_at": "2026-12-24T00:04:54Z",
+   "checked_at": "2026-12-24T09:40:00Z",
    "confirmed_by": [
     "ai"
-   ]
+   ],
+   "start": "2026-12-28T19:00:00Z",
+   "time_note": "Derde partij van de avondsessie (rond 23:00)",
+   "take": "Gian steekt in prima vorm, maar moet op zijn hoede zijn voor Gurney. Geen makkelijke, maar wel een overwinning voor Van Veen.",
+   "take_date": "24 december 2026"
   },
   {
    "id": "wkd-r3-wattimena-gawlas",
    "sport": "darts",
    "tournament": "wk-darts",
    "title": "Jermaine Wattimena – Adam Gawlas",
-   "date": "2026-12-27",
-   "end_date": "2026-12-29",
    "round": "Ronde 3",
    "city": "Londen",
    "venue": "Alexandra Palace",
@@ -5490,23 +5524,25 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/speelschema-2027/",
-    "https://voordarters.nl/nieuws/wk-darts-2027-speelschema-nederlanders"
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.dartfreakz.nl/pdc2/drie-dagen-op-rij-oranje-op-het-wk-darts-dit-zijn-de-speeltijden-van-de-zes-nederlanders"
    ],
-   "source": "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/speelschema-2027/",
+   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
    "status": "gepland",
-   "checked_at": "2026-12-23T00:05:27Z",
+   "checked_at": "2026-12-24T09:40:00Z",
    "confirmed_by": [
     "ai"
-   ]
+   ],
+   "start": "2026-12-27T12:30:00Z",
+   "time_note": "Eerste partij van de middagsessie",
+   "take": "Gawlas heeft twee goede partijen achter de rug, Jermaine ook, dus dit gaat een mooie pot worden. Ik denk dat Wattimena het aan zijn stand verplicht is om dit te winnen.",
+   "take_date": "24 december 2026"
   },
   {
    "id": "wkd-r3-zonneveld-smith",
    "sport": "darts",
    "tournament": "wk-darts",
    "title": "Niels Zonneveld – Ross Smith",
-   "date": "2026-12-27",
-   "end_date": "2026-12-29",
    "round": "Ronde 3",
    "city": "Londen",
    "venue": "Alexandra Palace",
@@ -5518,15 +5554,19 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/derde-ronde-wk-darts-2027-programma-schema-tijden-prijzengeld/",
-    "https://www.pdc.tv/wcfaq"
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.dartfreakz.nl/pdc2/drie-dagen-op-rij-oranje-op-het-wk-darts-dit-zijn-de-speeltijden-van-de-zes-nederlanders"
    ],
-   "source": "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/derde-ronde-wk-darts-2027-programma-schema-tijden-prijzengeld/",
+   "source": "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
    "status": "gepland",
-   "checked_at": "2026-12-24T00:04:54Z",
+   "checked_at": "2026-12-24T09:40:00Z",
    "confirmed_by": [
     "ai"
-   ]
+   ],
+   "start": "2026-12-28T19:00:00Z",
+   "time_note": "Eerste partij van de avondsessie",
+   "take": "Zonneveld had voor de kerst een persoonlijk lastige partij, niet vanwege de uitslag maar vanwege een privékwestie. Hopelijk is hij helemaal klaar voor deze wedstrijd.",
+   "take_date": "24 december 2026"
   },
   {
    "id": "nk-allround-sprint",
