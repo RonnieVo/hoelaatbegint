@@ -236,6 +236,25 @@ DURATION = {"clubs": 115, "voetbal": 115, "leeuwinnen": 115, "handbal": 95, "hoc
             "darts": 180, "schaatsen": 150, "veldrijden": 75, "glory": 180, "ufc": 240, "boksen": 240}
 
 
+PERSON_SPORTS = {"darts", "boksen", "glory", "ufc", "tennis"}
+TUSSEN = {"van", "de", "der", "den", "te", "ter", "ten", "het", "'t", "in"}
+
+
+def short_title(t, sport, maxlen=26):
+    """Lange persoonsduels in de tijdlijn passen niet (26-12: 'Michael van Gerwen – Keane B…'):
+    dan alleen achternamen, met tussenvoegsel ('Van Gerwen – Barry'). Clubnamen blijven heel."""
+    if len(t) <= maxlen or sport not in PERSON_SPORTS or " – " not in t:
+        return t
+    def last(n):
+        w = n.split()
+        i = len(w) - 1
+        while i > 1 and w[i - 1].lower() in TUSSEN:
+            i -= 1
+        r = " ".join(w[i:]) if len(w) > 1 else n
+        return r[0].upper() + r[1:]
+    return " – ".join(last(x.strip()) for x in t.split(" – "))
+
+
 def html_timeline(day, rows):
     """Ontwerp T (gekozen door Ronald 2-12, idee 2): avond-tijdlijn. Per wedstrijd een rij met naam + zender en een oranje
     blok op een uurbalk; een wit bolletje schuift over de dag. Geen countdown, alleen vaste tijden."""
@@ -245,7 +264,9 @@ def html_timeline(day, rows):
     keep = choose(pairs)
     d = [{"dt": dt, "em": em, "t": t, "z": z, "end": dt + timedelta(minutes=DURATION.get(e["sport"], 120)),
           # darts: tijd = begin van de sessie, de partij kan later beginnen (Ronald 12-12 en 16-12)
-          "v": "<small>vanaf</small> " if e["sport"] == "darts" else "", "min": 240 if e["sport"] == "darts" else 120}
+          "v": "<small>vanaf</small> " if e["sport"] == "darts" else "",
+          # min. breedte zodat 'HH:MM' heel in het blok past (22-12: korte veldrit op een lange dag gaf '09:0')
+          "min": 240 if e["sport"] == "darts" else 160, "sp": e["sport"]}
          for (dt, em, t, z), e in ((rows[i], pairs[i][1]) for i in keep)]
     s = min(r["dt"] for r in d).replace(minute=0, second=0)
     e = max(r["end"] for r in d)
@@ -261,7 +282,7 @@ def html_timeline(day, rows):
         h += timedelta(hours=step)
     lane_h = 250 if len(d) <= 3 else (190 if len(d) == 4 else 160)
     lanes = "".join(
-        f"<div class=lane style='top:{110 + i * lane_h}px'><div class=lbl><i class=em>{r['em']}</i><span>{escape(r['t'])}</span>"
+        f"<div class=lane style='top:{110 + i * lane_h}px'><div class=lbl><i class=em>{r['em']}</i><span{" class=lng" if len(short_title(r['t'], r['sp'])) > 26 else ""}>{escape(short_title(r['t'], r['sp']))}</span>"
         f"<small>{escape(r['z'].split(' /')[0])}</small></div>"
         f"<div class=blk data-w='{max(r['min'], x(r['end']) - x(r['dt'])):.0f}' style='left:{min(x(r['dt']), W - r['min']):.0f}px'><b>{r['v']}{r['dt']:%H:%M}</b></div></div>"
         for i, r in enumerate(d))
@@ -288,7 +309,7 @@ h1{{font:800 120px/.95 B;text-transform:uppercase;margin-top:14px}} .date{{font:
 .lane{{position:absolute;left:0;right:0}}
 .lbl{{display:flex;align-items:center;gap:14px;white-space:nowrap;margin-bottom:12px}}
 .lbl .em{{font:normal 40px/1 E;color:#FF6A13;font-style:normal}}
-.lbl span{{font:700 38px I;overflow:hidden;text-overflow:ellipsis;max-width:620px}}
+.lbl span{{font:700 38px I;overflow:hidden;text-overflow:ellipsis;max-width:700px}} .lbl span.lng{{font-size:33px}}
 .lbl small{{font:600 30px I;color:#C9D1DD;margin-left:auto}}
 .blk{{position:absolute;top:66px;height:72px;background:#FF6A13;color:#0F1A2B;border-radius:18px;padding:0 18px;display:flex;align-items:center;overflow:hidden;width:0}}
 .blk b{{font:800 50px B;white-space:nowrap}} .blk small{{font:700 36px B}}
