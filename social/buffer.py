@@ -31,7 +31,9 @@ BASE = "https://hoelaatbegint.pages.dev/social/posts/"
 KEY = os.environ.get("BUFFER_API_KEY", "")
 # Bekende kanalen (vangnet als de kanalenvraag een 429 geeft; 16-12 liep Buffer daar vast op)
 KNOWN_CHANNELS = [{"id": "6b10043e8541f09ecb1b2eef", "name": "hoelaatbegint", "service": "tiktok"}]
-VIDEO_SERVICES = {"tiktok"}  # later uitbreiden met "youtube", "facebook" zodra die in Buffer gekoppeld en getest zijn
+# 26-12-2026 (Ronald): TikTok UIT. Na 3 weken 0 weergaven op alle video's, 1 volger; Buffer-sleutel verloopt 1-1-2027
+# en wordt niet vernieuwd. Weer aanzetten = {"tiktok"} + nieuwe BUFFER_API_KEY (Buffer > API Settings).
+VIDEO_SERVICES = set()
 
 
 def gql(query, variables=None):
@@ -153,7 +155,7 @@ def run():
     # gratis maandtegoed van 3.000 op). Nieuw kanaal: `python social/buffer.py channels` en hier toevoegen.
     chs = [c for c in KNOWN_CHANNELS if c["service"] in VIDEO_SERVICES]
     if not chs:
-        print("Buffer: geen TikTok-kanaal gekoppeld")
+        print("Buffer: TikTok staat uit (VIDEO_SERVICES leeg), overgeslagen")
         return
     fails = []
     for mp4, txt, when in todo:
