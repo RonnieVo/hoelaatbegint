@@ -6599,35 +6599,13 @@
    "confirmed_by": [
     "football-data"
    ],
-   "matchday": 7
-  },
-  {
-   "id": "voetbal-2027-01-20-psv-viking-fk",
-   "sport": "clubs",
-   "tournament": "clubs",
-   "title": "PSV – Viking FK",
-   "round": "Competitiefase, speelronde 7",
-   "city": "Stavanger",
+   "matchday": 7,
    "venue": "Viking Stadion",
-   "participants": [
-    "PSV"
-   ],
-   "home": "Viking FK",
-   "away": "PSV",
-   "broadcaster": "ziggo",
-   "nl": true,
+   "city": "Stavanger",
    "sources": [
-    "https://www.vi.nl/nieuws/op-deze-datum-wordt-het-europees-voetbal-hervat-in-2027",
-    "https://voetbalticketshop.nl/programma/champions-league/",
-    "https://voetbalwedden.eu/champions-league/programma/"
-   ],
-   "source": "https://www.vi.nl/nieuws/op-deze-datum-wordt-het-europees-voetbal-hervat-in-2027",
-   "status": "gepland",
-   "checked_at": "2026-12-28T06:07:03Z",
-   "confirmed_by": [
-    "ai"
-   ],
-   "start": "2027-01-20T20:00:00Z"
+    "https://www.football-data.org",
+    "https://www.vi.nl/nieuws/op-deze-datum-wordt-het-europees-voetbal-hervat-in-2027"
+   ]
   },
   {
    "id": "voetbal-2027-01-21-nec-benfica",
@@ -7278,13 +7256,11 @@
    "broadcaster": "espn",
    "status": "gepland",
    "source": "https://www.football-data.org",
-   "time_note": "Aanvangstijd volgt",
    "checked_at": "2026-12-28T06:19:54Z",
    "confirmed_by": [
     "football-data"
    ],
-   "start": "2027-02-05T17:45:00Z",
-   "time_known": false
+   "start": "2027-02-05T17:45:00Z"
   },
   {
    "id": "fd-558810",
@@ -7503,7 +7479,6 @@
    "status": "gepland",
    "page": "feyenoord-nec-2027-02-13",
    "source": "https://www.football-data.org",
-   "time_note": "Aanvangstijd volgt",
    "checked_at": "2026-12-28T06:19:54Z",
    "confirmed_by": [
     "football-data"
@@ -7527,7 +7502,6 @@
    "status": "gepland",
    "page": "psv-fc-twente-2027-02-13",
    "source": "https://www.football-data.org",
-   "time_note": "Aanvangstijd volgt",
    "checked_at": "2026-12-28T06:19:54Z",
    "confirmed_by": [
     "football-data"
@@ -7551,7 +7525,6 @@
    "status": "gepland",
    "page": "excelsior-ajax-2027-02-14",
    "source": "https://www.football-data.org",
-   "time_note": "Aanvangstijd volgt",
    "checked_at": "2026-12-28T06:19:54Z",
    "confirmed_by": [
     "football-data"
@@ -7575,7 +7548,6 @@
    "status": "gepland",
    "page": "psv-cambuur-2027-02-20",
    "source": "https://www.football-data.org",
-   "time_note": "Aanvangstijd volgt",
    "checked_at": "2026-12-28T06:19:54Z",
    "confirmed_by": [
     "football-data"
@@ -7599,7 +7571,6 @@
    "status": "gepland",
    "page": "feyenoord-telstar-2027-02-20",
    "source": "https://www.football-data.org",
-   "time_note": "Aanvangstijd volgt",
    "checked_at": "2026-12-28T06:19:54Z",
    "confirmed_by": [
     "football-data"
@@ -7623,7 +7594,6 @@
    "status": "gepland",
    "page": "ajax-go-ahead-eagles-2027-02-21",
    "source": "https://www.football-data.org",
-   "time_note": "Aanvangstijd volgt",
    "checked_at": "2026-12-28T06:19:54Z",
    "confirmed_by": [
     "football-data"

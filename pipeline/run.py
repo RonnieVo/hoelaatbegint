@@ -53,6 +53,16 @@ def now_iso():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+GAMBLING_HOST = re.compile(r"wedden|gokken|casino|(^|\.)bet|bet365|unibet|toto\.nl|odds|bookmaker|kalshi|polymarket", re.I)
+
+
+def gambling(u):
+    """Goksite als bron? (alleen op de domeinnaam, niet op het pad)"""
+    from urllib.parse import urlparse
+    return bool(u) and bool(GAMBLING_HOST.search(urlparse(u).netloc or u))
+
+
+
 NL_CLUBS = ("ajax", "feyenoord", "psv", "az", "twente", "nec", "utrecht", "go-ahead", "heerenveen", "sparta")
 
 
@@ -163,6 +173,19 @@ def main():
                 e["tv_detail"] = schoon
             else:
                 e.pop("tv_detail")
+            changes.append(("bijgewerkt", e["id"]))
+        # Tijd is vastgesteld, maar de oude notitie 'Aanvangstijd volgt' bleef staan (28-12, PSV – FC Twente: '20:00 · Aanvangstijd volgt')
+        if e.get("start") and e.get("time_note") == "Aanvangstijd volgt" and str(e.get("id", "")).startswith("fd-"):
+            e.pop("time_note")
+            e.pop("time_known", None)
+            changes.append(("bijgewerkt", e["id"]))
+        # Nooit een goksite als bron (CLAUDE.md, Ksa); de AI gaf 28-12 voetbalwedden.eu mee bij PSV – Viking
+        for k in ("sources", "result_sources", "preview_sources"):
+            if e.get(k) and any(gambling(u if isinstance(u, str) else u[-1]) for u in e[k]):
+                e[k] = [u for u in e[k] if not gambling(u if isinstance(u, str) else u[-1])]
+                changes.append(("bijgewerkt", e["id"]))
+        if e.get("source") and gambling(e["source"]):
+            e["source"] = (e.get("sources") or [None])[0]
             changes.append(("bijgewerkt", e["id"]))
     events.sort(key=lambda e: (e.get("start") or e.get("date") or "", e["id"]))
     data["events"] = events

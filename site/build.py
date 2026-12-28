@@ -1156,6 +1156,8 @@ def main():
         "/wedstrijd/glory-collision-10/ /wedstrijd/glory-collision-10-kromah-plazibat-2026-12-12/ 301",
         # tegenstander stond als "nummer 2 poule E" tot 15-12 (Polen); oude URL was al live
         "/wedstrijd/nederland-nummer-2-poule-e-vrouwen-2026-12-15/ /wedstrijd/nederland-polen-vrouwen-2026-12-15/ 301",
+        # dubbele AI-versie met omgedraaide thuisploeg (28-12); het echte duel staat op viking-psv
+        "/wedstrijd/psv-viking-fk-2027-01-20/ /wedstrijd/viking-psv-2027-01-20/ 301",
     ]
     for e in events:
         if e.get("page") and not e.get("start") and e.get("tournament") in tournaments:
