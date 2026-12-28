@@ -5228,7 +5228,7 @@
    "broadcaster": "kijk",
    "tv_detail": "KIJK (livestreamticket € 19,99)",
    "nl": true,
-   "status": "gepland",
+   "status": "afgelopen",
    "checked_at": "2026-12-22T17:30:00Z",
    "confirmed_by": [
     "claude"
@@ -5241,7 +5241,13 @@
     "https://fightnews.com/mvps-paul-vs-doumbe-prelim-card-streaming-information/203143"
    ],
    "take": "Overeem – Zimmerman is een partij waarin beiden hun profdebuut in het boksen maken. Ik denk dat Overeem te sterk is, gezien de korte voorbereiding van Zimmerman.",
-   "take_date": "22 december 2026"
+   "take_date": "22 december 2026",
+   "result": "Overeem wint door technische knock-out in ronde 5",
+   "winner": "Alistair Overeem",
+   "result_sources": [
+    "https://www.boxingscene.com/events/jake-paul-vs-cedric-doumbe",
+    "https://bleacherreport.com/articles/25543799-alistair-overeem-kos-zimmerman-brutal-punch-win-boxing-debut-jake-paul-cedric-doumbe-card"
+   ]
   },
   {
    "id": "boksen-paul-doumbe-2026",
@@ -5268,7 +5274,7 @@
    "broadcaster": "kijk",
    "tv_detail": "KIJK (livestreamticket € 19,99)",
    "nl": true,
-   "status": "gepland",
+   "status": "afgelopen",
    "checked_at": "2026-12-22T17:30:00Z",
    "confirmed_by": [
     "claude"
@@ -5281,7 +5287,13 @@
     "https://fightnews.com/mvps-paul-vs-doumbe-prelim-card-streaming-information/203143"
    ],
    "take": "Jake Paul is de favoriet tegen Doumbé. Ik verwacht op kerstavond een overwinning van Jake Paul in Dubai.",
-   "take_date": "22 december 2026"
+   "take_date": "22 december 2026",
+   "result": "Doumbé wint door knock-out in ronde 6",
+   "winner": "Cédric Doumbé",
+   "result_sources": [
+    "https://www.boxingscene.com/events/jake-paul-vs-cedric-doumbe",
+    "https://www.boxingscene.com/articles/cedric-doumbe-finishes-jake-paul-with-one-punch-knockout"
+   ]
   },
   {
    "id": "cx-wb-2026-12-26-vrouwen",

@@ -2727,36 +2727,37 @@
   "name": "Boksen",
   "h1": "Boksen op tv: hoe laat begint het?",
   "title": "Boksen op tv: grote gevechten, aanvang en zender",
-  "description": "Grote bokswedstrijden met de verwachte opkomsttijd in Nederlandse tijd en waar je kijkt. Nu: Jake Paul tegen Cédric Doumbé.",
-  "answer": "Het volgende grote boksgevecht is <strong>Jake Paul – Cédric Doumbé</strong> in Dubai op kerstavond, donderdag 24 december. De opkomst wordt verwacht <strong>tussen 23:00 en 23:45 Nederlandse tijd</strong>, live op <strong>KIJK</strong> (livestreamticket € 19,99). Rond 21:45 bokst Alistair Overeem tegen Errol Zimmerman.",
+  "description": "Grote bokswedstrijden met de verwachte opkomsttijd in Nederlandse tijd en waar je kijkt. Laatst: Doumbé won van Jake Paul.",
+  "answer": "Er staat nog geen nieuw groot boksgevecht gepland. Het laatste was <strong>Jake Paul – Cédric Doumbé</strong> op kerstavond in Dubai: <strong>Doumbé won door knock-out in ronde 6</strong>. Op dezelfde avond won <strong>Alistair Overeem</strong> van Errol Zimmerman in ronde 5. Zodra het volgende grote gevecht bekend is, staat hier de opkomsttijd in Nederlandse tijd en de zender.",
   "facts": [
    [
-    "Volgende gevecht",
-    "Jake Paul – Doumbé, Coca-Cola Arena Dubai"
+    "Laatste gevecht",
+    "Jake Paul – Doumbé (24 december, Dubai): Doumbé wint door knock-out in ronde 6"
    ],
    [
-    "Zender",
-    "KIJK (livestreamticket € 19,99)"
+    "Ook op die kaart",
+    "Overeem – Zimmerman: Overeem wint in ronde 5"
    ],
    [
-    "Ook op de kaart",
-    "Overeem – Zimmerman, rond 21:45"
+    "Daarvoor",
+    "Fury – Joshua (12 december, Cardiff): Joshua wint op punten"
    ]
   ],
   "intro": "Bij grote boksavonden begint het hoofdgevecht vaak pas diep in de nacht, omdat de organisatie mikt op Amerikaanse kijkers. Hier staat de verwachte opkomsttijd omgerekend naar Nederlandse tijd.",
   "faq": [
    [
-    "Hoe laat begint Jake Paul tegen Doumbé?",
-    "De KIJK-uitzending begint om 19:45, de main card om 20:00. De opkomst van Paul en Doumbé wordt verwacht tussen 23:00 en 23:45 Nederlandse tijd; dat hangt af van hoe lang de gevechten ervoor duren."
+    "Wie won Jake Paul tegen Doumbé?",
+    "Cédric Doumbé won op kerstavond 24 december in Dubai door knock-out in de zesde ronde."
    ],
    [
-    "Waar kijk ik Jake Paul tegen Doumbé?",
-    "In Nederland live op KIJK (website, app en smart-tv) met een eenmalig livestreamticket van € 19,99. Je hebt een gratis KIJK-account nodig."
+    "Wie won Overeem tegen Zimmerman?",
+    "Alistair Overeem won zijn boksdebuut tegen Errol Zimmerman; het gevecht werd in de vijfde ronde gestopt."
    ],
    [
-    "Hoe laat bokst Overeem tegen Zimmerman?",
-    "Naar verwachting rond 21:45 Nederlandse tijd, op de main card van Jake Paul – Doumbé, ook op KIJK."
+    "Wie won Fury tegen Joshua?",
+    "Anthony Joshua won op 12 december in Cardiff op punten (meerderheidsbeslissing: 116-112, 116-112, 114-114)."
    ]
-  ]
+  ],
+  "checked": "2026-12-28"
  }
 }
