@@ -5747,9 +5747,7 @@
    "tournament": "wk-darts",
    "title": "Jermaine Wattimena – Luke Humphries",
    "round": "Ronde 4",
-   "date": "2026-12-30",
-   "time_known": false,
-   "time_note": "Starttijd nog niet bevestigd; ronde 4 wordt gespeeld op 29 en 30 december",
+   "time_note": "Tweede partij van de avondsessie (vanaf 20:00), na Smith – Bunting; rond 21:45, kan schuiven",
    "city": "Londen",
    "venue": "Alexandra Palace",
    "participants": [
@@ -5761,15 +5759,16 @@
    "broadcaster": "viaplay",
    "nl": true,
    "sources": [
-    "https://www.pdc.tv/wcfaq",
-    "https://dartsnieuws.com/pdc/wk-darts-2027-uitslagen-speelschema-format-loting-en-programma-per-dag"
+    "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/hoe-laat-jermaine-wattimena-vanavond-tegen-luke-humphries/",
+    "https://www.squawka.com/nl/nieuws/darts/wk-darts-2027-speelschema-van-vandaag-woensdag-30-december-programma-tijden-en-waar-en-hoe-te-zien/"
    ],
-   "source": "https://www.pdc.tv/wcfaq",
+   "source": "https://www.live-darts.com/nl/pdc-nieuws/wk-darts/hoe-laat-jermaine-wattimena-vanavond-tegen-luke-humphries/",
    "status": "gepland",
    "checked_at": "2026-12-30T00:05:04Z",
    "confirmed_by": [
     "ai"
-   ]
+   ],
+   "start": "2026-12-30T19:00:00Z"
   },
   {
    "id": "wkd-kf",
