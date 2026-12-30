@@ -91,10 +91,19 @@ def print_kijk_gezocht(now):
     nl_darts = list(tours.get("wk-darts", {}).get("draw", {})) + ["WK darts"]
     out = []
     for e in ev:
-        if not e.get("start") or not e.get("nl", True) or e.get("take") or e.get("sport") in NO_KIJK:
+        if not (e.get("start") or e.get("date")) or not e.get("nl", True) or e.get("take") or e.get("sport") in NO_KIJK:
             continue
-        dt = datetime.fromisoformat(e["start"].replace("Z", "+00:00")).astimezone(NL)
-        if dt < now + timedelta(hours=4) or (dt.date() - now.date()).days > 1:
+        if e.get("start"):
+            dt = datetime.fromisoformat(e["start"].replace("Z", "+00:00")).astimezone(NL)
+            if dt < now + timedelta(hours=4):
+                continue
+        else:  # alleen datum bekend (bv. WK-darts-partij zonder sessietijd): tijd volgt
+            if not e.get("participants"):
+                continue
+            dt = datetime.fromisoformat(e["date"] + "T23:59:00").replace(tzinfo=NL)
+            if dt.date() < now.date():
+                continue
+        if (dt.date() - now.date()).days > 1:
             continue
         w = max([v for k, v in BIG.items() if k in e["title"]] or [0]) + (2 if e.get("sport") in ("voetbal", "leeuwinnen") else 0) \
             + (1 if e.get("tournament") == "wk-darts" and any(n in e["title"] for n in nl_darts) else 0)
@@ -110,7 +119,8 @@ def print_kijk_gezocht(now):
         feit = " ".join(re.split(r"(?<=[.!?])\s+", e.get("preview") or "")[:2]).strip()
         if feit and not any(w in feit for w in e["title"].replace(" – ", " ").split() if len(w) > 3):
             feit = ""
-        print(f"- {e['title']} ({dag} {dt:%H:%M}) | id={e['id']} | {feit or 'geen voorbeschouwing'}")
+        tijd = f"{dt:%H:%M}" if e.get("start") else "tijd volgt"
+        print(f"- {e['title']} ({dag} {tijd}) | id={e['id']} | {feit or 'geen voorbeschouwing'}")
 
 
 def main():
