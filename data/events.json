@@ -5782,11 +5782,11 @@
    "tournament": "wk-darts",
    "title": "WK darts: kwartfinales",
    "round": "Kwartfinale",
-   "time_note": "Middagsessie 13:30 (Soutar – Joyce, Anderson – Smith) en avondsessie 20:00 (Humphries – Gilding, Littler – Cross), Nederlandse tijd. Geen Nederlanders meer in de kwartfinales",
+   "time_note": "Uitslagen: Soutar – Joyce 1-5, Anderson – Smith 2-5, Humphries – Gilding 5-1, Littler – Cross 5-3. Geen Nederlanders in de kwartfinales",
    "format": "Best of 9 sets",
    "broadcaster": "viaplay",
    "source": "https://www.pdc.tv/wcfaq",
-   "status": "gepland",
+   "status": "afgelopen",
    "checked_at": "2027-01-01T00:04:41Z",
    "nl": true,
    "city": "Londen",
@@ -5804,30 +5804,41 @@
      "a": "Alan Soutar",
      "b": "Ryan Joyce",
      "start": "2027-01-01T12:30:00Z",
-     "note": "Middagsessie · partij 1"
+     "note": "Middagsessie · partij 1",
+     "result": "1-5",
+     "winner": "Ryan Joyce"
     },
     {
      "a": "Gary Anderson",
      "b": "Ross Smith",
      "start": "2027-01-01T12:30:00Z",
-     "note": "Middagsessie · na partij 1"
+     "note": "Middagsessie · na partij 1",
+     "result": "2-5",
+     "winner": "Ross Smith"
     },
     {
      "a": "Luke Humphries",
      "b": "Andrew Gilding",
      "start": "2027-01-01T19:00:00Z",
-     "note": "Avondsessie · partij 1"
+     "note": "Avondsessie · partij 1",
+     "result": "5-1",
+     "winner": "Luke Humphries"
     },
     {
      "a": "Luke Littler",
      "b": "Rob Cross",
      "start": "2027-01-01T19:00:00Z",
-     "note": "Avondsessie · na partij 1"
+     "note": "Avondsessie · na partij 1",
+     "result": "5-3",
+     "winner": "Luke Littler"
     }
    ],
    "bouts_sources": [
     "https://www.goal.com/en-us/tickets-travel/competition/world-darts-championship-tickets/A~blt6d6d933598b262f0",
     "https://worldinsport.com/world-darts-championship-results-quarter-final-draw/"
+   ],
+   "result_sources": [
+    "https://dartsplanet.tv/2027-pdc-world-darts-championship-quarter-finals-live/"
    ]
   },
   {
@@ -5843,7 +5854,7 @@
    "broadcaster": "viaplay",
    "source": "https://www.pdc.tv/wcfaq",
    "status": "gepland",
-   "checked_at": "2026-12-06T06:18:13Z",
+   "checked_at": "2027-01-01T23:40:00Z",
    "nl": true,
    "sources": [
     "https://www.pdc.tv/wcfaq",
@@ -5851,7 +5862,26 @@
    ],
    "confirmed_by": [
     "ai"
-   ]
+   ],
+   "bouts": [
+    {
+     "a": "Ross Smith",
+     "b": "Ryan Joyce",
+     "start": "2027-01-02T19:30:00Z",
+     "note": "Avondsessie · volgorde volgt"
+    },
+    {
+     "a": "Luke Littler",
+     "b": "Luke Humphries",
+     "start": "2027-01-02T19:30:00Z",
+     "note": "Avondsessie · volgorde volgt"
+    }
+   ],
+   "bouts_sources": [
+    "https://dartsplanet.tv/2027-pdc-world-darts-championship-quarter-finals-live/",
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title"
+   ],
+   "time_note": "Avondsessie vanaf 20:30 Nederlandse tijd: Ross Smith – Ryan Joyce en Luke Littler – Luke Humphries (herhaling van de WK-finale van 2024). Welke halve finale eerst is, maakt de PDC nog bekend; de tweede begint na afloop van de eerste"
   },
   {
    "id": "cx-wb-2027-01-03-vrouwen",
