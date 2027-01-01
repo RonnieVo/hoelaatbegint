@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T00:04:41Z",
+ "generated_at": "2027-01-01T06:05:29Z",
  "events": [
   {
    "sport": "f1",
@@ -842,13 +842,13 @@
    "broadcaster": "nos",
    "nl": true,
    "sources": [
-    "https://www.teamnl.org/toernooien/wereldbeker-schaatsen-seizoen-20262027",
-    "https://www.schaatsen.nl/schaatsfan/evenementen/",
-    "https://www.schaatsenoptv.com/kalender"
+    "https://nl.wikipedia.org/wiki/Wereldbeker_schaatsen_2026/2027_%E2%80%93_Wereldbeker_1",
+    "https://www.nlziet.nl/nl/world-cup-schaatsen/",
+    "https://www.ziggo.nl/entertainment/sport/schaatsen/wereldbeker-schaatsen"
    ],
-   "source": "https://www.teamnl.org/toernooien/wereldbeker-schaatsen-seizoen-20262027",
+   "source": "https://nl.wikipedia.org/wiki/Wereldbeker_schaatsen_2026/2027_%E2%80%93_Wereldbeker_1",
    "status": "gepland",
-   "checked_at": "2026-12-29T06:05:30Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -866,13 +866,13 @@
    "broadcaster": "nos",
    "nl": true,
    "sources": [
-    "https://www.teamnl.org/toernooien/wereldbeker-schaatsen-seizoen-20262027",
-    "https://www.schaatsen.nl/schaatsfan/evenementen/",
-    "https://www.schaatsenoptv.com/kalender"
+    "https://nl.wikipedia.org/wiki/Wereldbeker_schaatsen_2026/2027",
+    "https://www.nlziet.nl/nl/world-cup-schaatsen/",
+    "https://www.ziggo.nl/entertainment/sport/schaatsen/wereldbeker-schaatsen"
    ],
-   "source": "https://www.teamnl.org/toernooien/wereldbeker-schaatsen-seizoen-20262027",
+   "source": "https://nl.wikipedia.org/wiki/Wereldbeker_schaatsen_2026/2027",
    "status": "gepland",
-   "checked_at": "2026-12-29T06:05:30Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -1970,12 +1970,13 @@
    "broadcaster": "nos",
    "nl": true,
    "sources": [
-    "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/",
-    "https://www.isu.org/news/save-the-dates-isu-unveils-202627-season-calendar"
+    "https://www.teamnl.org/toernooien/wereldbeker-schaatsen-seizoen-20262027",
+    "https://www.nlziet.nl/nl/world-cup-schaatsen/",
+    "https://www.ziggo.nl/entertainment/sport/schaatsen/wereldbeker-schaatsen"
    ],
-   "source": "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/",
+   "source": "https://www.teamnl.org/toernooien/wereldbeker-schaatsen-seizoen-20262027",
    "status": "gepland",
-   "checked_at": "2026-12-30T06:05:34Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -2753,7 +2754,7 @@
    "end_date": "2026-12-13",
    "round": "Wereldbeker 4",
    "city": "Stavanger",
-   "venue": "Vår Energi Arena Sørmarka",
+   "venue": "Sørmarka Arena",
    "broadcaster": "nos",
    "nl": true,
    "sources": [
@@ -2763,7 +2764,7 @@
    ],
    "source": "https://nos.nl/livestream/2630066-schaatsen-wereldbeker-stavanger",
    "status": "verplaatst",
-   "checked_at": "2026-12-29T06:05:30Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ],
@@ -5385,7 +5386,7 @@
    "city": "Heerenveen",
    "source": "https://schaatsgekkies.nl/2026/12/26/loting-startlijsten-schaatsen-nk-allround-en-nk-sprint-zondag-27-december-2026/",
    "status": "gepland",
-   "checked_at": "2026-12-29T06:05:30Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "nl": true,
    "venue": "Thialf",
    "broadcaster": "nos",
@@ -5871,7 +5872,7 @@
    ],
    "source": "https://www.uci.org/competition-hub/2026-2027-uci-cyclo-cross-world-cup/3APtSBMZiex8HEiKpNr8rg",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -5886,7 +5887,7 @@
    "time_note": "Starttijden volgen in de week van de wedstrijd",
    "source": "https://www.uci.org/competition-hub/2026-2027-uci-cyclo-cross-world-cup/3APtSBMZiex8HEiKpNr8rg",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "nl": true,
    "broadcaster": "nos",
    "sources": [
@@ -5898,7 +5899,10 @@
     "ai"
    ],
    "start": "2027-01-03T14:10:00Z",
-   "date": "2027-01-03"
+   "date": "2027-01-03",
+   "participants": [
+    "Mathieu van der Poel"
+   ]
   },
   {
    "id": "wkd-finale",
@@ -5934,7 +5938,7 @@
    "city": "Heerenveen",
    "source": "https://www.schaatsen.nl/kalender/isu-ek-allround-sprint-2027/",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "nl": true,
    "start": "2027-01-08T17:55:00Z",
    "broadcaster": "nos",
@@ -5962,7 +5966,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-08T19:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -5987,7 +5991,7 @@
    ],
    "source": "https://www.schaatsen.nl/kalender/isu-ek-allround-sprint-2027/",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -6006,7 +6010,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T15:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6026,7 +6030,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T17:45:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6049,7 +6053,7 @@
    "page": "willem-ii-ajax-2027-01-09",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T19:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6069,7 +6073,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-09T20:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6089,7 +6093,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T11:15:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6114,7 +6118,7 @@
    ],
    "source": "https://www.schaatsen.nl/kalender/isu-ek-allround-sprint-2027/",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -6137,7 +6141,7 @@
    "page": "feyenoord-psv-2027-01-10",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T13:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6157,7 +6161,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T13:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6177,7 +6181,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-10T15:45:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6204,7 +6208,7 @@
    "source": "https://www.eurojackpotknvbbeker.nl/nieuws/eurojackpot-knvb-beker/programma-achtste-finale-eurojackpot-knvb-beker-20262027-bekendgemaakt",
    "clubs": [],
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ],
@@ -6231,7 +6235,7 @@
    "source": "https://www.eurojackpotknvbbeker.nl/nieuws/eurojackpot-knvb-beker/programma-achtste-finale-eurojackpot-knvb-beker-20262027-bekendgemaakt",
    "clubs": [],
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ],
@@ -6260,7 +6264,7 @@
    "source": "https://www.eurojackpotknvbbeker.nl/nieuws/eurojackpot-knvb-beker/programma-achtste-finale-eurojackpot-knvb-beker-20262027-bekendgemaakt",
    "clubs": [],
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ],
@@ -6308,7 +6312,7 @@
     "feyenoord"
    ],
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ],
@@ -6335,7 +6339,7 @@
    "source": "https://www.eurojackpotknvbbeker.nl/nieuws/eurojackpot-knvb-beker/programma-achtste-finale-eurojackpot-knvb-beker-20262027-bekendgemaakt",
    "clubs": [],
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ],
@@ -6362,7 +6366,7 @@
    "source": "https://www.eurojackpotknvbbeker.nl/nieuws/eurojackpot-knvb-beker/programma-achtste-finale-eurojackpot-knvb-beker-20262027-bekendgemaakt",
    "clubs": [],
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ],
@@ -6391,7 +6395,7 @@
     "psv"
    ],
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ],
@@ -6418,7 +6422,7 @@
    "source": "https://www.eurojackpotknvbbeker.nl/nieuws/eurojackpot-knvb-beker/programma-achtste-finale-eurojackpot-knvb-beker-20262027-bekendgemaakt",
    "clubs": [],
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ],
@@ -6439,7 +6443,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T15:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -6485,7 +6489,7 @@
    "page": "excelsior-feyenoord-2027-01-16",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T17:45:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6506,7 +6510,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T19:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6527,7 +6531,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T19:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -6549,7 +6553,7 @@
    "page": "fortuna-sittard-psv-2027-01-16",
    "source": "https://www.football-data.org",
    "start": "2027-01-16T20:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6567,7 +6571,7 @@
    "time_note": "Starttijden volgen in de week van de wedstrijd",
    "source": "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "nl": true,
    "broadcaster": "nos",
    "sources": [
@@ -6595,7 +6599,7 @@
    ],
    "source": "https://www.ucicyclocrossworldcup.com/en/news/discover-the-calendar-of-the-2026-2027-uci-cyclo-cross-world-cup",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -6641,7 +6645,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T11:15:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -6661,7 +6665,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T13:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -6683,7 +6687,7 @@
    "page": "ajax-fc-groningen-2027-01-17",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T13:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6704,7 +6708,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-17T15:45:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -6726,7 +6730,7 @@
    "page": "galatasaray-feyenoord-2027-01-19",
    "source": "https://www.football-data.org",
    "start": "2027-01-19T17:45:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6749,7 +6753,7 @@
    "page": "viking-psv-2027-01-20",
    "source": "https://www.football-data.org",
    "start": "2027-01-20T20:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6830,12 +6834,13 @@
    "nl": true,
    "sources": [
     "https://nos.nl/livestream/2631059-schaatsen-ok-nk-sprint-and-allround-heerenveen",
-    "https://www.meemetoranje.nl/schaatsen/nieuws/joy-beune-overslaat-world-cup-salt-lake-city-wk-peking/",
-    "https://schaatsgekkies.nl/kalender-schaatsen-langebaan-allround-sprint-wedstrijden-wk-ek-world-cup-nk-olympische-spelen/"
+    "https://www.nlziet.nl/nl/programma/nk-schaatsen/",
+    "https://thialf.nl/evenementen/kalender?news_id=1228903",
+    "https://sport-kijken.nl/schaatsen-op-tv/"
    ],
    "source": "https://nos.nl/livestream/2631059-schaatsen-ok-nk-sprint-and-allround-heerenveen",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -6855,7 +6860,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-22T19:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -6878,7 +6883,7 @@
    ],
    "source": "https://www.uci.org/competition-hub/2026-2027-uci-cyclo-cross-world-cup/3APtSBMZiex8HEiKpNr8rg",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -6893,7 +6898,7 @@
    "time_note": "Starttijden volgen in de week van de wedstrijd",
    "source": "https://www.uci.org/competition-hub/2026-2027-uci-cyclo-cross-world-cup/3APtSBMZiex8HEiKpNr8rg",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "nl": true,
    "broadcaster": "nos",
    "sources": [
@@ -6923,7 +6928,7 @@
    "page": "ajax-telstar-2027-01-23",
    "source": "https://www.football-data.org",
    "start": "2027-01-23T15:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -6944,7 +6949,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-23T19:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -6991,7 +6996,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-24T11:15:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7012,7 +7017,7 @@
    ],
    "source": "https://www.uci.org/competition-hub/2026-2027-uci-cyclo-cross-world-cup/3APtSBMZiex8HEiKpNr8rg",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ],
@@ -7034,7 +7039,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-24T13:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7055,7 +7060,7 @@
    ],
    "source": "https://www.uci.org/competition-hub/2026-2027-uci-cyclo-cross-world-cup/3APtSBMZiex8HEiKpNr8rg",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ],
@@ -7077,7 +7082,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-24T15:45:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7128,7 +7133,7 @@
    "page": "psv-stuttgart-2027-01-27",
    "source": "https://www.football-data.org",
    "start": "2027-01-27T20:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7151,7 +7156,7 @@
    "page": "feyenoord-rb-leipzig-2027-01-27",
    "source": "https://www.football-data.org",
    "start": "2027-01-27T20:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7170,12 +7175,13 @@
    "nl": true,
    "sources": [
     "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/",
-    "https://isu-skating.com/en/speed-skating/events/isu-world-cup/",
-    "https://www.isu.org/news/save-the-dates-isu-unveils-202627-season-calendar"
+    "https://www.teamnl.org/toernooien/wereldbeker-schaatsen-seizoen-20262027",
+    "https://www.schaatsenoptv.com/kalender",
+    "https://www.ziggo.nl/entertainment/sport/schaatsen/wereldbeker-schaatsen"
    ],
    "source": "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -7195,7 +7201,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-29T19:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7215,7 +7221,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-30T15:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7235,7 +7241,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-30T17:45:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7258,7 +7264,7 @@
    "page": "willem-ii-psv-2027-01-30",
    "source": "https://www.football-data.org",
    "start": "2027-01-30T19:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7278,7 +7284,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-30T20:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7325,7 +7331,7 @@
    "page": "sc-heerenveen-ajax-2027-01-31",
    "source": "https://www.football-data.org",
    "start": "2027-01-31T11:15:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7345,7 +7351,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-31T13:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7368,7 +7374,7 @@
    "page": "az-feyenoord-2027-01-31",
    "source": "https://www.football-data.org",
    "start": "2027-01-31T13:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7388,7 +7394,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-01-31T15:45:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7433,12 +7439,13 @@
    "nl": true,
    "sources": [
     "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/",
-    "https://isu-skating.com/en/speed-skating/events/isu-world-cup/",
-    "https://www.isu.org/news/save-the-dates-isu-unveils-202627-season-calendar"
+    "https://www.teamnl.org/toernooien/wereldbeker-schaatsen-seizoen-20262027",
+    "https://www.schaatsenoptv.com/kalender",
+    "https://www.ziggo.nl/entertainment/sport/schaatsen/wereldbeker-schaatsen"
    ],
    "source": "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -7457,7 +7464,7 @@
    "broadcaster": "espn",
    "status": "gepland",
    "source": "https://www.football-data.org",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7477,7 +7484,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-02-05T20:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7550,7 +7557,7 @@
    "page": "feyenoord-pec-zwolle-2027-02-07",
    "source": "https://www.football-data.org",
    "start": "2027-02-07T13:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7572,7 +7579,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-02-07T15:45:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7593,7 +7600,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-02-09T19:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7615,7 +7622,7 @@
    "page": "psv-ado-den-haag-2027-02-10",
    "source": "https://www.football-data.org",
    "start": "2027-02-10T19:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7662,7 +7669,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-02-12T19:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7700,7 +7707,7 @@
    "status": "gepland",
    "page": "feyenoord-nec-2027-02-13",
    "source": "https://www.football-data.org",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7721,7 +7728,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-02-13T17:45:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7743,7 +7750,7 @@
    "status": "gepland",
    "page": "psv-fc-twente-2027-02-13",
    "source": "https://www.football-data.org",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7764,7 +7771,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-02-13T20:00:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7784,7 +7791,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-02-14T11:15:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7806,7 +7813,7 @@
    "status": "gepland",
    "page": "excelsior-ajax-2027-02-14",
    "source": "https://www.football-data.org",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7827,7 +7834,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-02-14T13:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7847,7 +7854,7 @@
    "status": "gepland",
    "source": "https://www.football-data.org",
    "start": "2027-02-14T15:45:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7869,7 +7876,7 @@
    "status": "gepland",
    "page": "psv-cambuur-2027-02-20",
    "source": "https://www.football-data.org",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7892,7 +7899,7 @@
    "status": "gepland",
    "page": "feyenoord-telstar-2027-02-20",
    "source": "https://www.football-data.org",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7915,7 +7922,7 @@
    "status": "gepland",
    "page": "ajax-go-ahead-eagles-2027-02-21",
    "source": "https://www.football-data.org",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ],
@@ -7935,12 +7942,12 @@
    "nl": true,
    "sources": [
     "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/",
-    "https://www.isu.org/news/save-the-dates-isu-unveils-202627-season-calendar",
-    "https://www.schaatsen.nl/schaatsfan/evenementen/"
+    "https://www.schaatsenoptv.com/kalender",
+    "https://nlziet.nl/nl/world-cup-schaatsen/"
    ],
    "source": "https://isu-skating.com/en/speed-skating/news/isu-speed-skating-event-calendar-202627/",
    "status": "gepland",
-   "checked_at": "2026-12-31T06:08:13Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "ai"
    ]
@@ -7963,7 +7970,7 @@
    "page": "sparta-rotterdam-psv-2027-02-28",
    "source": "https://www.football-data.org",
    "start": "2027-02-28T11:15:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
@@ -7987,7 +7994,7 @@
    "page": "ajax-feyenoord-2027-02-28",
    "source": "https://www.football-data.org",
    "start": "2027-02-28T13:30:00Z",
-   "checked_at": "2027-01-01T00:04:41Z",
+   "checked_at": "2027-01-01T06:05:29Z",
    "confirmed_by": [
     "football-data"
    ]
