@@ -214,6 +214,26 @@ def darts(day, rows, left, out, total=18):
     return out, cap
 
 
+def darts_ko(day, ronde, rows, out):
+    """WK darts zonder Nederlanders (kwartfinale/halve finale/finale, wens Ronald 1-1-2027).
+    rows = [(tijd 'HH:MM', speler A, speler B, uitleg)]; tijd = begin van de sessie ('VANAF')."""
+    dur = 12.0
+    sur = lambda n: n.split()[-1]
+    items = "".join(f"<div class=row data-in={0.5 + 0.35 * i:.2f}><b><small>VANAF</small>{escape(t)}</b><div><span class=n>{escape(sur(a))} – {escape(sur(b))}</span>"
+                    f"<span class=z>{escape(z)}</span></div></div>" for i, (t, a, b, z) in enumerate(rows[:6]))
+    kop = {"Kwartfinale": "kwartfinales", "Halve finale": "halve finales", "Finale": "finale"}.get(ronde, ronde.lower())
+    body = f"""<div class=hook><div class=kick>WK darts · {escape(kop)} · {DAYS[day.weekday()][:2]} {day.day} {MONTHS[day.month - 1][:3]}</div><div class=h1>Hoe laat<br>gooien ze?</div></div>
+<div class=rows style="top:760px">{items}</div>
+{endcard('Alle tijden en uitslagen<br>van het WK darts')}"""
+    render(page(body, dur), dur, out, "darts")
+    cap = (f"🎯 WK darts: hoe laat {'is' if ronde == 'Finale' else 'zijn'} de {kop}? ({dlabel(day)})\n\n" +
+           "\n".join(f"🎯 vanaf {t} · {a} – {b}" for t, a, b, z in rows) +
+           "\n\n(De tijd is het begin van de sessie; de tweede partij begint na afloop van de eerste.)\n\n"
+           + ("Wie wordt wereldkampioen? 👇" if ronde == "Finale" else "Wie gaat er door? 👇") +
+           "\n\n📺 Live bij Viaplay · alle tijden: link in bio\n\n#wkdarts #darts #pdc #allypally #hoelaatbegint")
+    return out, cap
+
+
 def f1(events, gp, out, ref):
     dur = 11.0
     items = "".join(f"<div class=row data-in={0.5 + 0.35 * i:.2f}><b><small>{DAG[e['dt'].weekday()].upper()} {e['dt'].day}</small>{e['dt']:%H:%M}</b>"
@@ -415,6 +435,12 @@ def plan(day, now):
                 for e in sorted(wk, key=lambda e: e["dt"])]
         todo.append(("darts", lambda: darts(day, rows, None if pending else len(nl) - len(out_players), out / f"reel-darts-{day}.mp4", len(nl)),
                      datetime.combine(day, datetime.min.time(), NL).replace(hour=10)))
+    if not wk:  # WK darts zonder Nederlanders: kwartfinale, halve finale, finale met het programma (veld bouts, Ronald 1-1-2027)
+        for ko in [e for e in evs if e.get("tournament") == "wk-darts" and e["dt"].date() == day and e.get("bouts")][:1]:
+            rows = [(f"{datetime.fromisoformat(b['start'].replace('Z', '+00:00')).astimezone(NL):%H:%M}", b["a"], b["b"], b.get("note", ""))
+                    for b in ko["bouts"]]
+            todo.append(("darts", lambda ko=ko, rows=rows: darts_ko(day, ko.get("round", ""), rows, out / f"reel-darts-{day}.mp4"),
+                         datetime.combine(day, datetime.min.time(), NL).replace(hour=10)))
     if day.weekday() == 4:  # vrijdag: F1-weekend
         f1e = sorted([e for e in evs if e["sport"] == "f1" and day <= e["dt"].date() <= day + timedelta(days=2)], key=lambda e: e["dt"])
         if f1e:

@@ -5797,7 +5797,37 @@
    "confirmed_by": [
     "ai"
    ],
-   "start": "2027-01-01T12:30:00Z"
+   "start": "2027-01-01T12:30:00Z",
+   "bouts": [
+    {
+     "a": "Alan Soutar",
+     "b": "Ryan Joyce",
+     "start": "2027-01-01T12:30:00Z",
+     "note": "Middagsessie · partij 1"
+    },
+    {
+     "a": "Gary Anderson",
+     "b": "Ross Smith",
+     "start": "2027-01-01T12:30:00Z",
+     "note": "Middagsessie · na partij 1"
+    },
+    {
+     "a": "Luke Humphries",
+     "b": "Andrew Gilding",
+     "start": "2027-01-01T19:00:00Z",
+     "note": "Avondsessie · partij 1"
+    },
+    {
+     "a": "Luke Littler",
+     "b": "Rob Cross",
+     "start": "2027-01-01T19:00:00Z",
+     "note": "Avondsessie · na partij 1"
+    }
+   ],
+   "bouts_sources": [
+    "https://www.goal.com/en-us/tickets-travel/competition/world-darts-championship-tickets/A~blt6d6d933598b262f0",
+    "https://worldinsport.com/world-darts-championship-results-quarter-final-draw/"
+   ]
   },
   {
    "id": "wkd-hf",
